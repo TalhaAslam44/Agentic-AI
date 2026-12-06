@@ -14,7 +14,7 @@ def product():
 
 @app.route("/information")
 def information():
-    return 'This is information page'
+    return 'This is information page.'
 
 if __name__ == "__main__":
      app.run(debug=True, port=8000)
