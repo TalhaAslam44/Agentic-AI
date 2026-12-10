@@ -10,7 +10,7 @@ def hello_world():
 
 @app.route("/product")
 def product():
-    return 'This is product page'
+    return 'This is product page.'
 
 @app.route("/information")
 def information():
