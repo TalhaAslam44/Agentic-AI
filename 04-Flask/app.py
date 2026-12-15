@@ -10,11 +10,11 @@ def hello_world():
 
 @app.route("/product")
 def product():
-    return 'This is product page.'
+    return 'This is product page'
 
 @app.route("/information")
 def information():
-    return 'This is information page.'
+    return 'This is information page'
 
 if __name__ == "__main__":
      app.run(debug=True, port=8000)
