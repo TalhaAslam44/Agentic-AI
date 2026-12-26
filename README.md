@@ -8,10 +8,17 @@ deployable service. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | 1 | [Semantic search from scratch](01-semantic-search/) | done |
 | 2 | [Neural embeddings, chunking, hybrid retrieval](02-embeddings-hybrid/) | done |
 | 3 | RAG question answering | next |
-| 4 | Tool-using agent | |
+| 4 | [Tool-using agent: bills and expenses](bill-agent/) | done |
 | 5 | Tabular ML pipeline | |
 | 6 | Vision classifier + deployment | |
 | 7 | Production RAG service | |
+
+## Real-life projects
+
+| Project | What it does | Built with |
+|---------|--------------|------------|
+| [Bill and expense agent](bill-agent/) | Reads bill photos, then answers questions about spending and due dates | Python, Gemini, SQLite |
+| [Medicine reminder bot](medicine-reminder-bot/) | Reminds a parent on WhatsApp and alerts the family if a dose isn't confirmed | Python, WhatsApp Cloud API, SQLite |
 
 ## Running a project
 
