@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine Reminder</title>
+<style>
+:root { color-scheme: light dark;
+  --page:#f4f6f9; --card:#fff; --ink:#17212e; --muted:#5b6675; --line:#e4e8ee; --edge:#c0c8d2; --field:#fff;
+  --accent:#1d63b8; --button:#1d63b8; --button-hover:#174f94; --soft:#e8f0fa; --track:#d5e3f5;
+  --shadow:0 1px 2px #17212e0f, 0 4px 16px #17212e0a;
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; }
+@media (prefers-color-scheme: dark) { :root {
+  --page:#0e1217; --card:#171c23; --ink:#eef1f5; --muted:#9ca7b5; --line:#29313b; --edge:#465260; --field:#0e1217;
+  --accent:#74aef0; --button:#2468b8; --button-hover:#2f78cf; --soft:#1c2a3b; --track:#263a52; --shadow:none; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:15px/1.5 "Segoe UI",system-ui,sans-serif; }
+.top { background:var(--card); border-bottom:1px solid var(--line); }
+.top > div { max-width:1120px; margin:auto; padding:14px 20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:12px; margin-right:auto; }
+.brand svg { flex:none; }
+main { max-width:1120px; margin:auto; padding:20px 20px 56px; display:grid; gap:20px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+main > * { grid-column:1/-1; margin:0; } main > .half { grid-column:auto; }
+@media (max-width:820px) { main { gap:14px; padding:14px 14px 40px; } main > .half { grid-column:1/-1; } }
+h1 { font-size:18px; line-height:1.3; margin:0; } h2 { font-size:16px; margin:0; }
+.muted { color:var(--muted); font-size:13.5px; }
+section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:var(--shadow); }
+.bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; min-height:38px; }
+.notice { border-left:5px solid var(--critical); padding:16px 20px; } .notice.warn { border-left-color:var(--warning); }
+.notice p { margin:0; } .notice p + p { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); }
+.tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+@media (max-width:980px) { .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } }
+@media (max-width:460px) { .tiles { grid-template-columns:1fr; } }
+.tiles section { padding:18px 20px; }
+.value { font-size:25px; font-weight:600; line-height:1.3; margin:4px 0 2px; overflow-wrap:anywhere; }
+.meter { height:6px; border-radius:3px; background:var(--track); margin:8px 0; overflow:hidden; }
+.meter div { height:100%; border-radius:3px; background:var(--accent); }
+.row { display:flex; justify-content:space-between; align-items:center; gap:10px 16px; flex-wrap:wrap; padding:14px 0; border-top:1px solid var(--line); }
+.row:first-child { border-top:0; padding-top:0; } .row:last-child { padding-bottom:0; }
+.row > .text { flex:1 1 180px; min-width:0; overflow-wrap:anywhere; }
+.time { flex:none; width:84px; padding:6px 0; border-radius:8px; background:var(--soft); text-align:center; font-weight:600; font-size:14px; }
+.avatar { flex:none; width:40px; height:40px; border-radius:50%; background:var(--soft); color:var(--accent); display:grid; place-items:center; font-weight:600; }
+.tag { display:inline-block; padding:1px 8px; margin-left:8px; border:1px solid var(--edge); border-radius:99px; font-size:12px; font-weight:500; }
+.status { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+.status i { flex:none; width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+  font:700 13px/1 system-ui; color:#0b0b0b; }
+.taken i { background:var(--good); } .missed i { background:var(--critical); color:#fff; }
+.unsent i { background:var(--serious); } .skipped i { background:var(--warning); }
+.pending i, .upcoming i { border:2px solid var(--edge); color:var(--ink); }
+.pill { padding:5px 14px 5px 6px; border:1px solid var(--line); border-radius:99px; font-weight:600; font-size:13.5px; }
+.scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:14px; }
+th, td { padding:11px 8px; border-top:1px solid var(--line); text-align:center; }
+thead th { border-top:0; padding-top:0; color:var(--muted); font-weight:500; white-space:nowrap; }
+tr > :first-child { text-align:left; padding-left:0; min-width:130px; overflow-wrap:anywhere; } tbody th { font-weight:600; }
+td .status { margin:2px; vertical-align:middle; }
+.legend { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:4px; padding-top:14px; border-top:1px solid var(--line); font-size:13.5px; }
+.empty { padding:22px 12px; text-align:center; border:1px dashed var(--edge); border-radius:10px; margin:0; width:100%; }
+.legend .empty { border:0; }
+button { font:inherit; font-size:14px; font-weight:500; min-height:38px; padding:6px 14px; border:1px solid var(--edge); border-radius:9px;
+  background:transparent; color:var(--ink); cursor:pointer; }
+button:hover { background:var(--soft); border-color:var(--accent); } button:disabled { opacity:.6; cursor:default; }
+button.main { background:var(--button); border-color:var(--button); color:#fff; } button.main:hover { background:var(--button-hover); }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+dialog { width:min(460px,calc(100% - 24px)); border:1px solid var(--line); border-radius:16px; padding:24px;
+  background:var(--card); color:var(--ink); box-shadow:0 20px 60px #0005; } dialog::backdrop { background:#0b121a99; }
+dialog h2 { font-size:18px; margin-bottom:18px; }
+label { display:block; margin-bottom:14px; font-weight:500; } label .muted { font-weight:400; }
+input, select { display:block; width:100%; font:inherit; padding:9px 11px; margin-top:4px; border:1px solid var(--edge); border-radius:9px;
+  background:var(--field); color:var(--ink); }
+.error { font-weight:500; margin:0 0 12px; } .error:empty { display:none; } .error::before { content:"⚠ "; }
+#toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); max-width:calc(100% - 32px); padding:11px 18px;
+  border-radius:10px; background:var(--ink); color:var(--card); font-weight:500; box-shadow:0 8px 30px #0004; }
+#toast:empty { display:none; }
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#1d63b8"/>
+      <g transform="rotate(-45 19 19)"><rect x="8" y="13.5" width="22" height="11" rx="5.5" fill="#fff"/>
+      <path d="M19 13.5h5.5a5.5 5.5 0 0 1 0 11H19z" fill="#9cc4f2"/></g></svg>
+    <div><h1>Medicine Reminder</h1><div class="muted" id="updated">Loading…</div></div>
+  </div>
+  <span id="health"></span>
+</div></header>
+<main>
+  <section class="notice" id="notices" role="status" hidden></section>
+  <div class="tiles" id="tiles"></div>
+  <section><div class="bar"><h2>Today</h2><span class="muted" id="date"></span></div><div id="today"></div></section>
+  <section><div class="bar"><h2>Last 7 days</h2></div><div class="scroll" tabindex="0" aria-label="Last 7 days"><table id="week"></table></div>
+    <div class="legend" id="legend"></div></section>
+  <section class="half"><div class="bar"><h2>Medicines</h2><button class="main" id="add">Add medicine</button></div>
+    <div id="medicines"></div></section>
+  <section class="half"><div class="bar"><h2>People</h2><button class="main" id="add-person">Add person</button></div>
+    <div id="people"></div></section>
+  <p class="muted">“Taken” means the button was tapped, not that the medicine was swallowed.</p>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="editor" aria-labelledby="title"><form id="form">
+  <h2 id="title"></h2>
+  <label>Name <input name="name" required maxlength="100" autocomplete="off"></label>
+  <label>Dose <span class="muted">copy it from the prescription</span><input name="dose" required maxlength="100" autocomplete="off"></label>
+  <label>Times <span class="muted">for example 8:00 AM, 9:00 PM</span><input name="times" required autocomplete="off"></label>
+  <label>Days <span class="muted">every day, or for example Mon, Wed, Fri</span><input name="days" required autocomplete="off"></label>
+  <label>Last day <span class="muted">leave empty for no end date</span><input name="end_date" type="date"></label>
+  <p class="error" id="error" role="alert"></p>
+  <div class="actions"><button class="main" id="save">Save</button><button type="button" id="close">Cancel</button></div>
+</form></dialog>
+<dialog id="person" aria-labelledby="person-title"><form id="person-form">
+  <h2 id="person-title">Add person</h2>
+  <label>Name <input name="name" required maxlength="100" autocomplete="off"></label>
+  <label>WhatsApp number <span class="muted">for example +92 300 1234567</span><input name="phone" type="tel" required autocomplete="off"></label>
+  <label>Role <select name="role"><option value="parent">Parent: gets the reminders</option><option value="family">Family: gets the alerts</option></select></label>
+  <p class="muted">Ask them first if they agree to get these messages.</p>
+  <p class="error" id="person-error" role="alert"></p>
+  <div class="actions"><button class="main" id="person-save">Save</button><button type="button" id="person-close">Cancel</button></div>
+</form></dialog>
+<dialog id="confirm" aria-labelledby="question"><h2 id="question"></h2><p id="effect"></p>
+  <div class="actions"><button class="main" id="yes">Yes</button><button id="no">Cancel</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const STATUS = { taken:["✓","Taken"], missed:["!","Not confirmed"], skipped:["✕","Skipped"],
+  unsent:["–","Reminder not sent"], pending:["…","Waiting for answer"], upcoming:["","Upcoming"] };
+let editing = null, deleting = null;
+
+// Text is always added as text, never as HTML, so names can't run code.
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+function badge(status, text) {
+  const [icon, label] = STATUS[status];
+  const mark = el("i", { textContent: icon }); mark.setAttribute("aria-hidden", "true");
+  const node = el("span", { className: "status " + status }, mark);
+  if (text === null) { node.setAttribute("role", "img"); return node; }
+  node.append(text || label);
+  return node;
+}
+function tile(label, value, note, share) {
+  const node = el("section", {}, el("div", { className:"muted", textContent:label }), el("div", { className:"value", textContent:value }));
+  if (share !== undefined) {
+    const fill = el("div"); fill.style.width = `${share * 100}%`;
+    const meter = el("div", { className:"meter" }, fill); meter.setAttribute("aria-hidden", "true");
+    node.append(meter);
+  }
+  node.append(el("div", { className:"muted", textContent:note }));
+  return node;
+}
+function empty(text) { return el("p", { className:"muted empty", textContent:text }); }
+let toastTimer;
+function toast(text) {
+  clearTimeout(toastTimer); $("toast").textContent = text;
+  toastTimer = setTimeout(() => { $("toast").textContent = ""; }, 5000);
+}
+
+function draw(s) {
+  $("updated").textContent = `Updated ${s.clock} · ${s.timezone}`;
+  const notes = s.notices.map(n => el("p", { textContent: (n.serious ? "⚠ " : "") + n.text }));
+  $("notices").hidden = !notes.length;
+  $("notices").classList.toggle("warn", !s.notices.some(n => n.serious));
+  // Replace only on change, so screen readers don't repeat it at every refresh.
+  if ($("notices").textContent !== notes.map(n => n.textContent).join("")) $("notices").replaceChildren(...notes);
+
+  $("date").textContent = s.days.at(-1);
+  if ($("health").dataset.key !== s.bot.label) {
+    $("health").dataset.key = s.bot.label;
+    const pill = el("span", { className:`status pill ${s.bot.ok ? "taken" : "missed"}` }, el("i", { textContent: s.bot.ok ? "✓" : "!" }),
+      `Bot: ${s.bot.label.toLowerCase()}`);
+    pill.firstChild.setAttribute("aria-hidden", "true");
+    $("health").replaceChildren(pill);
+  }
+  const w = s.totals, done = w.taken + w.missed + w.skipped + w.unsent;
+  $("tiles").replaceChildren(
+    tile("Bot", s.bot.label, s.bot.note),
+    tile("Parent", s.parent || "Not added", `Family members alerted: ${s.family}`),
+    tile("Confirmed, last 7 days", done ? `${w.taken} of ${done}` : "No doses yet", "doses marked as taken", done ? w.taken / done : undefined),
+    tile("Needs a check, last 7 days", String(w.missed + w.skipped + w.unsent), "not confirmed, skipped or not sent"));
+
+  $("today").replaceChildren(...(s.today.length ? s.today.map(d => el("div", { className:"row" },
+    el("span", { className:"time", textContent:d.time }),
+    el("div", { className:"text" }, el("strong", { textContent:d.name }), el("div", { className:"muted", textContent:d.dose })),
+    badge(d.status, d.status === "taken" ? `Taken at ${d.answered}` : ""))) : [empty("Nothing scheduled today.")]));
+
+  const head = el("tr", {}, el("th", { textContent:"Medicine", scope:"col" }),
+    ...s.days.map(d => el("th", { textContent:d, scope:"col" })));
+  const rows = s.week.map(m => el("tr", {}, el("th", { textContent:m.name, scope:"row" }), ...m.cells.map(cell =>
+    el("td", {}, ...cell.map(d => {
+      const b = badge(d.status, null);
+      b.title = `${d.time}: ${STATUS[d.status][1]}`; b.setAttribute("aria-label", b.title);
+      return b;
+    })))));
+  $("week").replaceChildren(el("thead", {}, head), el("tbody", {}, ...rows));
+  $("week").hidden = !rows.length;
+  $("legend").replaceChildren(...(rows.length ? Object.keys(STATUS).map(k => badge(k)) : [empty("No doses recorded yet.")]));
+
+  const who = JSON.stringify(s.people);
+  if ($("people").dataset.key !== who) {
+    $("people").dataset.key = who;
+    $("people").replaceChildren(...(s.people.length ? s.people.map(p => el("div", { className:"row" },
+      el("span", { className:"avatar", textContent:[...p.name][0].toUpperCase(), ariaHidden:"true" }),
+      el("div", { className:"text" }, el("strong", { textContent:p.name }), el("div", { className:"muted",
+        textContent:`${p.role === "parent" ? "Parent" : "Family"} · +${p.phone}` })),
+      el("div", { className:"actions" }, action("Remove", p, () => ask(`Remove ${p.name}?`,
+        p.role === "parent" ? "All reminders will stop." : "They will not get alerts any more.",
+        { action:"remove_person", phone:p.phone, role:p.role })))
+    )) : [empty("Nobody added yet. Add your parent and yourself.")]));
+  }
+
+  // Redrawing would take keyboard focus away, so only do it when something changed.
+  const key = JSON.stringify(s.medicines);
+  if ($("medicines").dataset.key === key) return;
+  $("medicines").dataset.key = key;
+  $("medicines").replaceChildren(...(s.medicines.length ? s.medicines.map(m => el("div", { className:"row" },
+    el("div", { className:"text" }, el("strong", { textContent:m.name }), m.paused ? el("span", { className:"tag", textContent:"Paused" }) : "",
+      el("div", { textContent:m.dose }),
+      el("div", { className:"muted", textContent:`${m.times} · ${m.days} · ${m.end_date ? "until " + m.end_date : "no end date"}` })),
+    el("div", { className:"actions" },
+      action("Edit", m, () => openEditor(m)),
+      action(m.paused ? "Resume" : "Pause", m, () => send({ action: m.paused ? "resume" : "pause", id: m.id }).then(() => toast(m.paused ? `${m.name} resumed` : `${m.name} paused`), e => toast(e.message))),
+      action("Delete", m, () => { ask(`Delete ${m.name}?`, "Its reminders will stop.", { action:"delete", id:m.id }); }))
+  )) : [empty("No medicines yet.")]));
+}
+function ask(question, effect, data) {
+  deleting = data; $("question").textContent = question; $("effect").textContent = effect; $("confirm").showModal();
+}
+function action(text, med, onclick) {
+  const button = el("button", { textContent:text, onclick });
+  button.setAttribute("aria-label", `${text} ${med.name}`);
+  return button;
+}
+
+async function load() {
+  try {
+    const answer = await fetch("/api/state");
+    if (!answer.ok) throw new Error();
+    draw(await answer.json());
+  } catch {
+    $("updated").textContent = "⚠ Dashboard not responding. What you see may be out of date.";
+  }
+}
+async function send(data) {
+  let answer;
+  try {
+    answer = await fetch("/api/change", { method:"POST", body:JSON.stringify(data),
+      headers:{ "Content-Type":"application/json", "X-Medicine-Dashboard":"1" } });
+  } catch { throw new Error("The dashboard program is not responding."); }
+  const result = await answer.json();
+  if (!answer.ok) throw new Error(result.error);
+  await load();
+}
+function openEditor(med) {
+  editing = med; $("form").reset(); $("error").textContent = "";
+  $("title").textContent = med ? "Edit medicine" : "Add medicine";
+  const form = $("form").elements;
+  if (med) for (const f of ["name","dose","times","days","end_date"]) form[f].value = med[f];
+  else form.days.value = "every day";
+  $("editor").showModal();
+}
+$("add").onclick = () => openEditor(null);
+$("close").onclick = () => $("editor").close();
+$("no").onclick = () => $("confirm").close();
+$("yes").onclick = async () => {
+  $("confirm").close();
+  try { await send(deleting); toast("Removed"); } catch (e) { toast(e.message); }
+};
+$("add-person").onclick = () => { $("person-form").reset(); $("person-error").textContent = ""; $("person").showModal(); };
+$("person-close").onclick = () => $("person").close();
+$("person-form").onsubmit = async event => {
+  event.preventDefault();
+  $("person-save").disabled = true;
+  try {
+    await send({ ...Object.fromEntries(new FormData($("person-form"))), action:"add_person" });
+    $("person").close(); toast("Person added");
+  } catch (e) { $("person-error").textContent = e.message; }
+  $("person-save").disabled = false;
+};
+$("form").onsubmit = async event => {
+  event.preventDefault();
+  $("save").disabled = true;
+  try {
+    await send({ ...Object.fromEntries(new FormData($("form"))), action: editing ? "edit" : "add", id: editing?.id });
+    $("editor").close(); toast(editing ? "Changes saved" : "Medicine added");
+  } catch (e) { $("error").textContent = e.message; }
+  $("save").disabled = false;
+};
+load(); setInterval(load, 10000);
+</script>
+</body>
+</html>

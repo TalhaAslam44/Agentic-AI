@@ -1,0 +1,4 @@
+.env
+medicine.db*
+.venv/
+__pycache__/
