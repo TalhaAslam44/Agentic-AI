@@ -66,8 +66,11 @@ python evaluate.py
 ```
 
 The first uses a simulated Gemini, so it needs no key or internet. The second sends the ten
-sample bills to the real Gemini and scores each field. It has not been run yet, so there is
-no accuracy figure here.
+sample bills to the real Gemini and scores each field.
+
+**Result, 26 December 2026:** `gemini-3.5-flash-lite` got every field right on all ten
+samples. These are clean, computer-drawn bills in English, so expect mistakes on real
+photos that are blurry, creased, handwritten or in Urdu. That is why you approve each one.
 
 ## Files
 
@@ -84,5 +87,6 @@ no accuracy figure here.
 ## Limits
 
 - JPG, PNG and WebP photos only, not PDF.
+- The free tier allows only so many requests a minute and a day. One question uses about two.
 - A saved bill cannot be edited. Delete it and add it again.
 - The chart shows your most-used currency.

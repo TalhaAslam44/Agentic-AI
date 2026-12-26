@@ -71,7 +71,10 @@ def run_tool(store, name, args):
             days = args.get("days", 7)
             if isinstance(days, float) and days.is_integer():
                 days = int(days)  # JSON numbers can arrive as 7.0
-            return {"bills": store.due(days)}
+            bills = store.due(days)
+            # Two lists, because a model reading one mixed list confused them.
+            return {"due_soon": [b for b in bills if b["state"] == "due"],
+                    "already_overdue": [b for b in bills if b["state"] == "overdue"]}
         args.setdefault("bill_date", store.today().isoformat())
         return {"proposal_id": store.add_draft(args),
                 "status": "waiting for the user's approval on the page"}

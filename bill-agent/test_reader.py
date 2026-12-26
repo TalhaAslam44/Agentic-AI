@@ -100,12 +100,19 @@ class ReadTests(unittest.TestCase):
 class ErrorTests(unittest.TestCase):
     def test_busy_server_is_retried(self):
         waits = []
-        fake = FakeGemini(api_error(503), api_error(500), reply(types.Part(text="ok")))
+        fake = FakeGemini(api_error(503), api_error(504), reply(types.Part(text="ok")))
         self.assertEqual(ask(fake, [], None, sleep=waits.append).text, "ok")
         self.assertEqual(waits, [2, 4])
 
+    def test_slow_answer_is_retried_then_explained(self):
+        slow = httpx.ReadTimeout("slow")
+        self.assertEqual(ask(FakeGemini(slow, reply(types.Part(text="ok"))), [], None).text, "ok")
+        with self.assertRaisesRegex(AIError, "too slow"):
+            ask(FakeGemini(slow, slow, slow), [], None)
+
     def test_errors_are_explained_and_not_retried(self):
-        for error, words in ((api_error(429), "free Gemini limit"),
+        for error, words in ((api_error(429), "Wait a minute"),
+                             (api_error(429, "GenerateRequestsPerDay"), "tomorrow"),
                              (api_error(400, "API key not valid"), "did not accept the key"),
                              (api_error(404), "not available"),
                              (httpx.ConnectError("no"), "internet")):

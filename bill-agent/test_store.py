@@ -122,7 +122,14 @@ class ToolTests(Base):
         self.assertEqual(self.store.drafts()[0]["bill_date"], "2026-12-26")
 
     def test_whole_number_sent_as_float(self):
-        self.assertEqual(run_tool(self.store, "bills_due", {"days": 7.0}), {"bills": []})
+        self.assertEqual(run_tool(self.store, "bills_due", {"days": 7.0}),
+                         {"due_soon": [], "already_overdue": []})
+
+    def test_overdue_and_due_soon_are_separate(self):
+        late, soon = self.save(due_date="2026-12-20"), self.save()
+        result = run_tool(self.store, "bills_due", {})
+        self.assertEqual([b["id"] for b in result["due_soon"]], [soon])
+        self.assertEqual([b["id"] for b in result["already_overdue"]], [late])
 
 
 if __name__ == "__main__":

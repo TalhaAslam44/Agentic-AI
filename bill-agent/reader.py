@@ -68,6 +68,7 @@ def read_bill(client, jpeg):
         types.Part(text=PROMPT)])],
         types.GenerateContentConfig(
             response_mime_type="application/json", response_schema=BillFields,
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
             max_output_tokens=4000))
     try:
         found = BillFields.model_validate_json(response.text or "")

@@ -6,6 +6,7 @@ Run:  python evaluate.py      (about 10 free requests)
 import json
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from config import HERE, MODEL
 from gemini import AIError, make_client
@@ -13,7 +14,7 @@ from reader import prepare_image, read_bill
 from store import BillError, parse_amount
 
 FIELDS = ("company", "category", "amount", "currency", "bill_date", "due_date")
-PAUSE = 6  # seconds between requests, to stay under the free per-minute limit
+PAUSE = 4  # seconds between starting requests, to be gentle on the free per-minute limit
 
 
 def same(field, got, right):
@@ -27,11 +28,14 @@ def same(field, got, right):
 def score(truth, read, pause=PAUSE):
     """Return {file: {field: (got, right)}} holding only the mistakes."""
     mistakes = {}
-    for i, (name, right) in enumerate(truth.items()):
-        if i:
+    answers = {}
+    with ThreadPoolExecutor(3) as pool:
+        for name in truth:
+            answers[name] = pool.submit(read, name)
             time.sleep(pause)
+    for name, right in truth.items():
         try:
-            got = read(name)
+            got = answers[name].result()
         except BillError as error:
             print(f"  {name}: {error}")
             mistakes[name] = {f: (None, right[f]) for f in FIELDS}
