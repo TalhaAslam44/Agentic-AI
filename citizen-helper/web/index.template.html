@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Emergency numbers and nearby hospitals for Islamabad and Rawalpindi. Works offline.">
+<meta name="theme-color" content="#a61b1b">
+<title>Emergency help: Islamabad and Rawalpindi</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <h1>{{title}}</h1>
+  <div class="lang" role="group" aria-label="Language / زبان" hidden>
+    <button type="button" data-set="en" lang="en">English</button>
+    <button type="button" data-set="ur" lang="ur">اردو</button>
+  </div>
+</header>
+{{banner}}
+<p id="update" class="banner" role="status" hidden>{{update}} <button type="button" id="refresh">{{refresh}}</button></p>
+<main>
+  <section aria-labelledby="call-title">
+    <h2 id="call-title">{{call_title}}</h2>
+    <div class="calls">{{main_calls}}</div>
+    <div class="say">
+      <h3>{{say_title}}</h3>
+      <ol>{{say_steps}}</ol>
+    </div>
+  </section>
+  <section aria-labelledby="hospital-title">
+    <h2 id="hospital-title">{{hospital_title}}</h2>
+    <p class="soft">{{hospital_note}}</p>
+    <div class="tools" hidden>
+      <button type="button" id="locate">{{locate}}</button>
+      <button type="button" id="show-map">{{show_map}}</button>
+    </div>
+    <p id="where" role="status" class="soft"></p>
+    <div id="map" hidden></div>
+    <ul class="hospitals" id="general">{{general}}</ul>
+    <h3>{{special_title}}</h3>
+    <p class="soft">{{special_note}}</p>
+    <ul class="hospitals" id="special">{{special}}</ul>
+  </section>
+  <section aria-labelledby="more-title">
+    <h2 id="more-title">{{more_title}}</h2>
+    <ul class="helplines">{{more_calls}}</ul>
+  </section>
+</main>
+<footer>
+  <p>{{unofficial}}</p>
+  <p>{{privacy}}</p>
+  <p>{{credit}}</p>
+</footer>
+<div id="messages" hidden>{{messages}}</div>
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
