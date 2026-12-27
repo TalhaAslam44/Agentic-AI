@@ -229,7 +229,7 @@
         "source": "https://dgip.gov.pk/passport/process.php"
       },
       {
-        "en": "Collect your passport. Normal takes 14 working days and urgent takes 5, plus delivery time.",
+        "en": "Collect your passport. Normal takes 14 working days and urgent takes 5 working days, plus delivery time.",
         "ur": "پاسپورٹ وصول کریں۔ عام میں 14 اور ارجنٹ میں 5 کام کے دن لگتے ہیں، ترسیل کا وقت الگ ہے۔",
         "source": "https://dgip.gov.pk/passport/ordinary-passport.php"
       }
@@ -346,7 +346,7 @@
     "id": "online-fraud",
     "title_en": "Online fraud or blackmail",
     "title_ur": "آن لائن فراڈ یا بلیک میلنگ",
-    "words": "cyber crime scam fraud blackmail hack easypaisa jazzcash whatsapp facebook tasveer dhoka",
+    "words": "cyber crime scam fraud blackmail hack easypaisa jazzcash whatsapp facebook tasveer dhoka account se paise nikal liye paisa chori bank wallet اکاؤنٹ پیسے نکال بینک چوری",
     "area": "All Pakistan",
     "note_en": "This is general information, not legal advice.",
     "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔",
@@ -388,7 +388,8 @@
       "islamabad-police",
       "pta"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "about": "This covers money taken from a bank or wallet account, online shopping scams, blackmail, fake accounts and hacked accounts"
   },
   {
     "id": "driving-licence",

@@ -14,6 +14,7 @@ CONTACTS = HERE / "data" / "contacts.json"
 HOSPITALS = HERE / "data" / "hospitals.json"
 OFFICES = HERE / "data" / "offices.json"
 GUIDES = HERE / "data" / "guides.json"
+FACTS = HERE / "data" / "facts.json"
 
 # Websites run by the government or by a state utility company.
 OFFICIAL_SITES = (".gov.pk", ".gop.pk", "iesco.com.pk", "sngpl.com.pk", "nepra.org.pk", "pitc.com.pk")
@@ -115,6 +116,26 @@ def check_guide(g, office_ids):
     problems = _collect(g, tests)
     problems += [f"{g.get('id')}: unknown office {i}" for i in g.get("offices", []) if i not in office_ids]
     return problems
+
+
+def check_fact(f, office_ids):
+    tests = [lambda: _need(f, "id", "title", "text", "words"), lambda: _date(f["checked"]),
+             lambda: _official(f["source"])]
+    if f.get("until"):
+        tests.append(lambda: date.fromisoformat(f["until"]))
+    problems = _collect(f, tests)
+    return problems + [f"{f.get('id')}: unknown office {i}" for i in f["offices"] if i not in office_ids]
+
+
+def load_facts(office_ids):
+    """Short extra facts for the Ask page. "until" is the last day a fact is true."""
+    facts = json.loads(FACTS.read_text(encoding="utf-8"))
+    ids = [f.get("id") for f in facts]
+    problems = [p for f in facts for p in check_fact(f, office_ids)]
+    problems += [f"{i}: used twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    if problems:
+        raise SystemExit("Fix these entries first:\n  " + "\n  ".join(problems))
+    return facts
 
 
 def guide_ok(guide):

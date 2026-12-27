@@ -1,0 +1,455 @@
+[
+  {
+    "id": "cnic-first",
+    "title": "First CNIC at 18",
+    "text": "A Pakistani citizen can get a CNIC from age 18. You need the ID number of a parent or blood relative, a verified computerised birth certificate from the Union Council, Municipal Committee or Cantonment, and the fingerprints of a parent or blood relative. A new normal card is free and takes 15 days. Faster service costs Rs 1,150 (12 days) or Rs 2,150 (6 days). Apply at a NADRA centre or in the PakID app.",
+    "words": "pehla pehli dafa naya new shanakhti id card banwana 18 saal پہلا نیا شناختی کارڈ بنوانا",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-no-birth-record",
+    "title": "Adult CNIC without a birth certificate, until 31 December 2026",
+    "text": "A birth certificate is normally required for a CNIC. Until 31 December 2026, NADRA has waived it if you give the ID numbers and biometrics of family members.",
+    "words": "birth certificate nahi without paidaish پیدائشی سرٹیفکیٹ نہیں",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27",
+    "until": "2026-12-31"
+  },
+  {
+    "id": "cnic-birth-date",
+    "title": "Correct the date of birth on a CNIC",
+    "text": "To correct the date of birth on a CNIC, you must have a birth certificate from the Union Council, Cantonment Board or CDA.",
+    "words": "tareekh paidaish umar age dob change correct ghalat تاریخ پیدائش عمر درست تبدیل",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-woman-name",
+    "title": "A woman's name on her CNIC after marriage",
+    "text": "After marriage, a woman may choose to keep her father's name on her CNIC or use her husband's name. It is her choice.",
+    "words": "shadi ke baad walid shohar ka naam aurat شادی کے بعد والد شوہر کا نام عورت",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-name",
+    "title": "Change your name on a CNIC",
+    "text": "To change your name on a CNIC, first change it on your birth certificate, if your birth is registered. If it is not registered, give NADRA a name change deed in its set format.",
+    "words": "naam change tabdeel spelling ghalat نام تبدیل غلط",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-married",
+    "title": "Change marital status on a CNIC",
+    "text": "To show that you are married on your CNIC, you need a marriage certificate from the Union Council, Cantonment Board or CDA. Changing a normal card costs Rs 400 and takes 15 days.",
+    "words": "shadi nikah married status biwi shohar شادی نکاح ازدواجی حیثیت میرج سرٹیفکیٹ",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-no-parents",
+    "title": "CNIC when both parents died and were not registered",
+    "text": "If both parents died before registering with NADRA, your identity is confirmed through a registered brother or sister. If you have none, two people, preferably close relatives, must confirm your identity with their biometrics, and NADRA checks the case.",
+    "words": "maa baap walidain faut wafat record nahi yateem والدین فوت وفات ریکارڈ یتیم",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-foreign-spouse",
+    "title": "Foreign husband or wife",
+    "text": "A foreign husband or wife can't get a CNIC. They may apply for a Pakistan Origin Card (POC) if they qualify, and can then be added to the family tree.",
+    "words": "foreign ghair mulki biwi shohar poc غیر ملکی بیوی شوہر",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-photo",
+    "title": "Photo on a CNIC",
+    "text": "A photograph is compulsory for an identity card. NADRA won't issue one without it.",
+    "words": "photo tasveer parda refuse تصویر پردہ",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-disability",
+    "title": "CNIC for a person with a disability",
+    "text": "A person with a mental disability who can't give fingerprints or a signature can still get a CNIC. A disability certificate from an official disability council or Social Welfare Department is required.",
+    "words": "mazoor disabled disability special معذور معذوری خصوصی افراد",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-remote",
+    "title": "NADRA mobile vans for remote areas",
+    "text": "NADRA sends Mobile Registration Vans to remote areas. If you can't travel to a centre, you can ask NADRA to schedule a visit.",
+    "words": "gaon village door remote van mobile office nahi bemar گاؤں دور دراز وین موبائل دفتر نہیں",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-guardian",
+    "title": "Guardian's name on a CNIC",
+    "text": "A guardian or adoptive parent can't be recorded as a parent on a CNIC. The biological parents must be recorded, even with a court order.",
+    "words": "guardian adopt god sarparast parents گود سرپرست والدین",
+    "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "cnic-death",
+    "title": "Cancel the CNIC of someone who has died",
+    "text": "NADRA cancels a CNIC or B-Form because of death for free, in 1 day.",
+    "words": "wafat faut inteqal death cancel mansookh marhoom وفات فوت انتقال منسوخ مرحوم",
+    "source": "https://www.nadra.gov.pk/feeStructure",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "crc-correct",
+    "title": "Correct a mistake on a B-Form",
+    "text": "Mistakes on a B-Form can be corrected at any NADRA centre or in the PakID app, with supporting documents. If the date of birth is different from the birth certificate, correct the birth certificate first.",
+    "words": "b form ghalti correct mistake naam tareekh ب فارم غلطی درست",
+    "source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "crc-18",
+    "title": "B-Form when a child turns 18",
+    "text": "When a child turns 18, the B-Form ends and they must apply for a CNIC.",
+    "words": "b form 18 saal bara ب فارم 18 سال بالغ",
+    "source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "crc-parents-abroad",
+    "title": "B-Form when the parents live abroad",
+    "text": "Parents living abroad can apply for a B-Form at a NADRA centre abroad, at a Pakistani mission, or in the PakID app.",
+    "words": "overseas bahar mulk abroad walidain بیرون ملک والدین اوورسیز",
+    "source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "crc-born-abroad",
+    "title": "B-Form for a child born abroad",
+    "text": "A child born outside Pakistan can get a B-Form with an S-1 form or a foreign birth certificate.",
+    "words": "bahar mulk paida abroad born بیرون ملک پیدا",
+    "source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "crc-foreign-father",
+    "title": "B-Form when the father is a foreigner",
+    "text": "If the father is a foreigner, NADRA issues the B-Form on the mother's identity, with supporting documents and checks if needed.",
+    "words": "father foreigner baap ghair mulki باپ غیر ملکی",
+    "source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "crc-adopted",
+    "title": "B-Form for an adopted child",
+    "text": "Adoptive parents need a guardianship certificate from the Guardian Court to get a B-Form for the child. NADRA won't issue it without one.",
+    "words": "adopt god liya bacha guardian sarparast گود لیا لے پالک بچہ سرپرست",
+    "source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "frc",
+    "title": "Family Registration Certificate (FRC)",
+    "text": "An FRC shows your family members in NADRA's record. It is often used for visas. You can get one by birth (parents, brothers and sisters), by marriage (husband or wife, and children), by adoption, or all together. You need the 13-digit ID number of the applicant, and you apply at a NADRA centre. One type costs Rs 1,000 and both together cost Rs 2,000. It takes 1 day. It is not proof of nationality.",
+    "words": "family registration certificate frc khandan visa خاندان خاندانی سرٹیفکیٹ ایف آر سی",
+    "source": "https://www.nadra.gov.pk/identityDocument/certificates/frc?tab=frc",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "frc-spouse",
+    "title": "Husband or wife missing from the FRC",
+    "text": "If your husband or wife is missing from your FRC, update your marital status on your CNIC and make sure their record is linked to yours in NADRA's system. Then apply for a new FRC. A divorced partner still appears until you give NADRA the divorce papers and update your CNIC.",
+    "words": "frc biwi shohar naam nahi missing talaq divorce ایف آر سی بیوی شوہر نام نہیں طلاق",
+    "source": "https://www.nadra.gov.pk/identityDocument/certificates/frc?tab=frc",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "frc-family",
+    "title": "Who appears on an FRC, and does it expire?",
+    "text": "A family member who has died can still appear on an FRC. Stepchildren don't. An FRC doesn't expire, but you need a new one if a family member's record changes. A child born abroad must first have a B-Form, Juvenile Card or NICOP.",
+    "words": "frc sotela stepchild death expire miad ایف آر سی سوتیلے میعاد",
+    "source": "https://www.nadra.gov.pk/identityDocument/certificates/frc?tab=frc",
+    "offices": [
+      "nadra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "passport-validity",
+    "title": "How long a passport is valid",
+    "text": "You can get a passport for 5 or 10 years. Children under 15 can only get one for 5 years.",
+    "words": "passport validity kitne saal miad 10 saal پاسپورٹ میعاد کتنے سال",
+    "source": "https://dgip.gov.pk/passport/ordinary-passport.php",
+    "offices": [
+      "passports"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "passport-minor",
+    "title": "Passport for a child under 18",
+    "text": "One parent or the legal guardian must go with the child. Bring the original valid CNICs or passports of both parents with photocopies. From age 10, the child needs an updated B-Form with photo and fingerprints, or a Juvenile Card. Under 10, a B-Form or an FRC is enough. If the parents are separated or divorced, bring the court's custody papers. The other parent must also agree, in person or in a signed and attested statement on stamp paper.",
+    "words": "bacha bache minor child dono maa baap divorce talaq بچہ بچے والدین طلاق",
+    "source": "https://dgip.gov.pk/passport/ordinary-passport.php",
+    "offices": [
+      "passports"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "passport-lost",
+    "title": "Lost passport",
+    "text": "For a new passport after losing one, bring a police report that gives the old passport number, along with your CNIC.",
+    "words": "passport gum kho gaya lost chori پاسپورٹ گم چوری",
+    "source": "https://dgip.gov.pk/passport/ordinary-passport.php",
+    "offices": [
+      "passports",
+      "islamabad-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "character-certificate",
+    "title": "Police character certificate in Islamabad",
+    "text": "Apply at a Police Khidmat Markaz. It costs Rs 1,000 and takes 3 working days. Bring your original CNIC or B-Form, your passport, and proof that you live in Islamabad, such as a rent agreement. If your CNIC shows an address outside Islamabad, add an affidavit. A blood relative can apply for you with an authority letter. It is generally valid for 6 months to 1 year, depending on who asks for it.",
+    "words": "police character certificate visa bahar kirdar کریکٹر سرٹیفکیٹ کردار ویزا",
+    "source": "https://www.islamabadpolice.gov.pk/services/character-certificate",
+    "offices": [
+      "islamabad-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "tenant",
+    "title": "Tenant registration in Islamabad",
+    "text": "Tenant registration is mandatory in Islamabad. The tenant or the owner can apply at a Police Khidmat Markaz or the nearest police station. Bring the CNICs of both and the original rent agreement. It costs Rs 500 and takes 1 working day.",
+    "words": "kirayedar kiraya dar tenant rent makan malik کرایہ دار کرایہ مکان مالک رجسٹریشن",
+    "source": "https://www.islamabadpolice.gov.pk/services/tenant-registration",
+    "offices": [
+      "islamabad-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "servant",
+    "title": "Register a domestic worker in Islamabad",
+    "text": "Registering a servant with the police is strongly recommended in Islamabad. Apply at a Police Khidmat Markaz or the nearest police station with the CNICs of the worker and the employer, and proof of address. The employer pays Rs 500. It takes 1 working day.",
+    "words": "mulazim naukar maid driver servant گھریلو ملازم ملازمہ نوکر رجسٹریشن",
+    "source": "https://www.islamabadpolice.gov.pk/services/servant-registration",
+    "offices": [
+      "islamabad-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "police-verification",
+    "title": "General police verification in Islamabad",
+    "text": "This is used for jobs, domestic staff and some visas. Apply at a Police Khidmat Markaz. It costs Rs 1,000 and takes 3 working days. Bring your original CNIC and proof that you live in Islamabad. If your CNIC has no Islamabad address, add an affidavit.",
+    "words": "police verification tasdeeq job naukri تصدیق نوکری",
+    "source": "https://www.islamabadpolice.gov.pk/services/general-verification",
+    "offices": [
+      "islamabad-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "fir-copy",
+    "title": "Certified copy of an FIR in Islamabad",
+    "text": "Only the person who filed the FIR can apply for a certified copy. Apply at a Police Khidmat Markaz with the FIR number and your CNIC. It costs Rs 200 and takes 1 working day.",
+    "words": "fir copy nakal kaise milegi ایف آئی آر کاپی نقل",
+    "source": "https://www.islamabadpolice.gov.pk/services/fir-copy",
+    "offices": [
+      "islamabad-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "lost-items",
+    "title": "Police report for other lost things in Islamabad",
+    "text": "For a lost passport or other lost items, bring a copy of your CNIC and an affidavit to a Police Khidmat Markaz or the nearest police station. It is free and takes 1 working day. For property papers, an arms licence or a cheque book, go to the police station for your area.",
+    "words": "lost report gum kho gaya documents mobile گم گمشدگی رپورٹ کاغذات",
+    "source": "https://www.islamabadpolice.gov.pk/services/lost-report",
+    "offices": [
+      "islamabad-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "khidmat-markaz",
+    "title": "Police Khidmat Markaz in Islamabad",
+    "text": "The Police Khidmat Markaz in F-6, near Super Market, and the one in the Diplomatic Enclave are open 24 hours. Others, such as H-11, G-8, Bani Gala, Khanna, G-14/4 and Soan Garden, open from 8:30 am to 5 pm. The Asaan Markaz in G-9 opens from 8 am to 8 pm.",
+    "words": "khidmat markaz timing kahan address open خدمت مرکز کہاں وقت کھلا",
+    "source": "https://www.islamabadpolice.gov.pk/contact",
+    "offices": [
+      "islamabad-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "investigation-transfer",
+    "title": "Not satisfied with a police investigation in Punjab",
+    "text": "If you are not satisfied with an investigation in Punjab, ask for it to be transferred. Write to the Superintendent of Police (Investigation), the District Police Officer or the Regional Police Officer. Give the FIR number and police station, and attach a copy of your CNIC. The law allows two transfers.",
+    "words": "tafteesh investigation change transfer تفتیش تبدیل",
+    "source": "https://punjabpolice.gov.pk/faqs",
+    "offices": [
+      "punjab-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "traffic-fine",
+    "title": "Paying a traffic fine in Punjab",
+    "text": "Pay the traffic fine at the bank named on the ticket within 10 days, then collect your papers from the traffic office. After 10 days your papers go to the Judicial Magistrate and you must pay double the fine.",
+    "words": "challan chalan traffic jurmana fine چالان جرمانہ ٹریفک",
+    "source": "https://punjabpolice.gov.pk/faqs",
+    "offices": [
+      "punjab-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "licence-validity",
+    "title": "How long a Punjab driving licence lasts",
+    "text": "A regular driving licence in Punjab is issued for 5 years, after you pass the driving test.",
+    "words": "license licence validity kitne saal لائسنس میعاد کتنے سال",
+    "source": "https://punjabpolice.gov.pk/faqs",
+    "offices": [
+      "punjab-licence"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "mohtasib-time",
+    "title": "How long the Federal Ombudsman takes",
+    "text": "The Federal Ombudsman (Wafaqi Mohtasib) has a time limit of 60 days to decide a complaint. Complicated cases sometimes take longer. You get an acknowledgement within 48 hours. You can take part by video or mobile phone.",
+    "words": "mohtasib kitna waqt din faisla time محتسب کتنا وقت دن فیصلہ",
+    "source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2",
+    "offices": [
+      "mohtasib"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "mohtasib-review",
+    "title": "Disagree with the Federal Ombudsman's decision",
+    "text": "Either side can ask the Federal Ombudsman to review the decision within 30 days, or send a representation to the President of Pakistan within 30 days.",
+    "words": "mohtasib faisla khilaf appeal review محتسب فیصلہ خلاف اپیل نظرثانی",
+    "source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2",
+    "offices": [
+      "mohtasib"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "mohtasib-who",
+    "title": "Who can complain to the Federal Ombudsman",
+    "text": "The person affected must complain themselves. If they have died, their legal heirs can complain. Anonymous complaints are not accepted. There is no fee and no lawyer is needed.",
+    "words": "mohtasib kaun doosra gumnaam anonymous محتسب کون گمنام",
+    "source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2",
+    "offices": [
+      "mohtasib"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "electricity-duplicate",
+    "title": "Duplicate electricity bill",
+    "text": "You can download a duplicate bill from the electricity company's website, or get one the same day from the sub-division office or customer service centre.",
+    "words": "duplicate bill bijli gum nahi mila nakal ڈپلیکیٹ بل بجلی نہیں ملا",
+    "source": "https://iesco.com.pk/storage/CSM.pdf",
+    "offices": [
+      "iesco"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "electricity-late-bill",
+    "title": "Electricity bill delivered late",
+    "text": "If your bill arrives late and you don't get seven clear days to pay, the electricity company can extend the due date without the late payment charge.",
+    "words": "bill late der se due date extend surcharge بل دیر سے تاریخ جرمانہ",
+    "source": "https://iesco.com.pk/storage/CSM.pdf",
+    "offices": [
+      "iesco"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "electricity-scam",
+    "title": "Fake electricity company calls",
+    "text": "The electricity companies warn people not to pay anyone directly through Easypaisa or JazzCash for bills, meters, repairs or cancelling a fine. Don't reply to a suspicious call or message. Report it to the electricity helpline.",
+    "words": "fake call scam wapda iesco easypaisa jazzcash jaali جعلی کال فراڈ میٹر",
+    "source": "https://ccms.pitc.com.pk/",
+    "offices": [
+      "iesco"
+    ],
+    "checked": "2026-12-27"
+  }
+]

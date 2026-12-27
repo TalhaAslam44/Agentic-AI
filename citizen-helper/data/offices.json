@@ -211,8 +211,8 @@
       "051-9252962"
     ],
     "website": "https://www.cda.gov.pk",
-    "complain_en": "These numbers are the complaints cell. Email cdacares@cda.gov.pk",
-    "complain_ur": "یہی نمبر شکایات سیل کے ہیں۔ ای میل cdacares@cda.gov.pk",
+    "complain_en": "Call the CDA complaints cell, or email cdacares@cda.gov.pk",
+    "complain_ur": "سی ڈی اے کے شکایات سیل کو کال کریں، یا cdacares@cda.gov.pk پر ای میل کریں",
     "source": "https://www.cda.gov.pk/public/contactUs",
     "checked": "2026-12-27"
   },
@@ -267,5 +267,23 @@
     "source": "https://www.pta.gov.pk/category/complaints",
     "checked": "2026-12-27",
     "complain_link": "https://complaint.pta.gov.pk/userlogin.aspx"
+  },
+  {
+    "id": "fospah",
+    "name_en": "Harassment at work (FOSPAH)",
+    "name_ur": "کام کی جگہ پر ہراسانی (فوسپا)",
+    "does_en": "Harassment at work, and women's property rights in Islamabad",
+    "does_ur": "کام کی جگہ پر ہراسانی، اور اسلام آباد میں خواتین کے جائیداد کے حقوق",
+    "words": "harassment harass harasani tang workplace office job daftar naukri boss aurat women property jaidad wirasat ہراساں ہراسانی دفتر نوکری خواتین جائیداد وراثت",
+    "area": "Islamabad",
+    "phones": [
+      "051-9218845",
+      "0344-4367367"
+    ],
+    "website": "https://www.fospah.gov.pk",
+    "complain_en": "Complain to FOSPAH by email at complaints@fospah.gov.pk, or call",
+    "complain_ur": "فوسپا کو complaints@fospah.gov.pk پر ای میل کریں، یا کال کریں",
+    "source": "https://www.fospah.gov.pk",
+    "checked": "2026-12-27"
   }
 ]
