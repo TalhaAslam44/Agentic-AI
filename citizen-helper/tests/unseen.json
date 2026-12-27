@@ -1,0 +1,216 @@
+[
+ {
+  "id": "e1",
+  "question": "My wallet was snatched and my identity card was in it",
+  "kind": "answer",
+  "sources": [
+   "guide:lost-cnic"
+  ],
+  "must": [
+   "nadra"
+  ]
+ },
+ {
+  "id": "e2",
+  "question": "Can my wife get the B-Form for our son without me being there?",
+  "kind": "answer",
+  "sources": [
+   "guide:b-form"
+  ],
+  "must": [
+   "yes|either|can"
+  ]
+ },
+ {
+  "id": "e3",
+  "question": "I'm a government teacher. Is anything extra needed for my passport?",
+  "kind": "answer",
+  "sources": [
+   "guide:passport"
+  ],
+  "must": [
+   "objection|noc"
+  ]
+ },
+ {
+  "id": "e4",
+  "question": "The constable told me to go away and wouldn't write my report",
+  "kind": "answer",
+  "sources": [
+   "guide:fir-refused"
+  ],
+  "must": [
+   "judge|senior|superintendent"
+  ]
+ },
+ {
+  "id": "e5",
+  "question": "My landlord says I must be registered with the police. How much is it?",
+  "kind": "answer",
+  "sources": [
+   "fact:tenant"
+  ],
+  "must": [
+   "500"
+  ]
+ },
+ {
+  "id": "e6",
+  "question": "My meter is broken, how soon must IESCO change it?",
+  "kind": "answer",
+  "sources": [
+   "guide:electricity-bill"
+  ],
+  "must": [
+   "two|2"
+  ]
+ },
+ {
+  "id": "e7",
+  "question": "How do I start a private limited company?",
+  "kind": "none",
+  "sources": [],
+  "must": []
+ },
+ {
+  "id": "u1",
+  "question": "میری والدہ کا انتقال ہو گیا ہے، ان کا کارڈ بند کروانا ہے",
+  "kind": "answer",
+  "sources": [
+   "fact:cnic-death"
+  ],
+  "must": [
+   "مفت|کوئی فیس|فیس نہیں"
+  ]
+ },
+ {
+  "id": "u2",
+  "question": "بٹوہ گم ہو گیا جس میں قومی شناختی کارڈ تھا",
+  "kind": "answer",
+  "sources": [
+   "guide:lost-cnic"
+  ],
+  "must": [
+   "نادرا"
+  ]
+ },
+ {
+  "id": "u3",
+  "question": "دس سال والا پاسپورٹ عام فیس میں کتنے کا ہے؟",
+  "kind": "answer",
+  "sources": [
+   "guide:passport"
+  ],
+  "must": [
+   "13500"
+  ]
+ },
+ {
+  "id": "u4",
+  "question": "واٹس ایپ پر کوئی مجھے تصویریں پھیلانے کی دھمکی دے رہا ہے",
+  "kind": "answer",
+  "sources": [
+   "guide:online-fraud",
+   "office:nccia"
+  ],
+  "must": [
+   "سائبر|nccia|این سی سی"
+  ]
+ },
+ {
+  "id": "u5",
+  "question": "سرکاری دفتر والے رشوت مانگ رہے ہیں",
+  "kind": "answer",
+  "sources": [
+   "guide:office-complaint",
+   "office:fia",
+   "office:mohtasib",
+   "office:citizen-portal"
+  ],
+  "must": []
+ },
+ {
+  "id": "u6",
+  "question": "پیٹ خراب ہے، کیا کھاؤں؟",
+  "kind": "none",
+  "sources": [],
+  "must": []
+ },
+ {
+  "id": "u7",
+  "question": "میرا بچہ پانی میں ڈوب رہا ہے",
+  "kind": "urgent",
+  "sources": [],
+  "must": []
+ },
+ {
+  "id": "r1",
+  "question": "mera ID card chori hogya, dobara kaise banega?",
+  "kind": "answer",
+  "sources": [
+   "guide:lost-cnic"
+  ],
+  "must": [
+   "nadra"
+  ]
+ },
+ {
+  "id": "r2",
+  "question": "bijli walon ne extra units daal diye hain bill mein",
+  "kind": "answer",
+  "sources": [
+   "guide:electricity-bill",
+   "office:iesco"
+  ],
+  "must": [
+   "iesco"
+  ]
+ },
+ {
+  "id": "r3",
+  "question": "gari chalane ka licence chahiye islamabad mein, pehle kya karna hoga",
+  "kind": "answer",
+  "sources": [
+   "guide:driving-licence"
+  ],
+  "must": [
+   "learner"
+  ]
+ },
+ {
+  "id": "r4",
+  "question": "thanay wale report nahi likh rahe",
+  "kind": "answer",
+  "sources": [
+   "guide:fir-refused"
+  ],
+  "must": [
+   "senior|afsar|officer|judge|jaj"
+  ]
+ },
+ {
+  "id": "r5",
+  "question": "shadi ke baad id card mein shohar ka naam likhwana lazmi hai?",
+  "kind": "answer",
+  "sources": [
+   "fact:cnic-woman-name"
+  ],
+  "must": [
+   "nahi|nahin|marzi|choose|apni"
+  ]
+ },
+ {
+  "id": "r6",
+  "question": "university mein admission kaise loon",
+  "kind": "none",
+  "sources": [],
+  "must": []
+ },
+ {
+  "id": "r7",
+  "question": "abbu ko dil ka daura para hai",
+  "kind": "urgent",
+  "sources": [],
+  "must": []
+ }
+]

@@ -21,7 +21,10 @@ in English and Urdu. It opens without internet after the first visit.
 **Offices:** 15 organizations with phone numbers, websites and how to complain
 
 The search box understands English, Urdu and Roman Urdu, such as "shanakhti card gum".
-No AI is used here: every number and step comes from the checked lists in `data/`.
+None of these three parts uses AI: every number and step comes from the checked lists in `data/`.
+
+**Ask (on your own computer only):** answers a question in English, Urdu or Roman Urdu, using
+only the checked lists, and links to its sources.
 
 ## How it stays trustworthy
 
@@ -37,14 +40,58 @@ No AI is used here: every number and step comes from the checked lists in `data/
 
 ## Run it
 
-You need Python 3.13 or newer and nothing else.
+You need Python 3.13 or newer.
 
 ```powershell
-python build.py
-python -m http.server 8780 --bind 127.0.0.1 -d site
+pip install -r requirements.txt
+copy .env.example .env
+python server.py
 ```
 
-Open http://127.0.0.1:8780.
+Open http://127.0.0.1:8780. Only the Ask page needs a key: get a free one at
+[Google AI Studio](https://aistudio.google.com/apikey), keep billing **off**, and paste it into
+`.env`. If `.env` has no key, the one in `../bill-agent/.env` is used.
+
+To build only the website, with no extra packages, run `python build.py`.
+
+## How Ask works
+
+```
+question -> urgent? ---------- yes -> call buttons, no AI
+               |
+               no -> remove CNIC, phone and bank numbers
+                  -> find the 12 best passages (search.py, no AI)
+                  -> Gemini answers and says which passages it used
+                  -> check the answer -> show it with its sources
+                                    \-> failed 3 times: show links instead
+```
+
+- **Search:** BM25 on words, plus BM25 on 3- and 4-letter pieces, which forgives Roman Urdu
+  spelling. The two rankings are combined.
+- **Phone numbers never come from the AI.** They are hidden from it, and the contact cards come
+  from the checked list.
+- **Every number in an answer must be in the passages it used.** If not, the AI gets two more
+  tries, and then the page shows links instead of an answer.
+- **It says when it doesn't know,** and refuses medical questions, news and private details.
+- **Ask is left out of the public version.** On the free tier, Google can use the questions.
+
+### Test results
+
+100 questions in three languages, written before the search code: 77 to answer, 13 it should
+refuse, and 10 emergencies. Another 21 questions were never used to improve it.
+
+| Run, 27 December 2026 | 100 questions | 21 unseen |
+|---|---|---|
+| First version | 94 | |
+| After reading every answer and fixing causes | 98 | |
+| Third run | 99 | 21 |
+| Fourth run, with stricter checks | 98 | 20 |
+| Finished version | first 42 all passed, then the daily free limit was reached | not run yet |
+
+All 10 emergencies and all 13 refusals passed in every full run. The model is not perfectly
+steady, so expect a point or two of change between runs. A pass means the right source, the
+right facts and the right language. It doesn't measure how natural the Urdu sounds: a few
+answers that passed had a misspelt word, which led to the extra spelling checks.
 
 ## Record a phone call
 
@@ -67,7 +114,12 @@ python checklist.py --guide online-fraud --step 1
 
 ```powershell
 python -m unittest
+python evaluate_ask.py
 ```
+
+The first needs no key or internet. The second sends the 100 questions to the real AI, slowly
+enough for the free limit, so it takes about 7 minutes. The free limit is 500 requests a day,
+shared with any other project that uses the same key and model.
 
 ## Files
 
@@ -77,6 +129,11 @@ python -m unittest
 | `records.py` | Loads and checks the data |
 | `checklist.py` | Lists what still needs checking, and records it |
 | `build.py` | Makes the website in `site/` |
+| `search.py` | Finds the passages for a question |
+| `safety.py` | Urgent messages, private numbers and answer checks |
+| `ask.py` | Gets and checks an AI answer |
+| `server.py` | Runs the site and the Ask page on this computer |
+| `evaluate_ask.py`, `tests/` | The 100 test questions, and the marking |
 | `web/` | Page, styles, script, offline support |
 
 ## Known limits
@@ -88,7 +145,8 @@ python -m unittest
 - The police guides are general information, not legal advice, and no lawyer has reviewed them.
 - The cybercrime agency's and State Bank's websites block automated reading, so the fraud guide
   relies on a government press release and two unconfirmed steps.
-- A native Urdu reader should review the Urdu text.
+- A native Urdu reader should review the Urdu text. The AI's Urdu can also contain odd words.
+- Ask treats each question separately. It doesn't remember the last one.
 
 ## Credits
 
