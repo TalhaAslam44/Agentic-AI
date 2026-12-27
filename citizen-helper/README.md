@@ -18,7 +18,7 @@ in English and Urdu. It opens without internet after the first visit.
 - Reporting a crime (FIR), and what to do if the police refuse
 - Online fraud or blackmail, a wrong electricity bill, a government office that isn't helping
 
-**Offices:** 15 organizations with phone numbers, websites and how to complain
+**Offices:** 16 organizations with phone numbers, websites and how to complain
 
 The search box understands English, Urdu and Roman Urdu, such as "shanakhti card gum".
 None of these three parts uses AI: every number and step comes from the checked lists in `data/`.
