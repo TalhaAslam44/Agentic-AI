@@ -16,13 +16,13 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from records import HERE, STALE_DAYS, dial, emergency_ok, load, phone_ok, public_view
+from records import (HERE, STALE_DAYS, dial, emergency_ok, guide_ok, load, load_help,
+                     phone_ok, public_view)
 
 WEB, SITE = HERE / "web", HERE / "site"
 MIN_PUBLIC_HOSPITALS = 10
 
 TEXT = {
-    "title": ("Emergency help", "ہنگامی مدد"),
     "update": ("The numbers have been updated.", "نمبر اپ ڈیٹ ہو گئے ہیں۔"),
     "refresh": ("Refresh", "تازہ کریں"),
     "call_title": ("Call now", "ابھی کال کریں"),
@@ -35,8 +35,10 @@ TEXT = {
     "special_title": ("Heart and eye hospitals", "دل اور آنکھوں کے ہسپتال"),
     "special_note": ("For heart or eye problems only.", "صرف دل یا آنکھوں کے مسائل کے لیے۔"),
     "more_title": ("Other helplines", "دیگر ہیلپ لائنز"),
-    "unofficial": ("This is a student project, not a government website. In danger, don't wait: call 15 or 1122.",
-                   "یہ ایک طالب علم کا منصوبہ ہے، سرکاری ویب سائٹ نہیں۔ خطرے میں انتظار نہ کریں: 15 یا 1122 پر کال کریں۔"),
+    "unofficial": ("This is a student project, not a government website. Rules and fees change, so check the "
+                   "linked page before you pay or travel. In danger, call 15 or 1122.",
+                   "یہ ایک طالب علم کا منصوبہ ہے، سرکاری ویب سائٹ نہیں۔ قواعد اور فیس بدلتے رہتے ہیں، اس لیے "
+                   "ادائیگی یا سفر سے پہلے دیا گیا لنک دیکھیں۔ خطرے میں 15 یا 1122 پر کال کریں۔"),
     "privacy": ("Your location is used only on your phone and is not saved. If you open the map, "
                 "OpenStreetMap can see which area you are viewing.",
                 "آپ کا مقام صرف آپ کے فون پر استعمال ہوتا ہے اور محفوظ نہیں کیا جاتا۔ نقشہ کھولنے پر "
@@ -135,53 +137,176 @@ def hospital(h):
             f'<div class="actions">{actions}</div>{"".join(marks)}</li>')
 
 
-def page(contacts, hospitals, public):
-    parts = {name: both(*words) for name, words in TEXT.items()}
+PAGES = (("index.html", "Emergency", "ہنگامی"), ("guides.html", "Guides", "رہنمائی"),
+         ("offices.html", "Offices", "دفاتر"))
+
+
+def fill(template, parts):
+    text = (WEB / template).read_text(encoding="utf-8")
+    for name, value in parts.items():
+        text = text.replace("{{" + name + "}}", value)
+    if "{{" in text:
+        raise SystemExit(f"A placeholder in {template} was not filled")
+    return text
+
+
+def layout(name, heading, about, content, public, extra_style="", extra_script=""):
+    """Put a page's content inside the shared header, menu and footer."""
+    emergency = name == "index.html"
+    parts = {key: both(*TEXT[key]) for key in ("update", "refresh", "unofficial")}
+    # Only the emergency page uses a location or a map.
+    parts["privacy"] = both(*TEXT["privacy"]) if emergency else both(
+        "This page collects nothing about you.", "یہ صفحہ آپ کی کوئی معلومات جمع نہیں کرتا۔")
+    parts["heading"] = both(*heading)
+    parts["page_title"], parts["page_about"] = E(f"{heading[0]} | Citizen helper"), E(about)
+    current = name if name in dict((p[0], 1) for p in PAGES) else "guides.html"
+    parts["nav"] = "".join(
+        f'<a href="{file}"{" aria-current=page" if file == current else ""}>{both(en, ur)}</a>'
+        for file, en, ur in PAGES)
+    parts["danger"] = "" if emergency else (
+        f'<div class="danger"><div>{both("In danger? Call", "خطرے میں ہیں؟ کال کریں")}'
+        '<a href="tel:15">15</a><a href="tel:1122">1122</a></div></div>')
     parts["banner"] = "" if public else '<p class="banner">' + both(
-        "Test version. Some hospital details are not confirmed yet, so don't share this page.",
-        "آزمائشی ورژن۔ کچھ ہسپتالوں کی معلومات کی تصدیق باقی ہے، اس لیے یہ صفحہ آگے نہ بھیجیں۔") + "</p>"
+        "Test version. Some details are not confirmed yet, so don't share this page.",
+        "آزمائشی ورژن۔ کچھ معلومات کی تصدیق باقی ہے، اس لیے یہ صفحہ آگے نہ بھیجیں۔") + "</p>"
+    osm = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    parts["credit"] = both(f"Hospital locations: {osm} contributors (ODbL).",
+                           f"ہسپتالوں کے مقامات: {osm} (ODbL)۔", raw=True) if emergency else ""
+    parts["messages"] = "".join(f'<p data-message="{k}">{both(*v)}</p>' for k, v in MESSAGES.items())
+    parts["extra_style"], parts["extra_script"] = extra_style, extra_script
+    parts["content"] = content
+    return fill("layout.template.html", parts)
+
+
+def emergency_page(contacts, hospitals, public):
+    parts = {name: both(*words) for name, words in TEXT.items()}
     parts["say_steps"] = "".join(f"<li>{both(*s)}</li>" for s in SAY)
     parts["main_calls"] = "".join(main_call(c) for c in contacts if c["main"])
     parts["more_calls"] = "".join(more_call(c) for c in contacts if not c["main"])
     parts["general"] = "".join(hospital(h) for h in hospitals if h["kind"] == "general")
     parts["special"] = "".join(hospital(h) for h in hospitals if h["kind"] != "general")
-    parts["messages"] = "".join(f'<p data-message="{k}">{both(*v)}</p>' for k, v in MESSAGES.items())
-    osm = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-    parts["credit"] = both(f"Hospital locations: {osm} contributors (ODbL).",
-                           f"ہسپتالوں کے مقامات: {osm} (ODbL)۔", raw=True)
-    result = (WEB / "index.template.html").read_text(encoding="utf-8")
-    for name, value in parts.items():
-        result = result.replace("{{" + name + "}}", value)
-    if "{{" in result:
-        raise SystemExit("A placeholder in index.template.html was not filled")
-    return result
+    return layout("index.html", ("Emergency help", "ہنگامی مدد"),
+                  "Emergency numbers and nearby hospitals for Islamabad and Rawalpindi. Works offline.",
+                  fill("emergency.template.html", parts), public,
+                  '<link rel="stylesheet" href="vendor/leaflet/leaflet.css">\n',
+                  '<script src="vendor/leaflet/leaflet.js" defer></script>\n<script src="emergency.js" defer></script>\n')
 
 
-def problems_for_public(contacts, hospitals):
+def search_box(english, urdu):
+    return (f'<label class="search-label" for="search">{both(english, urdu)}</label>'
+            '<input type="search" id="search" autocomplete="off">'
+            f'<p id="none" class="soft" role="status" hidden>{both("Nothing matches. Try another word.", "کچھ نہیں ملا۔ کوئی اور لفظ آزمائیں۔")}</p>')
+
+
+def guides_page(guides, public):
+    items = "".join(
+        f'<li data-words="{E(g["words"])}"><a class="guide" href="guide-{E(g["id"])}.html">'
+        f'<b>{both(g["title_en"], g["title_ur"])}</b>'
+        f'<span class="soft">{both(g["area"], AREAS[g["area"]])}</span></a></li>' for g in guides)
+    content = (search_box("What do you need help with?", "آپ کو کس چیز میں مدد چاہیے؟")
+               + f'<ul class="list">{items}</ul>'
+               + f'<p class="soft">{both("Not here? Look for the office that handles it.", "یہاں نہیں ہے؟ متعلقہ دفتر تلاش کریں۔")} '
+               f'<a href="offices.html">{both("Offices", "دفاتر")}</a></p>')
+    return layout("guides.html", ("Step-by-step guides", "قدم بہ قدم رہنمائی"),
+                  "Step-by-step help with CNIC, passport, police, bills and complaints in Pakistan.",
+                  content, public, extra_script='<script src="search.js" defer></script>\n')
+
+
+def phone_buttons(phones):
+    return "".join(f'<a class="tel" href="tel:{dial(p)}">{E(p)}</a>' for p in phones)
+
+
+def outside(url, english, urdu):
+    return f'<a href="{E(url)}" target="_blank" rel="noopener">{both(english, urdu)}</a>'
+
+
+def office_card(o, full):
+    links = phone_buttons(o["phones"]) + outside(o["website"], "Website", "ویب سائٹ")
+    if o.get("complain_link"):
+        links += outside(o["complain_link"], "Complain online", "آن لائن شکایت")
+    text = (f'<b>{both(o["name_en"], o["name_ur"])}</b>'
+            f'<div class="soft">{both(o["does_en"], o["does_ur"])}</div>')
+    if full:
+        text += (f'<div class="soft">{both(o["area"], AREAS[o["area"]])}</div>'
+                 f'<p class="mark">{both("Complaints: " + o["complain_en"], "شکایت: " + o["complain_ur"])}</p>')
+    text += f'<div class="actions">{links}</div>'
+    if full:
+        text += helpline_mark(o)
+    return f'<li class="office" id="{E(o["id"])}" data-words="{E(o["words"])}">{text}</li>'
+
+
+def offices_page(offices, public):
+    content = (search_box("Which office are you looking for?", "آپ کون سا دفتر تلاش کر رہے ہیں؟")
+               + f'<ul class="list">{"".join(office_card(o, True) for o in offices)}</ul>')
+    return layout("offices.html", ("Government offices", "سرکاری دفاتر"),
+                  "Phone numbers, websites and complaint routes for government offices.",
+                  content, public, extra_script='<script src="search.js" defer></script>\n')
+
+
+def lines(entries):
+    return "<ul>" + "".join(f'<li>{both(x["en"], x["ur"])}</li>' for x in entries) + "</ul>"
+
+
+def from_page(url):
+    return f'<p class="mark">{both(f"From {source(url)}", f"{source(url)} سے", raw=True)}</p>'
+
+
+def guide_page(g, offices, public):
+    content = f'<p class="soft">{both(g["area"], AREAS[g["area"]])}</p>'
+    if g["bring"]:
+        content += (f'<h2>{both("What you need", "کیا چاہیے")}</h2>'
+                    f'<div class="box">{lines(g["bring"])}{from_page(g["bring_source"])}</div>')
+    steps = ""
+    for step in g["steps"]:
+        mark = from_page(step["source"])
+        if not step.get("confirmed", True):
+            mark = (f'<p class="mark bad">{both(f"Not confirmed. From {source(step["source"])}", f"تصدیق نہیں ہوئی۔ {source(step["source"])} سے", raw=True)}</p>')
+        steps += f'<li><div>{both(step["en"], step["ur"])}</div>{mark}</li>'
+    content += f'<h2>{both("Steps", "مراحل")}</h2><ol class="steps">{steps}</ol>'
+    if g["cost"]:
+        content += (f'<h2>{both("Cost", "خرچ")}</h2>'
+                    f'<div class="box">{lines(g["cost"])}{from_page(g["cost_source"])}</div>')
+    by_id = {o["id"]: o for o in offices}
+    content += (f'<h2>{both("Who to contact", "کس سے رابطہ کریں")}</h2>'
+                f'<ul class="list">{"".join(office_card(by_id[i], False) for i in g["offices"])}</ul>')
+    if g.get("note_en"):
+        content += f'<p class="note">{both(g["note_en"], g["note_ur"])}</p>'
+    en, ur = day(g["checked"])
+    content += checked(g, f"Checked on {en}", f"{ur} کو جانچا گیا")
+    return layout(f'guide-{g["id"]}.html', (g["title_en"], g["title_ur"]),
+                  f'{g["title_en"]}: steps, costs and contacts in Pakistan.', content, public)
+
+
+def problems_for_public(contacts, hospitals, offices, guides):
     shown = public_view(hospitals)
     problems = []
     if len(shown) < MIN_PUBLIC_HOSPITALS:
         problems.append(f"only {len(shown)} hospitals have a confirmed emergency department "
                         f"(needs {MIN_PUBLIC_HOSPITALS})")
-    for entry in contacts + shown:
+    for entry in contacts + shown + offices + guides:
         age = (date.today() - date.fromisoformat(entry["checked"])).days
         if age > STALE_DAYS:
             problems.append(f"{entry['id']} was last checked {age} days ago")
     return problems
 
 
-def build(contacts, hospitals, public=False, site=SITE):
+def build(contacts, hospitals, offices, guides, public=False, site=SITE):
     if public:
-        problems = problems_for_public(contacts, hospitals)
+        guides = [g for g in guides if guide_ok(g)]
+        problems = problems_for_public(contacts, hospitals, offices, guides)
         if problems:
             raise SystemExit("Not ready for other people yet:\n  " + "\n  ".join(problems)
-                             + "\nRun python checklist.py to see which hospitals to call.")
+                             + "\nRun python checklist.py to see what is left to check.")
         hospitals = public_view(hospitals)
     site = Path(site)
     if site.exists():
         shutil.rmtree(site)
     shutil.copytree(WEB, site, ignore=shutil.ignore_patterns("*.template.*"))
-    (site / "index.html").write_text(page(contacts, hospitals, public), encoding="utf-8", newline="\n")
+    pages = {"index.html": emergency_page(contacts, hospitals, public),
+             "guides.html": guides_page(guides, public), "offices.html": offices_page(offices, public)}
+    pages |= {f"guide-{g['id']}.html": guide_page(g, offices, public) for g in guides}
+    for name, text in pages.items():
+        (site / name).write_text(text, encoding="utf-8", newline="\n")
     files = sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file())
     version = hashlib.sha256(b"".join(f.encode() + (site / f).read_bytes() for f in files)).hexdigest()[:12]
     worker = (WEB / "sw.template.js").read_text(encoding="utf-8")
@@ -195,8 +320,10 @@ if __name__ == "__main__":
     parser.add_argument("--public", action="store_true", help="leave out anything unconfirmed")
     options = parser.parse_args()
     contacts, hospitals = load()
-    version = build(contacts, hospitals, options.public)
+    offices, guides = load_help()
+    version = build(contacts, hospitals, offices, guides, options.public)
     confirmed = sum(phone_ok(h) and emergency_ok(h) for h in hospitals)
     print(f"Built version {version}. {len(contacts)} helplines, "
-          f"{confirmed} of {len(hospitals)} hospitals fully confirmed.")
+          f"{confirmed} of {len(hospitals)} hospitals, {len(offices)} offices, "
+          f"{sum(map(guide_ok, guides))} of {len(guides)} guides fully confirmed.")
     print("Open it: python -m http.server 8780 --bind 127.0.0.1 -d site   then http://127.0.0.1:8780")

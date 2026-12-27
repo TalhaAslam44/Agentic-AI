@@ -7,10 +7,16 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 CONTACTS = HERE / "data" / "contacts.json"
 HOSPITALS = HERE / "data" / "hospitals.json"
+OFFICES = HERE / "data" / "offices.json"
+GUIDES = HERE / "data" / "guides.json"
+
+# Websites run by the government or by a state utility company.
+OFFICIAL_SITES = (".gov.pk", ".gop.pk", "iesco.com.pk", "sngpl.com.pk", "nepra.org.pk", "pitc.com.pk")
 
 STALE_DAYS = 90
 # A box around Islamabad and Rawalpindi: a location outside it is a typing mistake.
@@ -26,6 +32,8 @@ def dial(phone):
     """The number a phone should dial: short codes as they are, the rest with +92."""
     digits = re.sub(r"\D", "", phone)
     if re.fullmatch(r"[1-9]\d{1,3}", digits):
+        return digits
+    if re.fullmatch(r"0800\d{5}", digits):  # toll-free, dialled as it is
         return digits
     if re.fullmatch(r"0\d{9,11}", digits):
         return "+92" + digits[1:]
@@ -50,6 +58,81 @@ def _date(value):
 def _link(value):
     if not str(value).startswith("https://"):
         raise ValueError(f"the source must be an https link, not {value!r}")
+
+
+def is_official(url):
+    host = urlsplit(str(url)).hostname or ""
+    return str(url).startswith("https://") and any(
+        host == site.lstrip(".") or host.endswith("." + site.lstrip(".")) for site in OFFICIAL_SITES)
+
+
+def _official(url):
+    if not is_official(url):
+        raise ValueError(f"{url!r} is not an official website")
+
+
+def _collect(entry, tests):
+    problems = []
+    for test in tests:
+        try:
+            test()
+        except (ValueError, TypeError, KeyError) as error:
+            problems.append(f"{entry.get('id', '?')}: {error}")
+    return problems
+
+
+def _need(entry, *names):
+    for name in names:
+        if not str(entry.get(name) or "").strip():
+            raise ValueError(f"{name} is missing")
+
+
+def check_office(o):
+    tests = [lambda: _need(o, "id", "name_en", "name_ur", "does_en", "does_ur", "area",
+                           "complain_en", "complain_ur"),
+             lambda: _date(o["checked"]), lambda: _official(o["source"]), lambda: _official(o["website"])]
+    tests += [lambda p=p: dial(p) for p in o.get("phones", [])]
+    if o.get("complain_link"):
+        tests.append(lambda: _official(o["complain_link"]))
+    return _collect(o, tests)
+
+
+def check_guide(g, office_ids):
+    tests = [lambda: _need(g, "id", "title_en", "title_ur", "words", "area"), lambda: _date(g["checked"])]
+    if not g.get("steps"):
+        tests.append(lambda: _need(g, "steps"))
+    for step in g.get("steps", []):
+        tests.append(lambda s=step: _need(s, "en", "ur", "source"))
+        # A step from any other website must be marked, so the page can say so.
+        if step.get("confirmed", True) and not step.get("read_on"):
+            tests.append(lambda s=step: _official(s["source"]))
+    for part in ("bring", "cost"):
+        if g.get(part):
+            tests.append(lambda p=part: _official(g[f"{p}_source"]))
+            tests += [lambda line=line: _need(line, "en", "ur") for line in g[part]]
+    if bool(g.get("note_en")) != bool(g.get("note_ur")):
+        tests.append(lambda: _need(g, "note_en", "note_ur"))
+    problems = _collect(g, tests)
+    problems += [f"{g.get('id')}: unknown office {i}" for i in g.get("offices", []) if i not in office_ids]
+    return problems
+
+
+def guide_ok(guide):
+    return all(step.get("confirmed", True) for step in guide["steps"])
+
+
+def load_help():
+    """Return the offices and the guides."""
+    offices = json.loads(OFFICES.read_text(encoding="utf-8"))
+    guides = json.loads(GUIDES.read_text(encoding="utf-8"))
+    ids = [o.get("id") for o in offices]
+    problems = [p for o in offices for p in check_office(o)]
+    problems += [p for g in guides for p in check_guide(g, ids)]
+    for names in (ids, [g.get("id") for g in guides]):
+        problems += [f"{i}: used twice" for i in sorted({i for i in names if names.count(i) > 1})]
+    if problems:
+        raise SystemExit("Fix these entries first:\n  " + "\n  ".join(problems))
+    return offices, guides
 
 
 def check(entry, hospital):
@@ -114,9 +197,8 @@ def load():
     return contacts, hospitals
 
 
-def save_hospitals(hospitals):
-    HOSPITALS.write_text(json.dumps(hospitals, ensure_ascii=False, indent=2) + "\n",
-                         encoding="utf-8", newline="\n")
+def save(path, entries):
+    path.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def phone_ok(h):

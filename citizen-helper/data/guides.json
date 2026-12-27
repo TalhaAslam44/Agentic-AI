@@ -1,0 +1,546 @@
+[
+  {
+    "id": "lost-cnic",
+    "title_en": "My CNIC is lost",
+    "title_ur": "میرا شناختی کارڈ گم ہو گیا",
+    "words": "shanakhti card gum kho gaya id card lost stolen chori",
+    "area": "All Pakistan",
+    "note_en": null,
+    "note_ur": null,
+    "bring": [
+      {
+        "en": "Your CNIC number",
+        "ur": "آپ کا شناختی کارڈ نمبر"
+      },
+      {
+        "en": "For the police report: a copy of your CNIC",
+        "ur": "پولیس رپورٹ کے لیے: شناختی کارڈ کی کاپی"
+      }
+    ],
+    "bring_source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "steps": [
+      {
+        "en": "Report the loss to the police. In Islamabad, go to a Police Khidmat Markaz or the nearest police station. It is free and needs no affidavit.",
+        "ur": "پولیس کو گمشدگی کی رپورٹ دیں۔ اسلام آباد میں پولیس خدمت مرکز یا قریبی تھانے جائیں۔ یہ مفت ہے اور بیانِ حلفی کی ضرورت نہیں۔",
+        "source": "https://www.islamabadpolice.gov.pk/services/lost-report"
+      },
+      {
+        "en": "Apply to NADRA for a duplicate card, at a NADRA centre or in the PakID app. NADRA asks for your CNIC number.",
+        "ur": "نادرا سے ڈپلیکیٹ کارڈ کی درخواست دیں، نادرا سینٹر یا پاک آئی ڈی ایپ پر۔ نادرا آپ کا شناختی کارڈ نمبر مانگتا ہے۔",
+        "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new"
+      },
+      {
+        "en": "Choose how fast you need it, and pay the fee.",
+        "ur": "جتنی جلدی چاہیے وہ سروس چنیں اور فیس ادا کریں۔",
+        "source": "https://www.nadra.gov.pk/feeStructure"
+      },
+      {
+        "en": "Follow your application in the PakID app, or call 1777.",
+        "ur": "پاک آئی ڈی ایپ میں اپنی درخواست دیکھیں، یا 1777 پر کال کریں۔",
+        "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new"
+      }
+    ],
+    "cost": [
+      {
+        "en": "Normal card: Rs 400 (15 days), Rs 1,150 (12 days) or Rs 2,150 (6 days)",
+        "ur": "عام کارڈ: 400 روپے (15 دن)، 1,150 روپے (12 دن) یا 2,150 روپے (6 دن)"
+      },
+      {
+        "en": "Smart card: Rs 750 (31 days), Rs 1,500 (23 days) or Rs 2,500 (9 days)",
+        "ur": "سمارٹ کارڈ: 750 روپے (31 دن)، 1,500 روپے (23 دن) یا 2,500 روپے (9 دن)"
+      }
+    ],
+    "cost_source": "https://www.nadra.gov.pk/feeStructure",
+    "offices": [
+      "nadra",
+      "islamabad-police",
+      "mohtasib"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "renew-cnic",
+    "title_en": "Renew my CNIC",
+    "title_ur": "شناختی کارڈ کی تجدید",
+    "words": "shanakhti card renew expire id card",
+    "area": "All Pakistan",
+    "note_en": null,
+    "note_ur": null,
+    "bring": [
+      {
+        "en": "Your CNIC number",
+        "ur": "آپ کا شناختی کارڈ نمبر"
+      }
+    ],
+    "bring_source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new",
+    "steps": [
+      {
+        "en": "Apply before the card expires, or within one month after it.",
+        "ur": "کارڈ ختم ہونے سے پہلے، یا ختم ہونے کے ایک ماہ کے اندر درخواست دیں۔",
+        "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new"
+      },
+      {
+        "en": "Go to a NADRA centre, or use the PakID app.",
+        "ur": "نادرا سینٹر جائیں، یا پاک آئی ڈی ایپ استعمال کریں۔",
+        "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new"
+      },
+      {
+        "en": "Choose a normal or smart card and how fast you need it, then pay the fee.",
+        "ur": "عام یا سمارٹ کارڈ اور مطلوبہ رفتار چنیں، پھر فیس ادا کریں۔",
+        "source": "https://www.nadra.gov.pk/feeStructure"
+      },
+      {
+        "en": "Follow your application in the PakID app, or call 1777.",
+        "ur": "پاک آئی ڈی ایپ میں اپنی درخواست دیکھیں، یا 1777 پر کال کریں۔",
+        "source": "https://www.nadra.gov.pk/identityDocument/cnic?tab=nic&action=new"
+      }
+    ],
+    "cost": [
+      {
+        "en": "Normal card: Rs 400 (15 days), Rs 1,150 (12 days) or Rs 2,150 (6 days)",
+        "ur": "عام کارڈ: 400 روپے (15 دن)، 1,150 روپے (12 دن) یا 2,150 روپے (6 دن)"
+      },
+      {
+        "en": "Smart card: Rs 750 (31 days), Rs 1,500 (23 days) or Rs 2,500 (9 days)",
+        "ur": "سمارٹ کارڈ: 750 روپے (31 دن)، 1,500 روپے (23 دن) یا 2,500 روپے (9 دن)"
+      }
+    ],
+    "cost_source": "https://www.nadra.gov.pk/feeStructure",
+    "offices": [
+      "nadra",
+      "mohtasib"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "b-form",
+    "title_en": "Get a B-Form for my child",
+    "title_ur": "بچے کا ب فارم بنوانا",
+    "words": "b form bay form crc child bacha birth certificate juvenile",
+    "area": "All Pakistan",
+    "note_en": null,
+    "note_ur": null,
+    "bring": [
+      {
+        "en": "The child's computerised birth certificate",
+        "ur": "بچے کا کمپیوٹرائزڈ پیدائشی سرٹیفکیٹ"
+      },
+      {
+        "en": "If you are the guardian, not a parent: the guardianship certificate",
+        "ur": "اگر آپ والدین نہیں بلکہ سرپرست ہیں: سرپرستی کا سرٹیفکیٹ"
+      }
+    ],
+    "bring_source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new",
+    "steps": [
+      {
+        "en": "Get the birth certificate first, from your Union Council, Cantonment Board or CDA. NADRA won't make a B-Form without it.",
+        "ur": "پہلے یونین کونسل، کنٹونمنٹ بورڈ یا سی ڈی اے سے پیدائشی سرٹیفکیٹ لیں۔ اس کے بغیر نادرا ب فارم نہیں بناتا۔",
+        "source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new"
+      },
+      {
+        "en": "Go to a NADRA centre. Either parent can apply.",
+        "ur": "نادرا سینٹر جائیں۔ ماں یا باپ، کوئی بھی درخواست دے سکتا ہے۔",
+        "source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new"
+      },
+      {
+        "en": "Take the child with you if they are over 3, or if the B-Form is for a passport.",
+        "ur": "اگر بچہ 3 سال سے بڑا ہے، یا ب فارم پاسپورٹ کے لیے ہے، تو بچے کو ساتھ لے جائیں۔",
+        "source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new"
+      },
+      {
+        "en": "Pay the fee and collect the B-Form.",
+        "ur": "فیس ادا کریں اور ب فارم وصول کریں۔",
+        "source": "https://www.nadra.gov.pk/feeStructure"
+      },
+      {
+        "en": "Renew it when the child turns 3 and 10. It ends at 18, when they need a CNIC.",
+        "ur": "بچے کے 3 اور 10 سال کا ہونے پر اس کی تجدید کریں۔ یہ 18 سال پر ختم ہوتا ہے، پھر شناختی کارڈ بنتا ہے۔",
+        "source": "https://www.nadra.gov.pk/identityDocument/juvenile?action=new"
+      }
+    ],
+    "cost": [
+      {
+        "en": "Normal: Rs 50 (7 days)",
+        "ur": "عام: 50 روپے (7 دن)"
+      },
+      {
+        "en": "Fast: Rs 500 (1 day)",
+        "ur": "فوری: 500 روپے (1 دن)"
+      }
+    ],
+    "cost_source": "https://www.nadra.gov.pk/feeStructure",
+    "offices": [
+      "nadra",
+      "cda",
+      "mohtasib"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "passport",
+    "title_en": "Get or renew a passport",
+    "title_ur": "پاسپورٹ بنوانا یا تجدید",
+    "words": "passport renew banwana urgent lost",
+    "area": "All Pakistan",
+    "note_en": null,
+    "note_ur": null,
+    "bring": [
+      {
+        "en": "Your original CNIC and a photocopy",
+        "ur": "اصل شناختی کارڈ اور فوٹو کاپی"
+      },
+      {
+        "en": "Your old passport and a photocopy, if you have one",
+        "ur": "پرانا پاسپورٹ اور فوٹو کاپی، اگر ہے"
+      },
+      {
+        "en": "Government employees: a no-objection certificate from your department",
+        "ur": "سرکاری ملازمین: محکمے کا این او سی"
+      },
+      {
+        "en": "Lost passport: a police report with the old passport number",
+        "ur": "گمشدہ پاسپورٹ: پولیس رپورٹ جس میں پرانا پاسپورٹ نمبر ہو"
+      },
+      {
+        "en": "Under 18: the B-Form, both parents' original CNICs with photocopies, and one parent present",
+        "ur": "18 سال سے کم: ب فارم، والدین کے اصل شناختی کارڈ اور کاپیاں، اور ماں یا باپ ساتھ"
+      }
+    ],
+    "bring_source": "https://dgip.gov.pk/passport/ordinary-passport.php",
+    "steps": [
+      {
+        "en": "Go to a Regional Passport Office. You can also renew online.",
+        "ur": "ریجنل پاسپورٹ آفس جائیں۔ تجدید آن لائن بھی ہو سکتی ہے۔",
+        "source": "https://dgip.gov.pk/passport/process.php"
+      },
+      {
+        "en": "They take your photo and give you a token. Check your details on it, and report any mistake at once.",
+        "ur": "وہ آپ کی تصویر لے کر ٹوکن دیں گے۔ ٹوکن پر اپنی معلومات دیکھیں اور غلطی فوراً بتائیں۔",
+        "source": "https://dgip.gov.pk/passport/process.php"
+      },
+      {
+        "en": "Give your fingerprints and details, then have a short interview. Give a working mobile number to get SMS updates from 9988.",
+        "ur": "انگلیوں کے نشان اور معلومات دیں، پھر مختصر انٹرویو ہو گا۔ درست موبائل نمبر دیں تاکہ 9988 سے ایس ایم ایس ملیں۔",
+        "source": "https://dgip.gov.pk/passport/process.php"
+      },
+      {
+        "en": "Pay the fee by scanning the QR code on your token.",
+        "ur": "ٹوکن پر موجود کیو آر کوڈ سکین کر کے فیس ادا کریں۔",
+        "source": "https://dgip.gov.pk/passport/process.php"
+      },
+      {
+        "en": "Collect your passport. Normal takes 14 working days and urgent takes 5, plus delivery time.",
+        "ur": "پاسپورٹ وصول کریں۔ عام میں 14 اور ارجنٹ میں 5 کام کے دن لگتے ہیں، ترسیل کا وقت الگ ہے۔",
+        "source": "https://dgip.gov.pk/passport/ordinary-passport.php"
+      }
+    ],
+    "cost": [
+      {
+        "en": "36 pages, 5 years: Rs 9,000 normal, Rs 15,000 urgent",
+        "ur": "36 صفحات، 5 سال: عام 9,000 روپے، ارجنٹ 15,000 روپے"
+      },
+      {
+        "en": "36 pages, 10 years: Rs 13,500 normal, Rs 22,500 urgent",
+        "ur": "36 صفحات، 10 سال: عام 13,500 روپے، ارجنٹ 22,500 روپے"
+      }
+    ],
+    "cost_source": "https://dgip.gov.pk/passport/ordinary-passport.php",
+    "offices": [
+      "passports",
+      "citizen-portal",
+      "mohtasib"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "fir",
+    "title_en": "Report a crime (FIR)",
+    "title_ur": "جرم کی رپورٹ (ایف آئی آر)",
+    "words": "fir police case report crime chori thana",
+    "area": "Islamabad and Rawalpindi",
+    "note_en": "This is general information, not legal advice.",
+    "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔",
+    "bring": [],
+    "bring_source": null,
+    "steps": [
+      {
+        "en": "In danger now? Call 15 first.",
+        "ur": "ابھی خطرہ ہے؟ پہلے 15 پر کال کریں۔",
+        "source": "https://www.islamabadpolice.gov.pk/contact"
+      },
+      {
+        "en": "Go to the police station for the area where it happened. Tell them what happened, or give it in writing. If you only speak, the officer must write it down.",
+        "ur": "جس علاقے میں واقعہ ہوا وہاں کے تھانے جائیں۔ زبانی بتائیں یا لکھ کر دیں۔ زبانی بتانے پر افسر کو لکھنا ہوتا ہے۔",
+        "source": "https://punjabpolice.gov.pk/faqs"
+      },
+      {
+        "en": "Ask for a copy of the FIR, signed by an officer and stamped by the police station.",
+        "ur": "ایف آئی آر کی کاپی مانگیں جس پر افسر کے دستخط اور تھانے کی مہر ہو۔",
+        "source": "https://punjabpolice.gov.pk/faqs"
+      },
+      {
+        "en": "In Islamabad, you can also report an incident online.",
+        "ur": "اسلام آباد میں آپ واقعے کی اطلاع آن لائن بھی دے سکتے ہیں۔",
+        "source": "https://www.islamabadpolice.gov.pk/fms/report-incident"
+      },
+      {
+        "en": "Tell only the truth. Deliberately registering a false case can lead to six months in prison, a fine, or both.",
+        "ur": "صرف سچ بتائیں۔ جان بوجھ کر جھوٹا مقدمہ درج کروانے پر چھ ماہ قید، جرمانہ یا دونوں ہو سکتے ہیں۔",
+        "source": "https://punjabpolice.gov.pk/faqs"
+      }
+    ],
+    "cost": [
+      {
+        "en": "Certified copy later, in Islamabad: Rs 200, for the person who filed the FIR",
+        "ur": "بعد میں تصدیق شدہ کاپی، اسلام آباد میں: 200 روپے، صرف ایف آئی آر درج کروانے والے کے لیے"
+      }
+    ],
+    "cost_source": "https://www.islamabadpolice.gov.pk/services/fir-copy",
+    "offices": [
+      "islamabad-police",
+      "punjab-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "fir-refused",
+    "title_en": "The police won't register my FIR",
+    "title_ur": "پولیس میری ایف آئی آر درج نہیں کر رہی",
+    "words": "fir refuse nahi darj police inkar thana",
+    "area": "Islamabad and Rawalpindi",
+    "note_en": "This is general information, not legal advice. A lawyer can help with the court application.",
+    "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔ عدالتی درخواست میں وکیل مدد کر سکتا ہے۔",
+    "bring": [],
+    "bring_source": null,
+    "steps": [
+      {
+        "en": "Know your right: Punjab Police say no officer may refuse to register a case.",
+        "ur": "اپنا حق جانیں: پنجاب پولیس کے مطابق کوئی افسر مقدمہ درج کرنے سے انکار نہیں کر سکتا۔",
+        "source": "https://punjabpolice.gov.pk/faqs"
+      },
+      {
+        "en": "Tell a senior officer: the Sub-Divisional Police Officer, the Superintendent or the District Police Officer.",
+        "ur": "سینئر افسر کو بتائیں: ایس ڈی پی او، ایس پی یا ڈی پی او۔",
+        "source": "https://punjabpolice.gov.pk/faqs"
+      },
+      {
+        "en": "Call the police complaint line: 1715 in Islamabad, or 1787 in Rawalpindi.",
+        "ur": "پولیس کی شکایت لائن پر کال کریں: اسلام آباد میں 1715، راولپنڈی میں 1787۔",
+        "source": "https://www.islamabadpolice.gov.pk/contact"
+      },
+      {
+        "en": "Still refused? Apply to the Sessions Judge under section 22-A of the Criminal Procedure Code. If your report describes a crime the police must register, the judge can direct them to record the FIR.",
+        "ur": "پھر بھی انکار ہو تو ضابطہ فوجداری کی دفعہ 22-اے کے تحت سیشن جج کو درخواست دیں۔ اگر معاملہ ایسا جرم ہے جسے درج کرنا پولیس پر لازم ہے تو جج ایف آئی آر درج کرنے کی ہدایت دے سکتا ہے۔",
+        "source": "https://advocategeneral.punjab.gov.pk/22A_22B"
+      }
+    ],
+    "cost": [],
+    "cost_source": null,
+    "offices": [
+      "islamabad-police",
+      "punjab-police"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "online-fraud",
+    "title_en": "Online fraud or blackmail",
+    "title_ur": "آن لائن فراڈ یا بلیک میلنگ",
+    "words": "cyber crime scam fraud blackmail hack easypaisa jazzcash whatsapp facebook tasveer dhoka",
+    "area": "All Pakistan",
+    "note_en": "This is general information, not legal advice.",
+    "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔",
+    "bring": [],
+    "bring_source": null,
+    "steps": [
+      {
+        "en": "Lost money? Tell your bank or wallet company now, using the number on your card or in its app.",
+        "ur": "پیسے گئے ہیں؟ اپنے بینک یا والٹ کمپنی کو فوراً بتائیں، کارڈ یا ایپ پر لکھے نمبر سے۔",
+        "source": "https://sunwai.sbp.org.pk/faq.html",
+        "confirmed": false
+      },
+      {
+        "en": "Save the proof: screenshots, phone numbers, links and payment details.",
+        "ur": "ثبوت محفوظ کریں: سکرین شاٹ، فون نمبر، لنک اور ادائیگی کی تفصیل۔",
+        "source": "https://arynews.tv/nccia-issues-guidelines-for-citizens-on-registering-cybercrime-complaints-effectively",
+        "confirmed": false
+      },
+      {
+        "en": "Report it to the cybercrime agency (NCCIA): call 1799.",
+        "ur": "سائبر کرائم ایجنسی (این سی سی آئی اے) کو بتائیں: 1799 پر کال کریں۔",
+        "source": "https://pid.gov.pk/site/press_detail/29307"
+      },
+      {
+        "en": "Women in Islamabad can also call 1815, the Online Women Police Station.",
+        "ur": "اسلام آباد میں خواتین 1815، آن لائن خواتین پولیس اسٹیشن پر بھی کال کر سکتی ہیں۔",
+        "source": "https://www.islamabadpolice.gov.pk/contact"
+      },
+      {
+        "en": "If someone threatens to hurt you, call 15.",
+        "ur": "اگر کوئی نقصان پہنچانے کی دھمکی دے تو 15 پر کال کریں۔",
+        "source": "https://www.islamabadpolice.gov.pk/contact"
+      }
+    ],
+    "cost": [],
+    "cost_source": null,
+    "offices": [
+      "nccia",
+      "islamabad-police",
+      "pta"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "driving-licence",
+    "title_en": "Get a driving licence",
+    "title_ur": "ڈرائیونگ لائسنس بنوانا",
+    "words": "license licence learner driving gari bike car traffic",
+    "area": "Islamabad and Rawalpindi",
+    "note_en": null,
+    "note_ur": null,
+    "bring": [
+      {
+        "en": "Your CNIC",
+        "ur": "آپ کا شناختی کارڈ"
+      },
+      {
+        "en": "Rawalpindi, online: a photo of your face and pictures of both sides of your CNIC",
+        "ur": "راولپنڈی، آن لائن: چہرے کی تصویر اور شناختی کارڈ کے دونوں طرف کی تصاویر"
+      },
+      {
+        "en": "Rawalpindi, over 50: a medical certificate from a government doctor",
+        "ur": "راولپنڈی، 50 سال سے زیادہ عمر: سرکاری ڈاکٹر کا میڈیکل سرٹیفکیٹ"
+      }
+    ],
+    "bring_source": "https://dlims.punjab.gov.pk",
+    "steps": [
+      {
+        "en": "Get a learner permit first. In Islamabad, use the online portal or a Police Khidmat Markaz, such as F-6, which is open 24 hours.",
+        "ur": "پہلے لرنر پرمٹ لیں۔ اسلام آباد میں آن لائن پورٹل یا پولیس خدمت مرکز استعمال کریں، جیسے ایف-6 جو 24 گھنٹے کھلا ہے۔",
+        "source": "https://www.islamabadpolice.gov.pk/contact"
+      },
+      {
+        "en": "In Rawalpindi, apply online through Punjab's Dastak service.",
+        "ur": "راولپنڈی میں پنجاب کی دستک سروس سے آن لائن درخواست دیں۔",
+        "source": "https://dlims.punjab.gov.pk"
+      },
+      {
+        "en": "Practise with your learner permit. Punjab requires 6 weeks before the driving test.",
+        "ur": "لرنر پرمٹ کے ساتھ مشق کریں۔ پنجاب میں ڈرائیونگ ٹیسٹ سے پہلے 6 ہفتے لازمی ہیں۔",
+        "source": "https://punjabpolice.gov.pk/faqs"
+      },
+      {
+        "en": "Apply for the regular licence and take the driving test. In Islamabad, call 051-9001541 for the current rules and fees.",
+        "ur": "مستقل لائسنس کی درخواست دیں اور ڈرائیونگ ٹیسٹ دیں۔ اسلام آباد میں موجودہ قواعد اور فیس کے لیے 051-9001541 پر کال کریں۔",
+        "source": "https://dlims.islamabadpolice.gov.pk/"
+      }
+    ],
+    "cost": [
+      {
+        "en": "Punjab learner permit: Rs 500 for each type, such as bike or car",
+        "ur": "پنجاب لرنر پرمٹ: ہر قسم کے 500 روپے، جیسے موٹر سائیکل یا کار"
+      }
+    ],
+    "cost_source": "https://dlims.punjab.gov.pk",
+    "offices": [
+      "islamabad-licence",
+      "punjab-licence"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "electricity-bill",
+    "title_en": "My electricity bill is wrong",
+    "title_ur": "بجلی کا بل غلط ہے",
+    "words": "bijli bill zyada ghalat meter reading iesco wapda detection",
+    "area": "Islamabad and Rawalpindi",
+    "note_en": null,
+    "note_ur": null,
+    "bring": [],
+    "bring_source": null,
+    "steps": [
+      {
+        "en": "Complain to IESCO: call 118, send an SMS to 8118, or use the online complaint page.",
+        "ur": "آئیسکو کو شکایت کریں: 118 پر کال، 8118 پر ایس ایم ایس، یا آن لائن شکایت۔",
+        "source": "https://ccms.pitc.com.pk/"
+      },
+      {
+        "en": "You can also go to your IESCO sub-division office or customer service centre. Ask for a receipt with the date they will answer.",
+        "ur": "آپ آئیسکو کے سب ڈویژن دفتر یا کسٹمر سروس سینٹر بھی جا سکتے ہیں۔ رسید مانگیں جس پر جواب کی تاریخ ہو۔",
+        "source": "https://iesco.com.pk/storage/CSM.pdf"
+      },
+      {
+        "en": "Know the time limits: 7 days for a wrong reading or calculation, 15 days for a detection bill, and two billing cycles for a faulty meter.",
+        "ur": "وقت کی حد جانیں: غلط ریڈنگ یا حساب 7 دن، ڈیٹیکشن بل 15 دن، خراب میٹر دو بلنگ سائیکل۔",
+        "source": "https://iesco.com.pk/storage/CSM.pdf"
+      },
+      {
+        "en": "Not solved? Complain to NEPRA online, within one year. Complain to IESCO first, because NEPRA will ask.",
+        "ur": "حل نہ ہو تو ایک سال کے اندر نیپرا کو آن لائن شکایت کریں۔ پہلے آئیسکو کو شکایت کریں کیونکہ نیپرا پوچھے گا۔",
+        "source": "https://nepra.org.pk/CAD-Database/CMS-CAD/cregister.php"
+      }
+    ],
+    "cost": [],
+    "cost_source": null,
+    "offices": [
+      "iesco",
+      "nepra"
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "office-complaint",
+    "title_en": "A government office isn't helping me",
+    "title_ur": "سرکاری دفتر میری مدد نہیں کر رہا",
+    "words": "complaint shikayat sarkari daftar mohtasib rishwat delay",
+    "area": "All Pakistan",
+    "note_en": null,
+    "note_ur": null,
+    "bring": [
+      {
+        "en": "A copy of your CNIC",
+        "ur": "شناختی کارڈ کی کاپی"
+      },
+      {
+        "en": "Copies of your documents, and any reply from the office",
+        "ur": "اپنے کاغذات اور دفتر کے جواب کی کاپیاں"
+      }
+    ],
+    "bring_source": "https://www.mohtasib.gov.pk/Detail/ODE2MWM4M2QtNDM5NS00OTc2LThlZmEtYzQ0NzViYWFmMTgz",
+    "steps": [
+      {
+        "en": "Complain to the office itself first, and keep any reply.",
+        "ur": "پہلے اسی دفتر میں شکایت کریں اور جو جواب ملے سنبھال کر رکھیں۔",
+        "source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2"
+      },
+      {
+        "en": "Use the Pakistan Citizen's Portal app. Register with your CNIC and mobile number, then send your complaint.",
+        "ur": "پاکستان سٹیزن پورٹل ایپ استعمال کریں۔ شناختی کارڈ اور موبائل نمبر سے رجسٹر ہوں، پھر شکایت بھیجیں۔",
+        "source": "https://citizenportal.gov.pk"
+      },
+      {
+        "en": "For a federal office, such as NADRA or passports, complain to the Federal Ombudsman within 3 months. You don't need a lawyer.",
+        "ur": "وفاقی دفتر، جیسے نادرا یا پاسپورٹ، کے لیے 3 ماہ کے اندر وفاقی محتسب کو شکایت کریں۔ وکیل کی ضرورت نہیں۔",
+        "source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2"
+      },
+      {
+        "en": "The Ombudsman can't take cases already in court, defence or foreign matters, or complaints about your own government job.",
+        "ur": "محتسب عدالت میں چلنے والے مقدمات، دفاع یا خارجہ کے معاملات، یا آپ کی اپنی سرکاری ملازمت کی شکایات نہیں لے سکتا۔",
+        "source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2"
+      }
+    ],
+    "cost": [
+      {
+        "en": "Complaining to the Federal Ombudsman is free",
+        "ur": "وفاقی محتسب کو شکایت مفت ہے"
+      }
+    ],
+    "cost_source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2",
+    "offices": [
+      "mohtasib",
+      "citizen-portal",
+      "cda"
+    ],
+    "checked": "2026-12-27"
+  }
+]

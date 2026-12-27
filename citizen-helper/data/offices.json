@@ -1,0 +1,271 @@
+[
+  {
+    "id": "nadra",
+    "name_en": "NADRA",
+    "name_ur": "نادرا",
+    "does_en": "CNIC, B-Form and family certificates",
+    "does_ur": "شناختی کارڈ، ب فارم اور خاندانی سرٹیفکیٹ",
+    "words": "shanakhti card id card bform",
+    "area": "All Pakistan",
+    "phones": [
+      "1777",
+      "051-111-786-100"
+    ],
+    "website": "https://www.nadra.gov.pk",
+    "complain_en": "Use NADRA's complaint website, or email csd@nadra.gov.pk",
+    "complain_ur": "نادرا کی شکایات کی ویب سائٹ استعمال کریں، یا csd@nadra.gov.pk پر ای میل کریں",
+    "source": "https://www.nadra.gov.pk",
+    "checked": "2026-12-27",
+    "complain_link": "https://complaints.nadra.gov.pk/"
+  },
+  {
+    "id": "passports",
+    "name_en": "Passport office (DGIP)",
+    "name_ur": "پاسپورٹ آفس",
+    "does_en": "New, renewed and lost passports",
+    "does_ur": "نیا، تجدید شدہ یا گمشدہ پاسپورٹ",
+    "words": "passport visa",
+    "area": "All Pakistan",
+    "phones": [
+      "051-111-344-777"
+    ],
+    "website": "https://dgip.gov.pk",
+    "complain_en": "Use the Pakistan Citizen's Portal, or email info@dgip.gov.pk",
+    "complain_ur": "پاکستان سٹیزن پورٹل استعمال کریں، یا info@dgip.gov.pk پر ای میل کریں",
+    "source": "https://dgip.gov.pk/passport/process.php",
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "islamabad-police",
+    "name_en": "Islamabad Police",
+    "name_ur": "اسلام آباد پولیس",
+    "does_en": "Crime, lost reports, police certificates",
+    "does_ur": "جرائم، گمشدگی کی رپورٹ، پولیس سرٹیفکیٹ",
+    "words": "police thana fir",
+    "area": "Islamabad",
+    "phones": [
+      "15",
+      "1715",
+      "051-9259370"
+    ],
+    "website": "https://www.islamabadpolice.gov.pk",
+    "complain_en": "Call 1715, the police chief's complaint line",
+    "complain_ur": "آئی جی کی شکایت لائن 1715 پر کال کریں",
+    "source": "https://www.islamabadpolice.gov.pk/contact",
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "punjab-police",
+    "name_en": "Punjab Police",
+    "name_ur": "پنجاب پولیس",
+    "does_en": "Crime and police services in Rawalpindi",
+    "does_ur": "راولپنڈی میں جرائم اور پولیس کی خدمات",
+    "words": "police thana fir pindi",
+    "area": "Rawalpindi",
+    "phones": [
+      "15",
+      "1787"
+    ],
+    "website": "https://punjabpolice.gov.pk",
+    "complain_en": "Call or send an SMS to 1787",
+    "complain_ur": "1787 پر کال یا ایس ایم ایس کریں",
+    "source": "https://punjabpolice.gov.pk",
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "islamabad-licence",
+    "name_en": "Islamabad driving licence office",
+    "name_ur": "اسلام آباد ڈرائیونگ لائسنس دفتر",
+    "does_en": "Learner permits and driving licences",
+    "does_ur": "لرنر پرمٹ اور ڈرائیونگ لائسنس",
+    "words": "license licence learner traffic",
+    "area": "Islamabad",
+    "phones": [
+      "051-9001541",
+      "1915"
+    ],
+    "website": "https://dlims.islamabadpolice.gov.pk/",
+    "complain_en": "Call 1915 or 1715",
+    "complain_ur": "1915 یا 1715 پر کال کریں",
+    "source": "https://www.islamabadpolice.gov.pk/contact",
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "punjab-licence",
+    "name_en": "Punjab driving licence (DLIMS)",
+    "name_ur": "پنجاب ڈرائیونگ لائسنس",
+    "does_en": "Learner permits and driving licences",
+    "does_ur": "لرنر پرمٹ اور ڈرائیونگ لائسنس",
+    "words": "license licence learner traffic dastak",
+    "area": "Rawalpindi",
+    "phones": [
+      "042-99202892"
+    ],
+    "website": "https://dlims.punjab.gov.pk",
+    "complain_en": "Email info@dlims.punjab.gov.pk",
+    "complain_ur": "info@dlims.punjab.gov.pk پر ای میل کریں",
+    "source": "https://dlims.punjab.gov.pk",
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "nccia",
+    "name_en": "Cybercrime agency (NCCIA)",
+    "name_ur": "سائبر کرائم ایجنسی (این سی سی آئی اے)",
+    "does_en": "Online blackmail, fraud, fake accounts and hacking",
+    "does_ur": "آن لائن بلیک میلنگ، فراڈ، جعلی اکاؤنٹ اور ہیکنگ",
+    "words": "cyber crime online fraud blackmail hacking facebook whatsapp",
+    "area": "All Pakistan",
+    "phones": [
+      "1799"
+    ],
+    "website": "https://www.nccia.gov.pk",
+    "complain_en": "Use the Pakistan Citizen's Portal",
+    "complain_ur": "پاکستان سٹیزن پورٹل استعمال کریں",
+    "source": "https://pid.gov.pk/site/press_detail/29307",
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "fia",
+    "name_en": "FIA",
+    "name_ur": "ایف آئی اے",
+    "does_en": "Human trafficking, corruption and immigration crime",
+    "does_ur": "انسانی سمگلنگ، بدعنوانی اور امیگریشن کے جرائم",
+    "words": "trafficking agent visa fraud corruption rishwat",
+    "area": "All Pakistan",
+    "phones": [
+      "1991",
+      "051-111-345-786"
+    ],
+    "website": "https://www.fia.gov.pk",
+    "complain_en": "Complain online, or email complaints@fia.gov.pk",
+    "complain_ur": "آن لائن شکایت کریں، یا complaints@fia.gov.pk پر ای میل کریں",
+    "source": "https://www.fia.gov.pk/fia-new/public/contact",
+    "checked": "2026-12-27",
+    "complain_link": "https://complaint.fia.gov.pk/"
+  },
+  {
+    "id": "iesco",
+    "name_en": "IESCO (electricity)",
+    "name_ur": "آئیسکو (بجلی)",
+    "does_en": "Electricity bills, meters and power cuts",
+    "does_ur": "بجلی کے بل، میٹر اور بجلی کی بندش",
+    "words": "bijli bill meter light load shedding wapda",
+    "area": "Islamabad and Rawalpindi",
+    "phones": [
+      "118"
+    ],
+    "website": "https://iesco.com.pk",
+    "complain_en": "Call 118, or send an SMS to 8118. Not solved? Go to NEPRA",
+    "complain_ur": "118 پر کال کریں، یا 8118 پر ایس ایم ایس کریں۔ حل نہ ہو تو نیپرا جائیں",
+    "source": "https://iesco.com.pk",
+    "checked": "2026-12-27",
+    "complain_link": "https://ccms.pitc.com.pk/"
+  },
+  {
+    "id": "sngpl",
+    "name_en": "SNGPL (gas)",
+    "name_ur": "سوئی ناردرن گیس",
+    "does_en": "Gas bills, connections and leaks",
+    "does_ur": "گیس کے بل، کنکشن اور لیکیج",
+    "words": "gas bill sui leak",
+    "area": "Islamabad and Rawalpindi",
+    "phones": [
+      "1199",
+      "051-9257710"
+    ],
+    "website": "https://www.sngpl.com.pk",
+    "complain_en": "Complain online, or email billing@sngpl.com.pk about a bill",
+    "complain_ur": "آن لائن شکایت کریں، یا بل کے لیے billing@sngpl.com.pk پر ای میل کریں",
+    "source": "https://www.sngpl.com.pk/page.jsp?pgids=0&pgname=contact%20us&secs=ss7xa852op845&cats=ct456712337&artcl=artuyh709123465",
+    "checked": "2026-12-27",
+    "complain_link": "https://www.sngpl.com.pk/complaints.jsp?mdids=89"
+  },
+  {
+    "id": "nepra",
+    "name_en": "NEPRA",
+    "name_ur": "نیپرا",
+    "does_en": "When the electricity company doesn't fix your complaint",
+    "does_ur": "جب بجلی کمپنی آپ کی شکایت حل نہ کرے",
+    "words": "bijli bill electricity",
+    "area": "All Pakistan",
+    "phones": [
+      "051-2013200"
+    ],
+    "website": "https://nepra.org.pk",
+    "complain_en": "Complain online within one year of the problem",
+    "complain_ur": "مسئلے کے ایک سال کے اندر آن لائن شکایت کریں",
+    "source": "https://nepra.org.pk/Contact.php",
+    "checked": "2026-12-27",
+    "complain_link": "https://nepra.org.pk/CAD-Database/CMS-CAD/cregister.php"
+  },
+  {
+    "id": "cda",
+    "name_en": "CDA and Islamabad city services",
+    "name_ur": "سی ڈی اے اور اسلام آباد شہری خدمات",
+    "does_en": "Water, streets, plots and city services",
+    "does_ur": "پانی، گلیاں، پلاٹ اور شہری خدمات",
+    "words": "pani water plot sarak street light mci",
+    "area": "Islamabad",
+    "phones": [
+      "051-9253016",
+      "051-9252962"
+    ],
+    "website": "https://www.cda.gov.pk",
+    "complain_en": "These numbers are the complaints cell. Email cdacares@cda.gov.pk",
+    "complain_ur": "یہی نمبر شکایات سیل کے ہیں۔ ای میل cdacares@cda.gov.pk",
+    "source": "https://www.cda.gov.pk/public/contactUs",
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "mohtasib",
+    "name_en": "Federal Ombudsman (Wafaqi Mohtasib)",
+    "name_ur": "وفاقی محتسب",
+    "does_en": "Free help when a federal office treats you unfairly",
+    "does_ur": "وفاقی دفتر کی ناانصافی پر مفت مدد",
+    "words": "mohtasib complaint shikayat ombudsman",
+    "area": "All Pakistan",
+    "phones": [
+      "1055"
+    ],
+    "website": "https://www.mohtasib.gov.pk",
+    "complain_en": "Complain in person, by post, online or by email to complaints@mohtasib.gov.pk",
+    "complain_ur": "خود جا کر، ڈاک، آن لائن یا complaints@mohtasib.gov.pk پر شکایت کریں",
+    "source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2",
+    "checked": "2026-12-27",
+    "complain_link": "https://www.mohtasib.gov.pk/Detail/NWRkZDJmMTYtZmRiOC00MTAyLTk2ZDItZGVlNTkxMTdmNTEz"
+  },
+  {
+    "id": "citizen-portal",
+    "name_en": "Pakistan Citizen's Portal",
+    "name_ur": "پاکستان سٹیزن پورٹل",
+    "does_en": "One app for complaints about government offices",
+    "does_ur": "سرکاری دفاتر کی شکایات کے لیے ایک ایپ",
+    "words": "complaint shikayat app pmdu",
+    "area": "All Pakistan",
+    "phones": [],
+    "website": "https://citizenportal.gov.pk",
+    "complain_en": "Register with your CNIC and mobile number, then send your complaint",
+    "complain_ur": "شناختی کارڈ اور موبائل نمبر سے رجسٹر ہوں، پھر شکایت بھیجیں",
+    "source": "https://citizenportal.gov.pk",
+    "checked": "2026-12-27",
+    "complain_link": "https://web.citizenportal.gov.pk"
+  },
+  {
+    "id": "pta",
+    "name_en": "PTA (telecom)",
+    "name_ur": "پی ٹی اے (ٹیلی کام)",
+    "does_en": "Mobile networks, SIMs and phone registration",
+    "does_ur": "موبائل نیٹ ورک، سم اور فون رجسٹریشن",
+    "words": "sim mobile internet jazz zong ufone telenor imei",
+    "area": "All Pakistan",
+    "phones": [
+      "0800-55055"
+    ],
+    "website": "https://www.pta.gov.pk",
+    "complain_en": "Complain online, or call the helpline",
+    "complain_ur": "آن لائن شکایت کریں، یا ہیلپ لائن پر کال کریں",
+    "source": "https://www.pta.gov.pk/category/complaints",
+    "checked": "2026-12-27",
+    "complain_link": "https://complaint.pta.gov.pk/userlogin.aspx"
+  }
+]

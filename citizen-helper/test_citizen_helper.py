@@ -9,10 +9,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import build as builder
-from checklist import record
-from records import check, dial, load, public_view
+from checklist import confirm_step, record
+from records import (check, check_guide, check_office, dial, guide_ok, is_official, load, load_help,
+                     public_view)
 
 CONTACTS, HOSPITALS = load()
+OFFICES, GUIDES = load_help()
 TODAY = date.today().isoformat()
 
 
@@ -44,7 +46,7 @@ class Page(HTMLParser):
 class DataTests(unittest.TestCase):
     def test_dialling(self):
         for phone, right in (("15", "15"), ("1122", "1122"), ("051-9261170", "+92519261170"),
-                             ("051-111-644-911", "+9251111644911"), ("0335-1527300", "+923351527300")):
+                             ("051-111-644-911", "+9251111644911"), ("0335-1527300", "+923351527300"), ("0800-55055", "080055055")):
             self.assertEqual(dial(phone), right)
         for bad in ("", "5", "051", "9261170", "abc", "051-92611701234"):
             with self.subTest(bad), self.assertRaises(ValueError):
@@ -66,6 +68,47 @@ class DataTests(unittest.TestCase):
         for key in (lambda h: h["phone"], lambda h: (h["lat"], h["lon"])):
             values = [key(h) for h in HOSPITALS if key(h)]
             self.assertEqual(len(values), len(set(values)))
+
+
+class GuideTests(unittest.TestCase):
+    def guide(self, id="lost-cnic"):
+        return copy.deepcopy(next(g for g in GUIDES if g["id"] == id))
+
+    def test_official_websites(self):
+        for url in ("https://www.nadra.gov.pk/x", "https://iesco.com.pk", "https://ccms.pitc.com.pk/"):
+            self.assertTrue(is_official(url), url)
+        for url in ("http://www.nadra.gov.pk", "https://nadra.gov.pk.example.com", "https://fakeiesco.com.pk",
+                    "https://example.com/?a=.gov.pk", "https://arynews.tv", None):
+            self.assertFalse(is_official(url), url)
+
+    def test_bad_guides_are_caught(self):
+        ids = [o["id"] for o in OFFICES]
+        self.assertEqual(check_guide(self.guide(), ids), [])
+        news = self.guide()
+        news["steps"][0]["source"] = "https://arynews.tv/story"
+        self.assertTrue(check_guide(news, ids))
+        no_urdu = self.guide()
+        no_urdu["steps"][1]["ur"] = ""
+        self.assertTrue(check_guide(no_urdu, ids))
+        for change in ({"steps": []}, {"offices": ["nobody"]}, {"cost_source": None}, {"checked": "2999-01-01"}):
+            with self.subTest(change):
+                self.assertTrue(check_guide(self.guide() | change, ids))
+
+    def test_bad_offices_are_caught(self):
+        self.assertTrue(check_office(OFFICES[0] | {"phones": ["12345678"]}))
+        self.assertTrue(check_office(OFFICES[0] | {"complain_link": "https://example.com"}))
+
+    def test_confirming_a_step(self):
+        guides = copy.deepcopy(GUIDES)
+        for bad in (("nothing", 1), ("online-fraud", 0), ("online-fraud", None), ("online-fraud", 99)):
+            with self.subTest(bad), self.assertRaises(SystemExit):
+                confirm_step(guides, *bad, TODAY)
+        fraud = next(g for g in guides if g["id"] == "online-fraud")
+        self.assertFalse(guide_ok(fraud))
+        for number in (1, 2):
+            confirm_step(guides, "online-fraud", number, TODAY)
+        self.assertTrue(guide_ok(fraud))
+        self.assertEqual(check_guide(fraud, [o["id"] for o in OFFICES]), [])
 
 
 class CallTests(unittest.TestCase):
@@ -105,11 +148,11 @@ class CallTests(unittest.TestCase):
 
 
 class BuildTests(unittest.TestCase):
-    def make(self, hospitals=HOSPITALS, public=False, contacts=CONTACTS):
+    def make(self, hospitals=HOSPITALS, public=False, contacts=CONTACTS, guides=GUIDES):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         site = Path(folder.name) / "site"
-        version = builder.build(contacts, hospitals, public, site)
+        version = builder.build(contacts, hospitals, OFFICES, guides, public, site)
         return site, version, (site / "index.html").read_text(encoding="utf-8")
 
     def ready(self):
@@ -126,10 +169,39 @@ class BuildTests(unittest.TestCase):
             self.assertIn("tel:" + dial(entry["phone"]), links)
 
     def test_page_is_well_formed_and_in_both_languages(self):
-        _, _, text = self.make()
-        page = Page(text)
-        self.assertEqual((page.errors, page.open), ([], []))
-        self.assertEqual(text.count('class="t" lang="en"'), text.count('class="t" lang="ur"'))
+        site, _, _ = self.make()
+        files = list(site.glob("*.html"))
+        self.assertEqual(len(files), 3 + len(GUIDES))
+        for file in files:
+            text = file.read_text(encoding="utf-8")
+            page = Page(text)
+            with self.subTest(file.name):
+                self.assertEqual((page.errors, page.open), ([], []))
+                self.assertEqual(text.count('class="t" lang="en"'), text.count('class="t" lang="ur"'))
+                for link in page.links:
+                    if not link.startswith(("http", "tel:")):
+                        self.assertTrue((site / link).is_file(), link)
+
+    def test_every_other_page_offers_emergency_numbers(self):
+        site, _, _ = self.make()
+        for file in site.glob("*.html"):
+            links = Page(file.read_text(encoding="utf-8")).links
+            self.assertTrue({"tel:15", "tel:1122"} <= set(links), file.name)
+
+    def test_every_step_shows_its_source(self):
+        site, _, _ = self.make()
+        for g in GUIDES:
+            links = Page((site / f"guide-{g['id']}.html").read_text(encoding="utf-8")).links
+            for step in g["steps"]:
+                self.assertIn(step["source"], links)
+
+    def test_unconfirmed_guide_is_marked_and_kept_out_of_public(self):
+        site, _, _ = self.make()
+        self.assertIn("Not confirmed", (site / "guide-online-fraud.html").read_text(encoding="utf-8"))
+        site, _, _ = self.make(self.ready(), public=True)
+        self.assertFalse((site / "guide-online-fraud.html").exists())
+        self.assertNotIn("online-fraud", (site / "guides.html").read_text(encoding="utf-8"))
+        self.assertNotIn("Test version", (site / "guides.html").read_text(encoding="utf-8"))
 
     def test_test_version_warns(self):
         _, _, text = self.make()
@@ -170,9 +242,11 @@ class BuildTests(unittest.TestCase):
         self.assertNotEqual(self.make(contacts=changed)[1], version)
 
     def test_page_loads_nothing_from_other_sites(self):
-        _, _, text = self.make()
-        for address in re.findall(r'(?:src|<link[^>]*href)="([^"]+)"', text):
-            self.assertFalse(address.startswith(("http", "//")), address)
+        site, _, _ = self.make()
+        for file in site.glob("*.html"):
+            for address in re.findall(r'(?:src|<link[^>]*href)="([^"]+)"', file.read_text(encoding="utf-8")):
+                self.assertFalse(address.startswith(("http", "//")), address)
+                self.assertTrue((site / address).is_file(), address)
 
 
 if __name__ == "__main__":

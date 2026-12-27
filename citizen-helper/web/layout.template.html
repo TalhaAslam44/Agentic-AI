@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="{{page_about}}">
+<meta name="theme-color" content="#a61b1b">
+<title>{{page_title}}</title>
+{{extra_style}}<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <h1>{{heading}}</h1>
+  <div class="lang" role="group" aria-label="Language / زبان" hidden>
+    <button type="button" data-set="en" lang="en">English</button>
+    <button type="button" data-set="ur" lang="ur">اردو</button>
+  </div>
+</header>
+<nav aria-label="Pages">{{nav}}</nav>
+{{danger}}
+{{banner}}
+<p id="update" class="banner" role="status" hidden>{{update}} <button type="button" id="refresh">{{refresh}}</button></p>
+<main>
+{{content}}
+</main>
+<footer>
+  <p>{{unofficial}}</p>
+  <p>{{privacy}}</p>
+  <p>{{credit}}</p>
+</footer>
+<div id="messages" hidden>{{messages}}</div>
+<script src="app.js" defer></script>
+{{extra_script}}</body>
+</html>
