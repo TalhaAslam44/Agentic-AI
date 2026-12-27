@@ -18,6 +18,7 @@ deployable service. See [ROADMAP.md](ROADMAP.md) for the full plan.
 | Project | What it does | Built with |
 |---------|--------------|------------|
 | [Bill and expense agent](bill-agent/) | Reads bill photos, then answers questions about spending and due dates | Python, Gemini, SQLite |
+| [Citizen helper](citizen-helper/) (test version) | Emergency numbers, hospitals, step-by-step guides and government contacts for Islamabad and Rawalpindi, with AI answers from checked sources | Python, Gemini, FastAPI, JavaScript |
 | [Medicine reminder bot](medicine-reminder-bot/) | Reminds a parent on WhatsApp and alerts the family if a dose isn't confirmed | Python, WhatsApp Cloud API, SQLite |
 
 ## Running a project
