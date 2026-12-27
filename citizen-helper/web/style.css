@@ -67,3 +67,11 @@ nav a[aria-current] { border-color: var(--ink); font-weight: 600; }
 .box ul { margin: 0; padding-inline-start: 20px; }
 @media (min-width: 640px) { .list { grid-template-columns: 1fr 1fr; } }
 .list a.guide .soft { display: block; }
+#question { font: inherit; width: 100%; padding: 10px 14px; border: 1px solid var(--soft); border-radius: 10px; background: var(--card); color: var(--ink); resize: vertical; }
+#send { margin-top: 8px; background: #1b5cab; border-color: #1b5cab; color: #fff; min-width: 120px; }
+#send:disabled { opacity: .6; }
+.reply { white-space: pre-line; font-size: 18px; overflow-wrap: anywhere; }
+.reply[dir="rtl"] { line-height: 2; }
+.urgent { font-size: 21px; font-weight: 700; margin: 18px 0 10px; }
+.both .t[lang] { display: block !important; }
+@media (max-width: 480px) { nav { gap: 6px; } nav a { padding: 9px 2px; font-size: 15px; } }

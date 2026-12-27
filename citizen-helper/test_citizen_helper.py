@@ -171,7 +171,7 @@ class BuildTests(unittest.TestCase):
     def test_page_is_well_formed_and_in_both_languages(self):
         site, _, _ = self.make()
         files = list(site.glob("*.html"))
-        self.assertEqual(len(files), 3 + len(GUIDES))
+        self.assertEqual(len(files), 4 + len(GUIDES))
         for file in files:
             text = file.read_text(encoding="utf-8")
             page = Page(text)
@@ -180,7 +180,7 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(text.count('class="t" lang="en"'), text.count('class="t" lang="ur"'))
                 for link in page.links:
                     if not link.startswith(("http", "tel:")):
-                        self.assertTrue((site / link).is_file(), link)
+                        self.assertTrue((site / link.split("#")[0]).is_file(), link)
 
     def test_every_other_page_offers_emergency_numbers(self):
         site, _, _ = self.make()
@@ -202,6 +202,11 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((site / "guide-online-fraud.html").exists())
         self.assertNotIn("online-fraud", (site / "guides.html").read_text(encoding="utf-8"))
         self.assertNotIn("Test version", (site / "guides.html").read_text(encoding="utf-8"))
+
+    def test_ask_is_not_in_the_public_version(self):
+        site, _, text = self.make(self.ready(), public=True)
+        self.assertFalse(list(site.glob("ask*")))
+        self.assertNotIn("ask.html", text)
 
     def test_test_version_warns(self):
         _, _, text = self.make()

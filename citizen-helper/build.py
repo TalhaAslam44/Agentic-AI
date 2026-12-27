@@ -104,7 +104,7 @@ def main_call(c):
 
 
 def more_call(c):
-    return (f'<li><b>{both(c["name_en"], c["name_ur"])}</b>'
+    return (f'<li data-helpline="{E(c["id"])}"><b>{both(c["name_en"], c["name_ur"])}</b>'
             f'<div class="soft">{both(c["for_en"], c["for_ur"])}</div>'
             f'<div class="soft">{both(c["area"], AREAS[c["area"]])}</div>'
             f'<div class="actions"><a class="tel" href="tel:{dial(c["phone"])}">{E(c["phone"])}</a></div>'
@@ -139,6 +139,27 @@ def hospital(h):
 
 PAGES = (("index.html", "Emergency", "ہنگامی"), ("guides.html", "Guides", "رہنمائی"),
          ("offices.html", "Offices", "دفاتر"))
+ASK = ("ask.html", "Ask", "پوچھیں")  # only in the test version, which stays on this computer
+
+
+ASK_PRIVACY = ("Your question is sent to Google's Gemini, and Google may use it. Don't write names or private "
+               "details. CNIC, phone and bank numbers are removed before it is sent. We don't save questions.",
+               "آپ کا سوال گوگل جیمنائی کو بھیجا جاتا ہے، اور گوگل اسے استعمال کر سکتا ہے۔ نام یا نجی معلومات نہ لکھیں۔ "
+               "شناختی کارڈ، فون اور بینک نمبر بھیجنے سے پہلے ہٹا دیے جاتے ہیں۔ ہم سوال محفوظ نہیں کرتے۔")
+URGENT = {
+    "medical": (("This sounds like a medical emergency. Call 1122 now.",
+                 "یہ طبی ایمرجنسی لگتی ہے۔ ابھی 1122 پر کال کریں۔"), ("rescue", "edhi")),
+    "fire": (("This sounds dangerous. Call 1122 now.", "یہ خطرناک لگتا ہے۔ ابھی 1122 پر کال کریں۔"),
+             ("rescue", "police")),
+    "danger": (("You may be in danger. Call 15 now.", "آپ خطرے میں ہو سکتے ہیں۔ ابھی 15 پر کال کریں۔"),
+               ("police", "rescue")),
+    "self_harm": (("You matter, and you don't have to face this alone. Call 1122 now, or go to the nearest hospital. "
+                   "Stay with someone you trust.",
+                   "آپ اہم ہیں، اور آپ اکیلے نہیں ہیں۔ ابھی 1122 پر کال کریں، یا قریبی ہسپتال جائیں۔ "
+                   "کسی قابلِ اعتماد شخص کے ساتھ رہیں۔"), ("rescue", "edhi")),
+}
+EXAMPLES = (("en", "How do I renew my CNIC?"), ("ur", "بچے کا ب فارم کیسے بنتا ہے؟"),
+            ("en", "bijli ka bill ghalat aya hai"))
 
 
 def fill(template, parts):
@@ -155,14 +176,16 @@ def layout(name, heading, about, content, public, extra_style="", extra_script="
     emergency = name == "index.html"
     parts = {key: both(*TEXT[key]) for key in ("update", "refresh", "unofficial")}
     # Only the emergency page uses a location or a map.
-    parts["privacy"] = both(*TEXT["privacy"]) if emergency else both(
-        "This page collects nothing about you.", "یہ صفحہ آپ کی کوئی معلومات جمع نہیں کرتا۔")
+    parts["privacy"] = both(*(
+        TEXT["privacy"] if emergency else ASK_PRIVACY if name == "ask.html" else
+        ("This page collects nothing about you.", "یہ صفحہ آپ کی کوئی معلومات جمع نہیں کرتا۔")))
     parts["heading"] = both(*heading)
     parts["page_title"], parts["page_about"] = E(f"{heading[0]} | Citizen helper"), E(about)
-    current = name if name in dict((p[0], 1) for p in PAGES) else "guides.html"
+    menu = PAGES if public else (*PAGES, ASK)
+    current = name if name in {file for file, _, _ in menu} else "guides.html"
     parts["nav"] = "".join(
         f'<a href="{file}"{" aria-current=page" if file == current else ""}>{both(en, ur)}</a>'
-        for file, en, ur in PAGES)
+        for file, en, ur in menu)
     parts["danger"] = "" if emergency else (
         f'<div class="danger"><div>{both("In danger? Call", "خطرے میں ہیں؟ کال کریں")}'
         '<a href="tel:15">15</a><a href="tel:1122">1122</a></div></div>')
@@ -227,8 +250,8 @@ def office_card(o, full):
     text = (f'<b>{both(o["name_en"], o["name_ur"])}</b>'
             f'<div class="soft">{both(o["does_en"], o["does_ur"])}</div>')
     if full:
-        text += (f'<div class="soft">{both(o["area"], AREAS[o["area"]])}</div>'
-                 f'<p class="mark">{both("Complaints: " + o["complain_en"], "شکایت: " + o["complain_ur"])}</p>')
+        text += f'<div class="soft">{both(o["area"], AREAS[o["area"]])}</div>'
+    text += f'<p class="mark">{both("Complaints: " + o["complain_en"], "شکایت: " + o["complain_ur"])}</p>'
     text += f'<div class="actions">{links}</div>'
     if full:
         text += helpline_mark(o)
@@ -277,6 +300,49 @@ def guide_page(g, offices, public):
                   f'{g["title_en"]}: steps, costs and contacts in Pakistan.', content, public)
 
 
+def ask_page(contacts, offices):
+    """The page's script fills in answers, but every phone number is already here."""
+    by_id = {c["id"]: c for c in contacts}
+    examples = "".join(f'<button type="button" class="example" dir="auto" lang="{lang}">{E(text)}</button>'
+                       for lang, text in EXAMPLES)
+    urgent = "".join(
+        f'<div data-urgent="{kind}"><p class="urgent">{both(*words)}</p>'
+        f'<div class="calls">{"".join(main_call(by_id[i]) for i in calls)}</div></div>'
+        for kind, (words, calls) in URGENT.items())
+    notes = {
+        "ai": ("Written by AI from the checked pages below. It can make mistakes, so read the page before you pay or "
+               "travel. This isn't legal advice.",
+               "یہ جواب اے آئی نے نیچے دیے گئے جانچے ہوئے صفحات سے لکھا ہے۔ غلطی ہو سکتی ہے، اس لیے ادائیگی یا سفر "
+               "سے پہلے صفحہ پڑھیں۔ یہ قانونی مشورہ نہیں۔"),
+        "none": ("I don't have checked information about that. The right office may be on the Offices page.",
+                 "میرے پاس اس بارے میں جانچی ہوئی معلومات نہیں۔ متعلقہ دفتر دفاتر کے صفحے پر مل سکتا ہے۔"),
+        "links": ("I couldn't write an answer that passed its checks. These checked pages may help.",
+                  "میں ایسا جواب نہیں لکھ سکا جو جانچ پر پورا اترے۔ یہ جانچے ہوئے صفحات مدد کر سکتے ہیں۔"),
+        "removed": ("A private number was removed before your question was sent.",
+                    "سوال بھیجنے سے پہلے نجی نمبر ہٹا دیا گیا۔"),
+        "warn": ("If someone is in danger now, call 15 or 1122.", "اگر کوئی ابھی خطرے میں ہے تو 15 یا 1122 پر کال کریں۔"),
+        "thinking": ("Looking through the checked pages…", "جانچے ہوئے صفحات دیکھے جا رہے ہیں…"),
+        "offline": ("Ask needs internet and the program running on this computer. Calling still works.",
+                    "سوال پوچھنے کے لیے انٹرنیٹ اور اس کمپیوٹر پر پروگرام چلنا ضروری ہے۔ کال پھر بھی ہو سکتی ہے۔"),
+        "sources": ("From these pages", "ان صفحات سے"), "contact": ("Who to contact", "کس سے رابطہ کریں"),
+        "open": ("Read the steps", "تفصیل دیکھیں"),
+    }
+    content = (
+        f'<form id="ask"><label class="search-label" for="question">{both("Ask in English, Urdu or Roman Urdu", "اردو، انگریزی یا رومن اردو میں پوچھیں")}</label>'
+        f'<textarea id="question" rows="3" maxlength="500" dir="auto" required></textarea>'
+        f'<button id="send">{both("Ask", "پوچھیں")}</button></form>'
+        f'<div class="tools" hidden>{examples}</div>'
+        '<div id="answer" aria-live="polite"></div>'
+        f'<div id="parts" hidden>{urgent}'
+        f'<p><button type="button" id="anyway">{both("Not happening right now? Get an answer", "ابھی کا معاملہ نہیں؟ جواب لیں")}</button></p>'
+        f'<p id="nearest"><a href="index.html#hospital-title">{both("Find the nearest hospital", "قریب ترین ہسپتال تلاش کریں")}</a></p>'
+        + "".join(f'<p data-note="{k}">{both(*v)}</p>' for k, v in notes.items())
+        + f'<ul>{"".join(office_card(o, False) for o in offices)}</ul>'
+        + f'<ul>{"".join(more_call(c) for c in contacts)}</ul></div>')
+    return layout("ask.html", ("Ask a question", "سوال پوچھیں"), "Ask about government services.",
+                  content, False, extra_script='<script src="ask.js" defer></script>\n')
+
+
 def problems_for_public(contacts, hospitals, offices, guides):
     shown = public_view(hospitals)
     problems = []
@@ -301,10 +367,13 @@ def build(contacts, hospitals, offices, guides, public=False, site=SITE):
     site = Path(site)
     if site.exists():
         shutil.rmtree(site)
-    shutil.copytree(WEB, site, ignore=shutil.ignore_patterns("*.template.*"))
+    left_out = ("*.template.*", "ask.js") if public else ("*.template.*",)
+    shutil.copytree(WEB, site, ignore=shutil.ignore_patterns(*left_out))
     pages = {"index.html": emergency_page(contacts, hospitals, public),
              "guides.html": guides_page(guides, public), "offices.html": offices_page(offices, public)}
     pages |= {f"guide-{g['id']}.html": guide_page(g, offices, public) for g in guides}
+    if not public:
+        pages["ask.html"] = ask_page(contacts, offices)
     for name, text in pages.items():
         (site / name).write_text(text, encoding="utf-8", newline="\n")
     files = sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file())
@@ -326,4 +395,4 @@ if __name__ == "__main__":
     print(f"Built version {version}. {len(contacts)} helplines, "
           f"{confirmed} of {len(hospitals)} hospitals, {len(offices)} offices, "
           f"{sum(map(guide_ok, guides))} of {len(guides)} guides fully confirmed.")
-    print("Open it: python -m http.server 8780 --bind 127.0.0.1 -d site   then http://127.0.0.1:8780")
+    print("Open it: python server.py   then http://127.0.0.1:8780")
