@@ -15,6 +15,7 @@ HOSPITALS = HERE / "data" / "hospitals.json"
 OFFICES = HERE / "data" / "offices.json"
 GUIDES = HERE / "data" / "guides.json"
 FACTS = HERE / "data" / "facts.json"
+FLAGS = HERE / "data" / "flags.json"  # written by watch.py
 
 # Websites run by the government or by a state utility company.
 OFFICIAL_SITES = (".gov.pk", ".gop.pk", "iesco.com.pk", "sngpl.com.pk", "nepra.org.pk", "pitc.com.pk")
@@ -136,6 +137,24 @@ def load_facts(office_ids):
     if problems:
         raise SystemExit("Fix these entries first:\n  " + "\n  ".join(problems))
     return facts
+
+
+def load_flags():
+    """What the weekly check found missing, and since when: {"office:nadra:phone:1777": "2027-01-08"}."""
+    return json.loads(FLAGS.read_text(encoding="utf-8")) if FLAGS.exists() else {}
+
+
+def flagged(flags, *parts):
+    """The outdated values of one entry, such as flagged(flags, "office", "nadra", "phone")."""
+    start = ":".join(parts) + ":"
+    return [key.rsplit(":", 1)[1] for key in flags if key.startswith(start)]
+
+
+def recheck(hospitals, flags):
+    """A detail that left its official page is unconfirmed again, until a person checks it."""
+    return [h | ({"phone_status": "unconfirmed"} if h["phone"] in flagged(flags, "hospital", h["id"], "phone") else {})
+            | ({"emergency_status": "unconfirmed"} if flagged(flags, "hospital", h["id"], "emergency") else {})
+            for h in hospitals]
 
 
 def guide_ok(guide):

@@ -16,8 +16,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from records import (HERE, STALE_DAYS, dial, emergency_ok, guide_ok, load, load_help,
-                     phone_ok, public_view)
+from records import (HERE, STALE_DAYS, dial, emergency_ok, flagged, guide_ok, load, load_flags, load_help,
+                     phone_ok, public_view, recheck)
 
 WEB, SITE = HERE / "web", HERE / "site"
 MIN_PUBLIC_HOSPITALS = 10
@@ -94,7 +94,16 @@ def helpline_mark(c):
     return checked(c, f"Checked on {source(c['source'])}, {en}", f"{source(c['source'])} پر جانچا گیا، {ur}")
 
 
+def outdated(entry):
+    """A warning for each phone number the weekly check no longer finds."""
+    return "".join(
+        f'<p class="mark bad">{both(f"{p} is no longer on the official page, so it may have changed.", f"{p} اب سرکاری صفحے پر نہیں ہے، اس لیے ہو سکتا ہے بدل گیا ہو۔")}</p>'
+        for p in entry.get("outdated", []))
+
+
 def main_call(c):
+    # Never marked as outdated: a website that was redesigned must not make anyone hesitate
+    # to call 15 or 1122. watch.py reports it to us instead.
     card = (f'<a class="call" href="tel:{dial(c["phone"])}"><b>{both(c["name_en"], c["name_ur"])}</b>'
             f'<span class="number">{E(c["phone"])}</span>'
             f'<span class="for">{both(c["for_en"], c["for_ur"])}</span></a>')
@@ -108,7 +117,7 @@ def more_call(c):
             f'<div class="soft">{both(c["for_en"], c["for_ur"])}</div>'
             f'<div class="soft">{both(c["area"], AREAS[c["area"]])}</div>'
             f'<div class="actions"><a class="tel" href="tel:{dial(c["phone"])}">{E(c["phone"])}</a></div>'
-            f'{helpline_mark(c)}</li>')
+            f'{outdated(c)}{helpline_mark(c)}</li>')
 
 
 def hospital(h):
@@ -244,7 +253,9 @@ def outside(url, english, urdu):
 
 
 def office_card(o, full):
-    links = phone_buttons(o["phones"]) + outside(o["website"], "Website", "ویب سائٹ")
+    links = phone_buttons(o["phones"])
+    if o.get("website"):
+        links += outside(o["website"], "Website", "ویب سائٹ")
     if o.get("complain_link"):
         links += outside(o["complain_link"], "Complain online", "آن لائن شکایت")
     text = (f'<b>{both(o["name_en"], o["name_ur"])}</b>'
@@ -252,7 +263,7 @@ def office_card(o, full):
     if full:
         text += f'<div class="soft">{both(o["area"], AREAS[o["area"]])}</div>'
     text += f'<p class="mark">{both("Complaints: " + o["complain_en"], "شکایت: " + o["complain_ur"])}</p>'
-    text += f'<div class="actions">{links}</div>'
+    text += f'<div class="actions">{links}</div>{outdated(o)}'
     if full:
         text += helpline_mark(o)
     return f'<li class="office" id="{E(o["id"])}" data-words="{E(o["words"])}">{text}</li>'
@@ -270,7 +281,9 @@ def lines(entries):
     return "<ul>" + "".join(f'<li>{both(x["en"], x["ur"])}</li>' for x in entries) + "</ul>"
 
 
-def from_page(url):
+def from_page(url, changed=False):
+    if changed:
+        return (f'<p class="mark bad">{both(f"This page changed after we checked it. Read it first: {source(url)}", f"ہماری جانچ کے بعد یہ صفحہ بدل گیا ہے۔ پہلے اسے پڑھیں: {source(url)}", raw=True)}</p>')
     return f'<p class="mark">{both(f"From {source(url)}", f"{source(url)} سے", raw=True)}</p>'
 
 
@@ -278,17 +291,17 @@ def guide_page(g, offices, public):
     content = f'<p class="soft">{both(g["area"], AREAS[g["area"]])}</p>'
     if g["bring"]:
         content += (f'<h2>{both("What you need", "کیا چاہیے")}</h2>'
-                    f'<div class="box">{lines(g["bring"])}{from_page(g["bring_source"])}</div>')
+                    f'<div class="box">{lines(g["bring"])}{from_page(g["bring_source"], g.get("bring_changed"))}</div>')
     steps = ""
     for step in g["steps"]:
-        mark = from_page(step["source"])
+        mark = from_page(step["source"], step.get("changed"))
         if not step.get("confirmed", True):
             mark = (f'<p class="mark bad">{both(f"Not confirmed. From {source(step["source"])}", f"تصدیق نہیں ہوئی۔ {source(step["source"])} سے", raw=True)}</p>')
         steps += f'<li><div>{both(step["en"], step["ur"])}</div>{mark}</li>'
     content += f'<h2>{both("Steps", "مراحل")}</h2><ol class="steps">{steps}</ol>'
     if g["cost"]:
         content += (f'<h2>{both("Cost", "خرچ")}</h2>'
-                    f'<div class="box">{lines(g["cost"])}{from_page(g["cost_source"])}</div>')
+                    f'<div class="box">{lines(g["cost"])}{from_page(g["cost_source"], g.get("cost_changed"))}</div>')
     by_id = {o["id"]: o for o in offices}
     content += (f'<h2>{both("Who to contact", "کس سے رابطہ کریں")}</h2>'
                 f'<ul class="list">{"".join(office_card(by_id[i], False) for i in g["offices"])}</ul>')
@@ -343,7 +356,21 @@ def ask_page(contacts, offices):
                   content, False, extra_script='<script src="ask.js" defer></script>\n')
 
 
-def problems_for_public(contacts, hospitals, offices, guides):
+def add_flags(flags, contacts, hospitals, offices, guides):
+    """Copies of the entries that know what the weekly check (watch.py) found outdated."""
+    contacts = [c | {"outdated": flagged(flags, "helpline", c["id"], "phone")} for c in contacts]
+    offices = [o | {"outdated": flagged(flags, "office", o["id"], "phone")}
+               # A link to a page that no longer exists helps nobody.
+               | ({"website": None} if flagged(flags, "office", o["id"], "website") else {})
+               | ({"complain_link": None} if flagged(flags, "office", o["id"], "complain") else {}) for o in offices]
+    guides = [g | {"steps": [s | {"changed": bool(flagged(flags, "guide", g["id"], f"step-{n}"))}
+                             for n, s in enumerate(g["steps"], 1)]}
+              | {f"{part}_changed": bool(flagged(flags, "guide", g["id"], part)) for part in ("bring", "cost")}
+              for g in guides]
+    return contacts, recheck(hospitals, flags), offices, guides
+
+
+def problems_for_public(contacts, hospitals, offices, guides, flags):
     shown = public_view(hospitals)
     problems = []
     if len(shown) < MIN_PUBLIC_HOSPITALS:
@@ -353,13 +380,18 @@ def problems_for_public(contacts, hospitals, offices, guides):
         age = (date.today() - date.fromisoformat(entry["checked"])).days
         if age > STALE_DAYS:
             problems.append(f"{entry['id']} was last checked {age} days ago")
+    # Hospitals are not listed here: public_view already hides what is unconfirmed.
+    problems += [f"{key} is no longer on its official page" for key in flags
+                 if key.startswith(("helpline:", "office:", "guide:"))]
     return problems
 
 
-def build(contacts, hospitals, offices, guides, public=False, site=SITE):
+def build(contacts, hospitals, offices, guides, public=False, site=SITE, flags=None):
+    flags = load_flags() if flags is None else flags
+    contacts, hospitals, offices, guides = add_flags(flags, contacts, hospitals, offices, guides)
     if public:
         guides = [g for g in guides if guide_ok(g)]
-        problems = problems_for_public(contacts, hospitals, offices, guides)
+        problems = problems_for_public(contacts, hospitals, offices, guides, flags)
         if problems:
             raise SystemExit("Not ready for other people yet:\n  " + "\n  ".join(problems)
                              + "\nRun python checklist.py to see what is left to check.")

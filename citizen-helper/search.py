@@ -16,7 +16,7 @@ from datetime import date
 
 import numpy as np
 
-from records import emergency_ok, load, load_facts, load_help
+from records import emergency_ok, flagged, load, load_facts, load_flags, load_help, recheck
 
 # Words that appear in almost any question, in each language.
 STOPWORDS = set("""
@@ -119,29 +119,38 @@ def _area(area):
     return f"Only for {area}." if area in ("Islamabad", "Rawalpindi") else ""
 
 
-def passages(today=None):
+def phone_names(contacts, offices):
+    names = {c["phone"]: c["name_en"] for c in contacts}
+    return names | {p: o["name_en"] for o in offices for p in o["phones"]} | {"8118": "IESCO SMS"}
+
+
+def passages(today=None, flags=None):
     today = (today or date.today()).isoformat()
+    flags = load_flags() if flags is None else flags
     contacts, hospitals = load()
     offices, guides = load_help()
-    names = {c["phone"]: c["name_en"] for c in contacts}
-    names |= {p: o["name_en"] for o in offices for p in o["phones"]} | {"8118": "IESCO SMS"}
+    names = phone_names(contacts, offices)
     found = []
 
     for g in guides:
-        # Steps nobody has confirmed yet are left out.
-        steps = [s for s in g["steps"] if s.get("confirmed", True)]
+        # Whatever nobody has confirmed, or the weekly check found outdated, is left out.
+        steps = [s for n, s in enumerate(g["steps"], 1)
+                 if s.get("confirmed", True) and not flagged(flags, "guide", g["id"], f"step-{n}")]
+        if not steps:
+            continue
+        bring, cost = ([] if flagged(flags, "guide", g["id"], part) else g[part] for part in ("bring", "cost"))
         text = " ".join([_area(g["area"]), f"{g.get('about', g['title_en'])}."]
-                        + [f"Bring: {b['en']}." for b in g["bring"]]
+                        + [f"Bring: {b['en']}." for b in bring]
                         + [f"Step {n}: {s['en']}" for n, s in enumerate(steps, 1)]
-                        + [f"Cost: {c['en']}." for c in g["cost"]])
-        urdu = " ".join(x["ur"] for x in g["bring"] + steps + g["cost"])
+                        + [f"Cost: {c['en']}." for c in cost])
+        urdu = " ".join(x["ur"] for x in bring + steps + cost)
         title = f"{g['title_en']} {g['title_ur']} "
         found.append(Passage(f"guide:{g['id']}", g["title_en"], text,
                              f"{title * 3} {g['words']} {g['words']} {text} {urdu}",
                              f"guide-{g['id']}.html", list(dict.fromkeys(s["source"] for s in steps)),
                              g["offices"]))
     for f in load_facts([o["id"] for o in offices]):
-        if f.get("until", today) < today:
+        if f.get("until", today) < today or flagged(flags, "fact", f["id"]):
             continue
         title = f"{f['title']} "
         found.append(Passage(f"fact:{f['id']}", f["title"], f["text"],
@@ -158,7 +167,7 @@ def passages(today=None):
         found.append(Passage(f"helpline:{c['id']}", c["name_en"], text,
                              f"{c['name_en']} {c['name_ur']} {c.get('words', '')} {text} {c['for_ur']}",
                              "index.html#more-title", [c["source"]], helplines=[c["id"]]))
-    ready = [h for h in hospitals if emergency_ok(h)]
+    ready = [h for h in recheck(hospitals, flags) if emergency_ok(h)]
     text = ("Hospitals with a confirmed emergency department: "
             + "; ".join(f"{h['name_en']} ({h['kind']}), {h['address']}, {h['area']}" for h in ready)
             + ". The Emergency page shows the nearest one on a map.")
