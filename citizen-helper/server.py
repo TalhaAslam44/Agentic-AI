@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 import build
 from ask import AIError, Ask
 from records import load, load_help
+from watch import is_due
 
 PORT = 8780
 
@@ -58,5 +59,7 @@ def make_app(ask, site=build.SITE, port=PORT):
 if __name__ == "__main__":
     contacts, hospitals = load()
     build.build(contacts, hospitals, *load_help())
+    if is_due():
+        print("The weekly check is due. In another window, run: python watch.py")
     print(f"Citizen helper: http://127.0.0.1:{PORT}   (Ctrl+C to stop)")
     uvicorn.run(make_app(Ask()), host="127.0.0.1", port=PORT, log_level="warning", access_log=False)
