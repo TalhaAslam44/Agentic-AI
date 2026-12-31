@@ -82,18 +82,25 @@ question -> urgent? ---------- yes -> call buttons, no AI
 100 questions in three languages, written before the search code: 77 to answer, 13 it should
 refuse, and 10 emergencies. Another 21 questions were never used to improve it.
 
-| Run, 27 December 2026 | 100 questions | 21 unseen |
+| Run, 27 to 31 December 2026 | 100 questions | 21 unseen |
 |---|---|---|
 | First version | 94 | |
 | After reading every answer and fixing causes | 98 | |
 | Third run | 99 | 21 |
 | Fourth run, with stricter checks | 98 | 20 |
-| Finished version | first 42 all passed, then the daily free limit was reached | not run yet |
+| **Finished version, 31 December** | **100** | **21** |
 
 All 10 emergencies and all 13 refusals passed in every full run. The model is not perfectly
 steady, so expect a point or two of change between runs. A pass means the right source, the
 right facts and the right language. It doesn't measure how natural the Urdu sounds: a few
 answers that passed had a misspelt word, which led to the extra spelling checks.
+
+**100 marks doesn't mean 100 perfect answers.** Reading all of them in the finished version found
+two that passed but got a fact wrong. One said to collect your papers from the traffic office after
+the 10 days, when by then they are with the magistrate. The other said a disabled person can get a
+CNIC only if they can't give fingerprints. Earlier runs got both right. A few more answers had
+clumsy or garbled sentences. So the page tells people to read the linked source before they pay or
+travel.
 
 ## The weekly check
 
