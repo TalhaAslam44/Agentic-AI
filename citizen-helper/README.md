@@ -35,6 +35,8 @@ only the checked lists, and links to its sources.
 - **The public version is refused** until at least 10 hospitals have a confirmed emergency
   department and nothing was checked more than 90 days ago.
 - **Old data warns the reader**, even on a phone that has been offline for months.
+- **A weekly check marks what is outdated.** If a number or fee is no longer on its official page,
+  the site says so, Ask leaves out that fee or step, and `build.py --public` refuses to run.
 - **Your location stays on your phone.** It is used to sort the list and is not saved. The map
   loads only if you open it, and OpenStreetMap can then see which area you are viewing.
 
@@ -93,6 +95,34 @@ steady, so expect a point or two of change between runs. A pass means the right 
 right facts and the right language. It doesn't measure how natural the Urdu sounds: a few
 answers that passed had a misspelt word, which led to the extra spelling checks.
 
+## The weekly check
+
+```powershell
+python watch.py
+```
+
+It needs internet but no key and no AI, and takes under a minute. `server.py` reminds you when a
+week has passed. It reads every official page the data came from and looks for each phone number,
+fee and number of days we show.
+
+```
+found on its page ----------------> fine
+was there before, now missing ----> look again after 10 seconds -> still missing -> marked on the site
+page closed, broken or refuses ---> nothing is marked, but the report lists it for you to open
+```
+
+- **It never corrects anything.** Read the page, then change `data/`. The mark then goes away by
+  itself at the next check.
+- **15, 1122 and 115 are never marked on the page,** because a redesigned website must not make
+  anyone hesitate to call. The report tells you instead.
+- **It also lists** changed lines about money or time, entries that are almost 90 days old, and
+  temporary rules that are about to end.
+- **It is polite:** one page at a time per website, and it follows each site's rules for programs.
+
+First run, 31 December 2026: 157 of 239 details were found on their pages, and none was missing.
+The other 82 could not be checked: 81 are on NADRA's and the cybercrime agency's websites, which
+refuse programs, and 1 is in a PDF. Open those yourself.
+
 ## Record a phone call
 
 ```powershell
@@ -117,9 +147,9 @@ python -m unittest
 python evaluate_ask.py
 ```
 
-The first needs no key or internet. The second sends the 100 questions to the real AI, slowly
-enough for the free limit, so it takes about 7 minutes. The free limit is 500 requests a day,
-shared with any other project that uses the same key and model.
+The first runs 74 tests and needs no key or internet. The second sends the 100 questions to the
+real AI, slowly enough for the free limit, so it takes about 7 minutes. The free limit is 500
+requests a day, shared with any other project that uses the same key and model.
 
 ## Files
 
@@ -128,6 +158,7 @@ shared with any other project that uses the same key and model.
 | `data/` | Helplines, hospitals, offices and guides, with sources and dates |
 | `records.py` | Loads and checks the data |
 | `checklist.py` | Lists what still needs checking, and records it |
+| `watch.py` | The weekly check of the official pages |
 | `build.py` | Makes the website in `site/` |
 | `search.py` | Finds the passages for a question |
 | `safety.py` | Urgent messages, private numbers and answer checks |
@@ -143,8 +174,10 @@ shared with any other project that uses the same key and model.
 - The national 911 number is left out because no current official source confirming it was found.
 - Fees and rules change. The guides show the date they were checked.
 - The police guides are general information, not legal advice, and no lawyer has reviewed them.
-- The cybercrime agency's and State Bank's websites block automated reading, so the fraud guide
-  relies on a government press release and two unconfirmed steps.
+- The cybercrime agency's website blocks automated reading, so the fraud guide relies on a
+  government press release and two unconfirmed steps.
+- The weekly check finds numbers, not meaning. If a rule changes but its numbers stay the same, or
+  a number is still somewhere else on the page, it notices nothing. It ignores one-digit numbers.
 - A native Urdu reader should review the Urdu text. The AI's Urdu can also contain odd words.
 - Ask treats each question separately. It doesn't remember the last one.
 
