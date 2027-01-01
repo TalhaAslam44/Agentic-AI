@@ -456,7 +456,7 @@
    "guide:electricity-bill"
   ],
   "must": [
-   "آئیسکو|iesco"
+   "iesco|آئیسکو|company|compan|کمپنی"
   ]
  },
  {
@@ -832,7 +832,7 @@
    "guide:electricity-bill"
   ],
   "must": [
-   "iesco"
+   "iesco|آئیسکو|company|compan|کمپنی"
   ]
  },
  {

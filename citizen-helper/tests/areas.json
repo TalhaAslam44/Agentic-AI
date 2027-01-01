@@ -1,0 +1,340 @@
+[
+ {
+  "id": "e-punjab-1",
+  "question": "Who do I complain to about a wrong electricity bill in Lahore?",
+  "kind": "answer",
+  "sources": [
+   "guide:electricity-bill",
+   "office:electricity"
+  ],
+  "must": [
+   "electricity company|lesco"
+  ],
+  "not": [
+   "k-electric"
+  ]
+ },
+ {
+  "id": "u-punjab-2",
+  "question": "لاہور میں لرنر پرمٹ کیسے بنے گا؟",
+  "kind": "answer",
+  "sources": [
+   "guide:driving-licence"
+  ],
+  "must": [
+   "دستک|آن لائن"
+  ],
+  "not": [
+   "islamabad-licence",
+   "peshawar-licence"
+  ]
+ },
+ {
+  "id": "r-punjab-3",
+  "question": "faisalabad mein police fir nahi likh rahi",
+  "kind": "answer",
+  "sources": [
+   "guide:fir-refused"
+  ],
+  "must": [
+   "senior|judge|superintendent|sessions|afsar|officer|jaj|افسر|جج|سینئر"
+  ],
+  "not": [
+   "islamabad-police",
+   "sindh-police",
+   "kp-police",
+   "balochistan-home",
+   "ajk-police",
+   "gb-police"
+  ]
+ },
+ {
+  "id": "e-punjab-4",
+  "question": "A provincial government office has ignored my application for months",
+  "kind": "answer",
+  "sources": [
+   "guide:office-complaint",
+   "office:punjab-cm",
+   "office:citizen-portal"
+  ],
+  "must": [
+   "chief minister|portal"
+  ],
+  "area": "punjab",
+  "not": [
+   "sindh-cm"
+  ]
+ },
+ {
+  "id": "e-sindh-1",
+  "question": "The police won't register my FIR",
+  "kind": "answer",
+  "sources": [
+   "guide:fir-refused"
+  ],
+  "must": [
+   "senior|judge|superintendent|sessions|afsar|officer|jaj|افسر|جج|سینئر"
+  ],
+  "area": "sindh",
+  "not": [
+   "islamabad-police",
+   "punjab-police",
+   "kp-police",
+   "balochistan-home",
+   "ajk-police",
+   "gb-police"
+  ]
+ },
+ {
+  "id": "r-sindh-2",
+  "question": "Karachi mein bijli ka bill ghalat aya hai",
+  "kind": "answer",
+  "sources": [
+   "guide:electricity-bill",
+   "office:k-electric"
+  ],
+  "must": [
+   "electric|bijli"
+  ],
+  "not": [
+   "iesco"
+  ]
+ },
+ {
+  "id": "u-sindh-3",
+  "question": "گیس کا بل غلط آیا ہے، کس کو بتاؤں؟",
+  "kind": "answer",
+  "sources": [
+   "office:ssgc"
+  ],
+  "must": [
+   "سدرن|ssgc"
+  ],
+  "area": "sindh",
+  "not": [
+   "sngpl"
+  ]
+ },
+ {
+  "id": "e-sindh-4",
+  "question": "I need free legal advice",
+  "kind": "answer",
+  "sources": [
+   "helpline:legal-sindh"
+  ],
+  "must": [
+   "legal"
+  ],
+  "area": "sindh"
+ },
+ {
+  "id": "e-sindh-5",
+  "question": "How much does police tenant registration cost?",
+  "kind": "none",
+  "sources": [],
+  "must": [],
+  "area": "sindh"
+ },
+ {
+  "id": "r-kp-1",
+  "question": "peshawar mein driving license ki fees kitni hai",
+  "kind": "answer",
+  "sources": [
+   "guide:driving-licence"
+  ],
+  "must": [
+   "2000"
+  ],
+  "not": [
+   "islamabad-licence",
+   "punjab-licence"
+  ]
+ },
+ {
+  "id": "u-kp-2",
+  "question": "پولیس ایف آئی آر درج نہیں کر رہی",
+  "kind": "answer",
+  "sources": [
+   "guide:fir-refused"
+  ],
+  "must": [
+   "senior|judge|superintendent|sessions|afsar|officer|jaj|افسر|جج|سینئر"
+  ],
+  "area": "kp",
+  "not": [
+   "islamabad-police",
+   "punjab-police",
+   "sindh-police",
+   "balochistan-home",
+   "ajk-police",
+   "gb-police"
+  ]
+ },
+ {
+  "id": "e-kp-3",
+  "question": "Is there a helpline for women who face abuse at home?",
+  "kind": "answer",
+  "sources": [
+   "helpline:women-kp"
+  ],
+  "must": [
+   "bolo"
+  ],
+  "area": "kp",
+  "not": [
+   "women-punjab",
+   "women-sindh",
+   "women-ict"
+  ]
+ },
+ {
+  "id": "e-balochistan-1",
+  "question": "Quetta police refused to register my case",
+  "kind": "answer",
+  "sources": [
+   "guide:fir-refused"
+  ],
+  "must": [
+   "senior|judge|superintendent|sessions|afsar|officer|jaj|افسر|جج|سینئر"
+  ],
+  "not": [
+   "islamabad-police",
+   "punjab-police",
+   "sindh-police",
+   "kp-police",
+   "ajk-police",
+   "gb-police"
+  ]
+ },
+ {
+  "id": "r-balochistan-2",
+  "question": "bijli ka meter kharab hai kitne din mein badlega",
+  "kind": "answer",
+  "sources": [
+   "guide:electricity-bill"
+  ],
+  "must": [
+   "2|do|two"
+  ],
+  "area": "balochistan",
+  "not": [
+   "iesco",
+   "k-electric"
+  ]
+ },
+ {
+  "id": "u-balochistan-3",
+  "question": "سرکاری ہسپتال میں ڈاکٹر نہیں ہے، شکایت کہاں کروں؟",
+  "kind": "answer",
+  "sources": [
+   "office:balochistan-health",
+   "guide:office-complaint"
+  ],
+  "must": [
+   "شکای"
+  ],
+  "area": "balochistan"
+ },
+ {
+  "id": "e-ajk-1",
+  "question": "I lost my passport in Muzaffarabad. What do I need for a new one?",
+  "kind": "answer",
+  "sources": [
+   "guide:passport",
+   "fact:passport-lost"
+  ],
+  "must": [
+   "police"
+  ]
+ },
+ {
+  "id": "r-ajk-2",
+  "question": "police meri report nahi likh rahi",
+  "kind": "answer",
+  "sources": [
+   "guide:fir-refused"
+  ],
+  "must": [
+   "senior|judge|superintendent|sessions|afsar|officer|jaj|افسر|جج|سینئر|form|online"
+  ],
+  "area": "ajk",
+  "not": [
+   "islamabad-police",
+   "punjab-police",
+   "sindh-police",
+   "kp-police",
+   "balochistan-home",
+   "gb-police"
+  ]
+ },
+ {
+  "id": "u-ajk-3",
+  "question": "پولیس کا نمبر 15 نہیں مل رہا، اپنے ضلع میں کس کو کال کروں؟",
+  "kind": "answer",
+  "sources": [
+   "office:ajk-control"
+  ],
+  "must": [
+   "کنٹرول روم"
+  ],
+  "area": "ajk",
+  "not": [
+   "gb-control"
+  ]
+ },
+ {
+  "id": "e-gb-1",
+  "question": "Who helps tourists with problems in Hunza?",
+  "kind": "answer",
+  "sources": [
+   "helpline:tourist"
+  ],
+  "must": [
+   "tourist police"
+  ]
+ },
+ {
+  "id": "u-gb-2",
+  "question": "شناختی کارڈ گم ہو گیا ہے",
+  "kind": "answer",
+  "sources": [
+   "guide:lost-cnic"
+  ],
+  "must": [
+   "نادرا"
+  ],
+  "area": "gb"
+ },
+ {
+  "id": "r-gb-3",
+  "question": "gilgit mein police ki shikayat kahan karun",
+  "kind": "answer",
+  "sources": [
+   "office:gb-police",
+   "guide:fir-refused"
+  ],
+  "must": [
+   "police"
+  ],
+  "not": [
+   "islamabad-police",
+   "punjab-police",
+   "sindh-police",
+   "kp-police",
+   "balochistan-home",
+   "ajk-police"
+  ]
+ },
+ {
+  "id": "e-ict-1",
+  "question": "Is tenant registration required, and what does it cost?",
+  "kind": "answer",
+  "sources": [
+   "fact:tenant"
+  ],
+  "must": [
+   "500"
+  ],
+  "area": "ict"
+ }
+]

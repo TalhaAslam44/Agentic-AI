@@ -163,7 +163,7 @@
    "office:iesco"
   ],
   "must": [
-   "iesco"
+   "iesco|آئیسکو|company|compan|کمپنی"
   ]
  },
  {

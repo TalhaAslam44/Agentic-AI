@@ -13,9 +13,9 @@ from google.genai import errors
 
 from ask import AIError, Ask, Reply
 from evaluate_ask import grade
-from records import dial, load, load_facts, load_help
+from records import REGIONS, dial, load, load_facts, load_help
 from safety import language, problems, remove_private, steps_on_lines, urgent_kind
-from search import Search, hide_phones, passages
+from search import Search, hide_phones, passages, region_named
 from server import make_app
 
 QUESTIONS = json.loads((Path(__file__).parent / "tests" / "questions.json").read_text(encoding="utf-8"))
@@ -60,6 +60,16 @@ class SearchTests(unittest.TestCase):
         for p in sindh:
             self.assertFalse({"islamabad-police", "punjab-police", "iesco"} & set(p.offices), p.id)
             self.assertNotIn("Only for Islamabad.", p.text)
+
+    def test_places_in_a_question(self):
+        for question, region in (("police in Quetta won't help", "balochistan"), ("لاہور میں لرنر پرمٹ", "punjab"),
+                                 ("karachi mein bijli", "sindh"), ("Mirpur Khas passport", "sindh"),
+                                 ("Mirpur passport office", "ajk"), ("میرپور خاص میں نادرا", "sindh"),
+                                 ("فیصل آباد پولیس", "punjab"), ("from Lahore to Karachi", ""),
+                                 ("my CNIC is lost", ""), ("swati ka card", ""), ("gilgit baltistan police", "gb"),
+                                 ("IESCO won't answer", "ict"), ("k-electric bill", "sindh"), ("LESCO in Karachi", "sindh"),
+                                 ("آئیسکو کا بل", "ict")):
+            self.assertEqual(region_named(question), region, question)
 
     def test_roman_urdu_spellings(self):
         for spelling in ("shanakhti card gum", "shanakti kard gum gaya", "shinakhti card ghum ho gya"):
@@ -243,12 +253,37 @@ class ServerTests(unittest.TestCase):
         for bad in ("", "x" * 501):
             self.assertEqual(client.post("/api/ask", json={"question": bad}, headers=headers).status_code, 422)
 
+    def test_without_an_area_there_is_one_general_step(self):
+        everywhere = next(p.text for p in passages() if p.id == "guide:fir-refused")
+        self.assertIn("complaint page of your area", everywhere)
+        self.assertNotIn("In Sindh,", everywhere)
+        sindh = next(p.text for p in passages(region="sindh") if p.id == "guide:fir-refused")
+        self.assertIn("In Sindh,", sindh)
+        self.assertNotIn("of your area", sindh)
+
+    def test_the_person_is_asked_for_an_area_only_when_it_matters(self):
+        question, answer = "police won't register my FIR", reply("Tell a senior officer.")
+        for asked, region, pick, offices in ((question, "", True, []), (question, "sindh", False, ["sindh-police"]),
+                                             (question + " in Karachi", "", False, ["sindh-police"])):
+            ask, _ = ask_with(answer)
+            result = ask.answer(asked, region=region)
+            self.assertEqual((result["pick_area"], result["offices"]), (pick, offices), (asked, region))
+
+    def test_complaints_about_a_company_show_who_is_next(self):
+        self.assertIn("nepra", next(p.offices for p in passages() if p.id == "office:iesco"))
+
+    def test_urdu_names_are_shown_for_urdu_questions_only(self):
+        for question, shown in (("گیس کا بل غلط آیا ہے", True), ("my gas bill is wrong", False)):
+            ask, fake = ask_with(reply(covered=False))
+            ask.answer(question, region="sindh")
+            self.assertEqual("سوئی سدرن گیس" in fake.prompts[0], shown, question)
+
     def test_the_chosen_area_reaches_the_ai(self):
         client = self.client(reply())
         headers = {"X-Citizen-Helper": "1"}
         body = {"question": "smart card fee", "area": "sindh"}
         self.assertEqual(client.post("/api/ask", json=body, headers=headers).status_code, 200)
-        self.assertIn("The person is in Sindh.", self.fake.prompts[0])
+        self.assertIn("This is about Sindh.", self.fake.prompts[0])
         self.assertEqual(client.post("/api/ask", json=body | {"area": "mars"}, headers=headers).status_code, 422)
 
     def test_other_websites_are_refused(self):
@@ -268,6 +303,23 @@ class MarkingTests(unittest.TestCase):
         for change in ({"kind": "none"}, {"answer": "The passport takes 15 days."}, {"sources": [{"id": "guide:fir"}]},
                        {"answer": "پاسپورٹ پانچ دن میں ملتا ہے passport 5"}):
             self.assertTrue(grade(question, good | change), change)
+
+    def test_the_area_questions(self):
+        questions = json.loads((Path(__file__).parent / "tests" / "areas.json").read_text(encoding="utf-8"))
+        known = {p.id for p in SEARCH.passages}
+        self.assertEqual({q.get("area") or region_named(q["question"]) for q in questions}, set(REGIONS))
+        for q in questions:
+            self.assertTrue(set(q["sources"]) <= known, q["id"])
+            region = region_named(q["question"]) or q.get("area", "")
+            if q["sources"]:
+                found = {p.id for p in Search(region=region).find(q["question"], 12)}
+                self.assertTrue(found & set(q["sources"]), q["question"])
+
+    def test_an_office_from_another_province_fails(self):
+        question = {"kind": "answer", "sources": ["guide:fir"], "must": [], "not": ["punjab-police"]}
+        answer = {"kind": "answer", "language": "en", "answer": "Go to the police.", "sources": [{"id": "guide:fir"}]}
+        self.assertEqual(grade(question, answer | {"offices": ["sindh-police"], "helplines": []}), [])
+        self.assertTrue(grade(question, answer | {"offices": ["punjab-police"], "helplines": []}))
 
     def test_the_100_questions(self):
         self.assertEqual(len(QUESTIONS), 100)

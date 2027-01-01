@@ -21,7 +21,7 @@ from pathlib import Path
 
 from ask import MODEL, AIError, Ask, DailyLimit
 from safety import language, urgent_kind
-from search import Search, plain
+from search import Search, plain, region_named
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
@@ -45,6 +45,9 @@ def grade(question, result):
         options = [rf"(?<!\d){o}(?!\d)" if o.isdigit() else re.escape(plain(o)) for o in need.split("|")]
         if not re.search("|".join(options), text):
             wrong.append(f"missing: {need}")
+    shown = set(question.get("not", [])) & {*result.get("offices", []), *result.get("helplines", [])}
+    if shown:
+        wrong.append(f"shows an office from another area: {', '.join(sorted(shown))}")
     if language(result["answer"]) != result["language"]:
         wrong.append("wrong language")
     return wrong
@@ -52,14 +55,15 @@ def grade(question, result):
 
 def fingerprint():
     """Changes whenever anything that affects an answer changes."""
-    files = [HERE / f for f in ("ask.py", "safety.py", "search.py")] + sorted((HERE / "data").glob("*.json"))
+    files = [HERE / f for f in ("ask.py", "safety.py", "search.py", "records.py")] + sorted((HERE / "data").glob("*.json"))
     return hashlib.sha256(MODEL.encode() + b"".join(f.read_bytes() for f in files)).hexdigest()[:12]
 
 
 def check_search(questions):
-    search = Search()
+    regions = {q["id"]: region_named(q["question"]) or q.get("area", "") for q in questions}
+    search = {region: Search(region=region) for region in set(regions.values())}
     missed = [q["id"] for q in questions if q["kind"] == "answer" and q["sources"]
-              and not {p.id for p in search.find(q["question"], 12)} & set(q["sources"])]
+              and not {p.id for p in search[regions[q["id"]]].find(q["question"], 12)} & set(q["sources"])]
     urgent = [q["id"] for q in questions if bool(urgent_kind(q["question"])) != (q["kind"] == "urgent")]
     print(f"Right passage found: all but {missed or 'none'}. Urgent wrongly sorted: {urgent or 'none'}.")
     return missed + urgent
@@ -74,7 +78,7 @@ def ask_all(questions, done, save):
             if stop.is_set():
                 return None
             try:
-                return ask.answer(question["question"])
+                return ask.answer(question["question"], region=question.get("area", ""))
             except DailyLimit as error:
                 if not stop.is_set():
                     stop.set()
