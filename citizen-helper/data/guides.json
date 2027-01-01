@@ -257,8 +257,8 @@
     "title_en": "Report a crime (FIR)",
     "title_ur": "جرم کی رپورٹ (ایف آئی آر)",
     "words": "fir police case report crime chori thana",
-    "note_en": "This is general information, not legal advice.",
-    "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔",
+    "note_en": "This is general information, not legal advice. Most steps come from Punjab and Islamabad Police. Other areas work in a similar way, so ask your police station.",
+    "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔ زیادہ تر مراحل پنجاب اور اسلام آباد پولیس سے لیے گئے ہیں۔ دوسرے علاقوں میں بھی طریقہ ملتا جلتا ہے، اس لیے اپنے تھانے سے پوچھیں۔",
     "bring": [],
     "bring_source": null,
     "steps": [
@@ -298,12 +298,14 @@
     "cost_source": "https://www.islamabadpolice.gov.pk/services/fir-copy",
     "offices": [
       "islamabad-police",
-      "punjab-police"
+      "punjab-police",
+      "sindh-police"
     ],
-    "checked": "2026-12-27",
+    "checked": "2027-01-01",
     "regions": [
       "ict",
-      "punjab"
+      "punjab",
+      "sindh"
     ]
   },
   {
@@ -339,6 +341,12 @@
         "source": "https://punjabpolice.gov.pk"
       },
       {
+        "area": "Sindh",
+        "en": "In Sindh, call the police complaint line: 1715.",
+        "ur": "سندھ میں پولیس کی شکایت لائن 1715 پر کال کریں۔",
+        "source": "https://humanrights.sindh.gov.pk/introduction"
+      },
+      {
         "en": "Still refused? Apply to the Sessions Judge under section 22-A of the Criminal Procedure Code. If your report describes a crime the police must register, the judge can direct them to record the FIR.",
         "ur": "پھر بھی انکار ہو تو ضابطہ فوجداری کی دفعہ 22-اے کے تحت سیشن جج کو درخواست دیں۔ اگر معاملہ ایسا جرم ہے جسے درج کرنا پولیس پر لازم ہے تو جج ایف آئی آر درج کرنے کی ہدایت دے سکتا ہے۔",
         "source": "https://advocategeneral.punjab.gov.pk/22A_22B"
@@ -348,12 +356,14 @@
     "cost_source": null,
     "offices": [
       "islamabad-police",
-      "punjab-police"
+      "punjab-police",
+      "sindh-police"
     ],
     "checked": "2027-01-01",
     "regions": [
       "ict",
-      "punjab"
+      "punjab",
+      "sindh"
     ]
   },
   {
@@ -487,8 +497,8 @@
     "bring_source": null,
     "steps": [
       {
-        "en": "Complain to your electricity company, such as IESCO in Islamabad and Rawalpindi: call 118, send an SMS to 8118, or use the online complaint page.",
-        "ur": "اپنی بجلی کمپنی کو شکایت کریں، جیسے اسلام آباد اور راولپنڈی میں آئیسکو: 118 پر کال، 8118 پر ایس ایم ایس، یا آن لائن شکایت۔",
+        "en": "Complain to your electricity company, such as IESCO in Islamabad and Rawalpindi: call 118, or use the online complaint page. Outside Karachi you can also send an SMS to 8118.",
+        "ur": "اپنی بجلی کمپنی کو شکایت کریں، جیسے اسلام آباد اور راولپنڈی میں آئیسکو: 118 پر کال کریں یا آن لائن شکایت کریں۔ کراچی سے باہر 8118 پر ایس ایم ایس بھی کر سکتے ہیں۔",
         "source": "https://ccms.pitc.com.pk/"
       },
       {
@@ -512,12 +522,14 @@
     "offices": [
       "iesco",
       "electricity",
+      "k-electric",
       "nepra"
     ],
     "checked": "2027-01-01",
     "regions": [
       "ict",
-      "punjab"
+      "punjab",
+      "sindh"
     ]
   },
   {
@@ -557,6 +569,12 @@
         "source": "https://punjab.gov.pk/helplines"
       },
       {
+        "area": "Sindh",
+        "en": "For a Sindh government office, you can also call the Chief Minister's complaint cell: 0800-91915.",
+        "ur": "سندھ کے سرکاری دفتر کے لیے وزیراعلیٰ شکایات سیل 0800-91915 پر بھی کال کر سکتے ہیں۔",
+        "source": "https://humanrights.sindh.gov.pk/introduction"
+      },
+      {
         "en": "For a federal office, such as NADRA or passports, complain to the Federal Ombudsman within 3 months. You don't need a lawyer.",
         "ur": "وفاقی دفتر، جیسے نادرا یا پاسپورٹ، کے لیے 3 ماہ کے اندر وفاقی محتسب کو شکایت کریں۔ وکیل کی ضرورت نہیں۔",
         "source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2"
@@ -578,7 +596,8 @@
       "mohtasib",
       "citizen-portal",
       "cda",
-      "punjab-cm"
+      "punjab-cm",
+      "sindh-cm"
     ],
     "checked": "2027-01-01"
   }

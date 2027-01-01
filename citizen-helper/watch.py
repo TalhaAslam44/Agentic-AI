@@ -127,12 +127,16 @@ def text_lines(html):
 def _get(url):
     with urlopen(Request(url, headers={"User-Agent": AGENT}), timeout=WAIT) as reply:
         body = reply.read(MOST)
-        return reply.headers.get_content_type(), body.decode(reply.headers.get_content_charset() or "utf-8", "replace")
+        text = body.decode(reply.headers.get_content_charset() or "utf-8", "replace")
+        return reply.headers.get_content_type(), text, reply.geturl()
+
+
+_NOT_FOUND = re.compile(r"not-?_?found|/404|error404", re.I)
 
 
 def read_page(url):
     try:
-        kind, body = _get(url)
+        kind, body, final = _get(url)
     except HTTPError as error:
         error.close()
         if error.code in (404, 410):
@@ -140,6 +144,8 @@ def read_page(url):
         return Page(REFUSED if error.code in (401, 403, 429) else f"answered with error {error.code}")
     except (OSError, ValueError, LookupError) as error:  # no internet, too slow, bad certificate
         return Page(f"could not be opened ({str(error)[:80]})")
+    if _NOT_FOUND.search(urlsplit(final).path) and not _NOT_FOUND.search(urlsplit(url).path):
+        return Page(gone=True)  # some websites send "not found" pages without the 404 that should go with them
     if kind != "text/html":
         return Page(f"is a {kind.split('/')[-1]} file")
     return Page(lines=text_lines(body), raw=body)

@@ -8,11 +8,12 @@
     "for_en": "Crime, violence, theft or danger",
     "for_ur": "جرم، تشدد، چوری یا خطرہ",
     "status": "official",
-    "checked": "2026-12-27",
+    "checked": "2027-01-01",
     "words": "police emergency khatra danger پولیس",
     "sources": {
       "ict": "https://www.islamabadpolice.gov.pk",
-      "punjab": "https://punjabpolice.gov.pk"
+      "punjab": "https://punjabpolice.gov.pk",
+      "sindh": "https://www.sindhpolice.gov.pk/contact-us"
     }
   },
   {
@@ -26,11 +27,12 @@
     "note_en": "Islamabad's service is still being upgraded. No answer? Call 15 or 115.",
     "note_ur": "اسلام آباد میں یہ سروس ابھی بہتر کی جا رہی ہے۔ جواب نہ ملے تو 15 یا 115 پر کال کریں۔",
     "status": "official",
-    "checked": "2026-12-27",
+    "checked": "2027-01-01",
     "words": "ambulance fire aag hadsa accident",
     "sources": {
       "ict": "https://www.app.com.pk/national/ces-handles-1475-calls-in-september-21-new-rescue-firefighting-vehicles-on-way/",
-      "punjab": "https://www.rescue.gov.pk"
+      "punjab": "https://www.rescue.gov.pk",
+      "sindh": "https://www.siehs.org/contact-us/"
     }
   },
   {
@@ -102,7 +104,8 @@
     "checked": "2027-01-01",
     "words": "bacha bachi gum lost child abuse zyadti بچہ بچی گم زیادتی",
     "sources": {
-      "punjab": "https://cpwb.punjab.gov.pk/contact_us"
+      "punjab": "https://cpwb.punjab.gov.pk/contact_us",
+      "sindh": "https://humanrights.sindh.gov.pk/introduction"
     }
   },
   {
@@ -172,6 +175,62 @@
     "for_ur": "سیلاب، طوفان اور دیگر آفات",
     "status": "official",
     "source": "https://pdma.punjab.gov.pk/helpline",
+    "checked": "2027-01-01",
+    "words": "flood sailab toofan zalzala earthquake pdma disaster barish سیلاب زلزلہ طوفان"
+  },
+  {
+    "id": "women-sindh",
+    "main": false,
+    "phone": "1094",
+    "area": "Sindh",
+    "name_en": "Sindh Women Helpline",
+    "name_ur": "سندھ خواتین ہیلپ لائن",
+    "for_en": "Violence, harassment or discrimination against women",
+    "for_ur": "خواتین کے خلاف تشدد، ہراسانی یا امتیازی سلوک",
+    "status": "official",
+    "source": "https://humanrights.sindh.gov.pk/introduction",
+    "checked": "2027-01-01",
+    "words": "harassment harasani tang aurat khawateen larki shohar tashadud women ہراساں عورت تشدد"
+  },
+  {
+    "id": "legal-sindh",
+    "main": false,
+    "phone": "0800-70806",
+    "area": "Sindh",
+    "name_en": "Free legal advice, Sindh",
+    "name_ur": "مفت قانونی مشورہ، سندھ",
+    "for_en": "Legal help from the Legal Aid Society",
+    "for_ur": "لیگل ایڈ سوسائٹی سے قانونی مدد",
+    "status": "official",
+    "source": "https://humanrights.sindh.gov.pk/introduction",
+    "checked": "2027-01-01",
+    "words": "legal advice wakeel lawyer qanooni madad court قانونی وکیل"
+  },
+  {
+    "id": "doctor-sindh",
+    "main": false,
+    "phone": "1123",
+    "area": "Sindh",
+    "name_en": "Tele Tabeeb, free doctor by phone",
+    "name_ur": "ٹیلی طبیب، فون پر مفت ڈاکٹر",
+    "for_en": "Health advice when it is not an emergency",
+    "for_ur": "صحت کا مشورہ، جب ایمرجنسی نہ ہو",
+    "status": "official",
+    "source": "https://www.siehs.org/contact-us/",
+    "checked": "2027-01-01",
+    "words": "doctor tabeeb mashwara health advice phone ڈاکٹر طبیب مشورہ"
+  },
+  {
+    "id": "flood-sindh",
+    "main": false,
+    "phone": "1736",
+    "area": "Sindh",
+    "name_en": "Flood and disaster help, Sindh",
+    "name_ur": "سیلاب اور آفات میں مدد، سندھ",
+    "for_en": "Floods, storms and other disasters",
+    "for_ur": "سیلاب، طوفان اور دیگر آفات",
+    "status": "official",
+    "source": "https://pdma.gos.pk",
     "checked": "2027-01-01",
     "words": "flood sailab toofan zalzala earthquake pdma disaster barish سیلاب زلزلہ طوفان"
   }

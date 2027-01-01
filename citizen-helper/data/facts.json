@@ -437,7 +437,8 @@
     "source": "https://iesco.com.pk/storage/CSM.pdf",
     "offices": [
       "iesco",
-      "electricity"
+      "electricity",
+      "k-electric"
     ],
     "checked": "2026-12-27",
     "regions": [
@@ -456,7 +457,8 @@
     "source": "https://iesco.com.pk/storage/CSM.pdf",
     "offices": [
       "iesco",
-      "electricity"
+      "electricity",
+      "k-electric"
     ],
     "checked": "2026-12-27",
     "regions": [
@@ -475,7 +477,8 @@
     "source": "https://ccms.pitc.com.pk/",
     "offices": [
       "iesco",
-      "electricity"
+      "electricity",
+      "k-electric"
     ],
     "checked": "2026-12-27",
     "regions": [

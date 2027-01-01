@@ -173,9 +173,14 @@ class ReadingTests(unittest.TestCase):
 
             def do_GET(self):
                 self.visits.append(self.path)
+                if self.path == "/moved":
+                    self.send_response(302)
+                    self.send_header("Location", "/pagenotfound")
+                    self.end_headers()
+                    return
                 answers = {"/robots.txt": (200, "text/plain", b"User-agent: *\nDisallow: /private"),
                            "/ok": (200, "text/html; charset=utf-8", "<p>فیس Rs 750</p>".encode()),
-                           "/file": (200, "application/pdf", b"%PDF"), "/closed": (403, "text/html", b"no")}
+                           "/pagenotfound": (200, "text/html", b"Sorry"), "/file": (200, "application/pdf", b"%PDF"), "/closed": (403, "text/html", b"no")}
                 code, kind, body = answers.get(self.path, (404, "text/html", b"none"))
                 self.send_response(code)
                 self.send_header("Content-Type", kind)
@@ -208,6 +213,9 @@ class ReadingTests(unittest.TestCase):
         # It stays away from pages the rules exclude, and stops when it is refused.
         self.assertNotIn("/private", self.site.visits)
         self.assertNotIn("/after", self.site.visits)
+
+    def test_a_hidden_not_found_page_is_gone(self):
+        self.assertTrue(watch.read_page(self.root + "/moved").gone)
 
     def test_a_site_that_is_down_is_not_gone(self):
         read = watch.read_page("http://127.0.0.1:9/x")

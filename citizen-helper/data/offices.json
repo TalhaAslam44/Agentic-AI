@@ -292,11 +292,12 @@
     "id": "electricity",
     "name_en": "Your electricity company",
     "name_ur": "آپ کی بجلی کمپنی",
-    "does_en": "Electricity bills, meters and power cuts, such as LESCO, FESCO and GEPCO",
-    "does_ur": "بجلی کے بل، میٹر اور بجلی کی بندش، جیسے لیسکو، فیسکو اور گیپکو",
-    "words": "bijli bill meter load shedding lesco fesco gepco mepco wapda electricity power cut",
+    "does_en": "Electricity bills, meters and power cuts everywhere except Karachi, such as LESCO, FESCO, GEPCO and HESCO",
+    "does_ur": "کراچی کے سوا بجلی کے بل، میٹر اور بجلی کی بندش، جیسے لیسکو، فیسکو، گیپکو اور حیسکو",
+    "words": "bijli bill meter load shedding lesco fesco gepco mepco wapda electricity power cut hesco sepco",
     "regions": [
-      "punjab"
+      "punjab",
+      "sindh"
     ],
     "phones": [
       "118"
@@ -340,6 +341,79 @@
     "complain_en": "Call 1202",
     "complain_ur": "1202 پر کال کریں",
     "source": "https://punjab.gov.pk/helplines",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "k-electric",
+    "name_en": "K-Electric (Karachi electricity)",
+    "name_ur": "کے الیکٹرک (کراچی کی بجلی)",
+    "does_en": "Electricity bills, meters, power cuts and broken wires in Karachi",
+    "does_ur": "کراچی میں بجلی کے بل، میٹر، بجلی کی بندش اور ٹوٹی تاریں",
+    "words": "bijli bill meter load shedding ke kesc k electric karachi electricity power cut",
+    "area": "Karachi",
+    "phones": [
+      "118"
+    ],
+    "website": "https://ke.com.pk",
+    "complain_en": "Call 118, or use the KE Live app. Not solved? Go to NEPRA",
+    "complain_ur": "118 پر کال کریں، یا کے ای لائیو ایپ استعمال کریں۔ حل نہ ہو تو نیپرا جائیں",
+    "source": "https://ke.com.pk/contact-us/",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "ssgc",
+    "name_en": "SSGC (gas)",
+    "name_ur": "سوئی سدرن گیس",
+    "does_en": "Gas bills, connections and leaks",
+    "does_ur": "گیس کے بل، کنکشن اور لیکیج",
+    "words": "gas bill leak sui southern meter connection گیس",
+    "regions": [
+      "sindh"
+    ],
+    "phones": [
+      "1199",
+      "021-99021000"
+    ],
+    "website": "https://www.ssgc.com.pk/web/",
+    "complain_en": "Call 1199, or email info@ssgc.com.pk",
+    "complain_ur": "1199 پر کال کریں، یا info@ssgc.com.pk پر ای میل کریں",
+    "source": "https://www.ssgc.com.pk/web/",
+    "checked": "2027-01-01",
+    "complain_link": "https://www.ssgc.com.pk/web/?page_id=132"
+  },
+  {
+    "id": "sindh-police",
+    "name_en": "Sindh Police",
+    "name_ur": "سندھ پولیس",
+    "does_en": "Crime and police services in Sindh",
+    "does_ur": "سندھ میں جرائم اور پولیس کی خدمات",
+    "words": "police fir thana crime karachi hyderabad تھانہ پولیس",
+    "area": "Sindh",
+    "phones": [
+      "15",
+      "1715"
+    ],
+    "website": "https://www.sindhpolice.gov.pk",
+    "complain_en": "Call 1715, the police chief's complaint cell",
+    "complain_ur": "1715 پر کال کریں، یہ آئی جی پولیس کا شکایات سیل ہے",
+    "source": "https://humanrights.sindh.gov.pk/introduction",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "sindh-cm",
+    "name_en": "Sindh Chief Minister's complaint cell",
+    "name_ur": "وزیراعلیٰ سندھ شکایات سیل",
+    "does_en": "Complaints about Sindh government offices",
+    "does_ur": "سندھ کے سرکاری دفاتر کی شکایات",
+    "words": "shikayat cm complaint sindh government office وزیراعلی شکایت",
+    "area": "Sindh",
+    "phones": [
+      "0800-91915"
+    ],
+    "website": "https://www.sindh.gov.pk",
+    "complain_en": "Call 0800-91915. It is free",
+    "complain_ur": "0800-91915 پر کال کریں۔ یہ مفت ہے",
+    "source": "https://humanrights.sindh.gov.pk/introduction",
     "checked": "2027-01-01"
   }
 ]
