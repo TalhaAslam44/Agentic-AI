@@ -60,9 +60,9 @@ $("refresh").onclick = () => location.reload();
 async function checkProgram() {
   let running = false;
   try {
-    const reply = await fetch("/api/status", { cache: "no-store", signal: AbortSignal.timeout(4000) });
-    running = reply.ok && (await reply.json()).program === "citizen-helper";
-  } catch { /* not running */ }
+    await fetch("/api/status", { cache: "no-store", signal: AbortSignal.timeout(4000) });
+    running = true;  // any reply will do, even "not found" from a program started before an update
+  } catch { /* no reply: not running */ }
   const wasOff = !$("program").hidden;
   $("program").hidden = running;
   // It has just been started, so look for a newer version of the page too.
