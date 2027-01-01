@@ -1,0 +1,6 @@
+# Results about my own PC and network. Never publish these.
+private/
+
+# Network recordings can contain passwords and private traffic.
+*.pcap
+*.pcapng
