@@ -35,7 +35,7 @@ Wazuh, another free SIEM, [recommends 8 GB of memory and 120 GB of disk](https:/
 ## Stage 1: Networks and Linux
 - [x] 1.1 List the open ports on your PC and find one that could be a risk
 - [x] 1.2 Work out who can really reach that port, then restrict it
-- [ ] 1.3 Learn IP addresses and DNS by following one website visit in Wireshark
+- [x ] 1.3 Learn IP addresses and DNS by following one website visit in Wireshark
 - [ ] 1.4 Learn the Linux command line: files, users and permissions
 - [ ] 1.5 Install Nmap and scan your own PC
 - [ ] 1.6 Write a port scanner in Python and compare it with Nmap
