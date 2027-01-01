@@ -257,7 +257,6 @@
     "title_en": "Report a crime (FIR)",
     "title_ur": "جرم کی رپورٹ (ایف آئی آر)",
     "words": "fir police case report crime chori thana",
-    "area": "Islamabad and Rawalpindi",
     "note_en": "This is general information, not legal advice.",
     "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔",
     "bring": [],
@@ -281,7 +280,8 @@
       {
         "en": "In Islamabad, you can also report an incident online.",
         "ur": "اسلام آباد میں آپ واقعے کی اطلاع آن لائن بھی دے سکتے ہیں۔",
-        "source": "https://www.islamabadpolice.gov.pk/fms/report-incident"
+        "source": "https://www.islamabadpolice.gov.pk/fms/report-incident",
+        "area": "Islamabad"
       },
       {
         "en": "Tell only the truth. Deliberately registering a false case can lead to six months in prison, a fine, or both.",
@@ -300,14 +300,17 @@
       "islamabad-police",
       "punjab-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "regions": [
+      "ict",
+      "punjab"
+    ]
   },
   {
     "id": "fir-refused",
     "title_en": "The police won't register my FIR",
     "title_ur": "پولیس میری ایف آئی آر درج نہیں کر رہی",
     "words": "fir refuse nahi darj police inkar thana",
-    "area": "Islamabad and Rawalpindi",
     "note_en": "This is general information, not legal advice. A lawyer can help with the court application.",
     "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔ عدالتی درخواست میں وکیل مدد کر سکتا ہے۔",
     "bring": [],
@@ -324,9 +327,16 @@
         "source": "https://punjabpolice.gov.pk/faqs"
       },
       {
-        "en": "Call the police complaint line: 1715 in Islamabad, or 1787 in Rawalpindi.",
-        "ur": "پولیس کی شکایت لائن پر کال کریں: اسلام آباد میں 1715، راولپنڈی میں 1787۔",
+        "area": "Islamabad",
+        "en": "In Islamabad, call the police complaint line: 1715.",
+        "ur": "اسلام آباد میں پولیس کی شکایت لائن 1715 پر کال کریں۔",
         "source": "https://www.islamabadpolice.gov.pk/contact"
+      },
+      {
+        "area": "Punjab",
+        "en": "In Punjab, call the police complaint line: 1787.",
+        "ur": "پنجاب میں پولیس کی شکایت لائن 1787 پر کال کریں۔",
+        "source": "https://punjabpolice.gov.pk"
       },
       {
         "en": "Still refused? Apply to the Sessions Judge under section 22-A of the Criminal Procedure Code. If your report describes a crime the police must register, the judge can direct them to record the FIR.",
@@ -340,7 +350,11 @@
       "islamabad-police",
       "punjab-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2027-01-01",
+    "regions": [
+      "ict",
+      "punjab"
+    ]
   },
   {
     "id": "online-fraud",
@@ -373,7 +387,8 @@
       {
         "en": "Women in Islamabad can also call 1815, the Online Women Police Station.",
         "ur": "اسلام آباد میں خواتین 1815، آن لائن خواتین پولیس اسٹیشن پر بھی کال کر سکتی ہیں۔",
-        "source": "https://www.islamabadpolice.gov.pk/contact"
+        "source": "https://www.islamabadpolice.gov.pk/contact",
+        "area": "Islamabad"
       },
       {
         "en": "If someone threatens to hurt you, call 15.",
@@ -396,7 +411,6 @@
     "title_en": "Get a driving licence",
     "title_ur": "ڈرائیونگ لائسنس بنوانا",
     "words": "license licence learner driving gari bike car traffic",
-    "area": "Islamabad and Rawalpindi",
     "note_en": null,
     "note_ur": null,
     "bring": [
@@ -405,25 +419,27 @@
         "ur": "آپ کا شناختی کارڈ"
       },
       {
-        "en": "Rawalpindi, online: a photo of your face and pictures of both sides of your CNIC",
-        "ur": "راولپنڈی، آن لائن: چہرے کی تصویر اور شناختی کارڈ کے دونوں طرف کی تصاویر"
+        "en": "Punjab, online: a photo of your face and pictures of both sides of your CNIC",
+        "ur": "پنجاب، آن لائن: چہرے کی تصویر اور شناختی کارڈ کے دونوں طرف کی تصاویر"
       },
       {
-        "en": "Rawalpindi, over 50: a medical certificate from a government doctor",
-        "ur": "راولپنڈی، 50 سال سے زیادہ عمر: سرکاری ڈاکٹر کا میڈیکل سرٹیفکیٹ"
+        "en": "Punjab, over 50: a medical certificate from a government doctor",
+        "ur": "پنجاب، 50 سال سے زیادہ عمر: سرکاری ڈاکٹر کا میڈیکل سرٹیفکیٹ"
       }
     ],
     "bring_source": "https://dlims.punjab.gov.pk",
     "steps": [
       {
-        "en": "Get a learner permit first. In Islamabad, use the online portal or a Police Khidmat Markaz, such as F-6, which is open 24 hours.",
-        "ur": "پہلے لرنر پرمٹ لیں۔ اسلام آباد میں آن لائن پورٹل یا پولیس خدمت مرکز استعمال کریں، جیسے ایف-6 جو 24 گھنٹے کھلا ہے۔",
-        "source": "https://www.islamabadpolice.gov.pk/contact"
+        "en": "In Islamabad, get a learner permit first. Use the online portal or a Police Khidmat Markaz, such as F-6, which is open 24 hours.",
+        "ur": "اسلام آباد میں پہلے لرنر پرمٹ لیں۔ آن لائن پورٹل یا پولیس خدمت مرکز استعمال کریں، جیسے ایف-6 جو 24 گھنٹے کھلا ہے۔",
+        "source": "https://www.islamabadpolice.gov.pk/contact",
+        "area": "Islamabad"
       },
       {
-        "en": "In Rawalpindi, apply online through Punjab's Dastak service.",
-        "ur": "راولپنڈی میں پنجاب کی دستک سروس سے آن لائن درخواست دیں۔",
-        "source": "https://dlims.punjab.gov.pk"
+        "en": "In Punjab, get a learner permit first. Apply online through the Dastak service.",
+        "ur": "پنجاب میں پہلے لرنر پرمٹ لیں۔ دستک سروس سے آن لائن درخواست دیں۔",
+        "source": "https://dlims.punjab.gov.pk",
+        "area": "Punjab"
       },
       {
         "en": "Practise with your learner permit. Punjab requires 6 weeks before the driving test.",
@@ -431,8 +447,14 @@
         "source": "https://punjabpolice.gov.pk/faqs"
       },
       {
-        "en": "Apply for the regular licence and take the driving test. In Islamabad, call 051-9001541 for the current rules and fees.",
-        "ur": "مستقل لائسنس کی درخواست دیں اور ڈرائیونگ ٹیسٹ دیں۔ اسلام آباد میں موجودہ قواعد اور فیس کے لیے 051-9001541 پر کال کریں۔",
+        "en": "Apply for the regular licence and take the driving test.",
+        "ur": "مستقل لائسنس کی درخواست دیں اور ڈرائیونگ ٹیسٹ دیں۔",
+        "source": "https://punjabpolice.gov.pk/faqs"
+      },
+      {
+        "area": "Islamabad",
+        "en": "In Islamabad, call 051-9001541 for the current rules and fees.",
+        "ur": "اسلام آباد میں موجودہ قواعد اور فیس کے لیے 051-9001541 پر کال کریں۔",
         "source": "https://dlims.islamabadpolice.gov.pk/"
       }
     ],
@@ -445,29 +467,33 @@
     "cost_source": "https://dlims.punjab.gov.pk",
     "offices": [
       "islamabad-licence",
-      "punjab-licence"
+      "punjab-licence",
+      "punjab-dastak"
     ],
-    "checked": "2026-12-27"
+    "checked": "2027-01-01",
+    "regions": [
+      "ict",
+      "punjab"
+    ]
   },
   {
     "id": "electricity-bill",
     "title_en": "My electricity bill is wrong",
     "title_ur": "بجلی کا بل غلط ہے",
     "words": "bijli bill zyada ghalat meter reading iesco wapda detection",
-    "area": "Islamabad and Rawalpindi",
     "note_en": null,
     "note_ur": null,
     "bring": [],
     "bring_source": null,
     "steps": [
       {
-        "en": "Complain to IESCO: call 118, send an SMS to 8118, or use the online complaint page.",
-        "ur": "آئیسکو کو شکایت کریں: 118 پر کال، 8118 پر ایس ایم ایس، یا آن لائن شکایت۔",
+        "en": "Complain to your electricity company, such as IESCO in Islamabad and Rawalpindi: call 118, send an SMS to 8118, or use the online complaint page.",
+        "ur": "اپنی بجلی کمپنی کو شکایت کریں، جیسے اسلام آباد اور راولپنڈی میں آئیسکو: 118 پر کال، 8118 پر ایس ایم ایس، یا آن لائن شکایت۔",
         "source": "https://ccms.pitc.com.pk/"
       },
       {
-        "en": "You can also go to your IESCO sub-division office or customer service centre. Ask for a receipt with the date they will answer.",
-        "ur": "آپ آئیسکو کے سب ڈویژن دفتر یا کسٹمر سروس سینٹر بھی جا سکتے ہیں۔ رسید مانگیں جس پر جواب کی تاریخ ہو۔",
+        "en": "You can also go to the company's sub-division office or customer service centre. Ask for a receipt with the date they will answer.",
+        "ur": "آپ کمپنی کے سب ڈویژن دفتر یا کسٹمر سروس سینٹر بھی جا سکتے ہیں۔ رسید مانگیں جس پر جواب کی تاریخ ہو۔",
         "source": "https://iesco.com.pk/storage/CSM.pdf"
       },
       {
@@ -476,8 +502,8 @@
         "source": "https://iesco.com.pk/storage/CSM.pdf"
       },
       {
-        "en": "Not solved? Complain to NEPRA online, within one year. Complain to IESCO first, because NEPRA will ask.",
-        "ur": "حل نہ ہو تو ایک سال کے اندر نیپرا کو آن لائن شکایت کریں۔ پہلے آئیسکو کو شکایت کریں کیونکہ نیپرا پوچھے گا۔",
+        "en": "Not solved? Complain to NEPRA online, within one year. Complain to the electricity company first, because NEPRA will ask.",
+        "ur": "حل نہ ہو تو ایک سال کے اندر نیپرا کو آن لائن شکایت کریں۔ پہلے بجلی کمپنی کو شکایت کریں کیونکہ نیپرا پوچھے گا۔",
         "source": "https://nepra.org.pk/CAD-Database/CMS-CAD/cregister.php"
       }
     ],
@@ -485,9 +511,14 @@
     "cost_source": null,
     "offices": [
       "iesco",
+      "electricity",
       "nepra"
     ],
-    "checked": "2026-12-27"
+    "checked": "2027-01-01",
+    "regions": [
+      "ict",
+      "punjab"
+    ]
   },
   {
     "id": "office-complaint",
@@ -520,6 +551,12 @@
         "source": "https://citizenportal.gov.pk"
       },
       {
+        "area": "Punjab",
+        "en": "For a Punjab government office, you can also call the Chief Minister's complaint centre: 0800-02345.",
+        "ur": "پنجاب کے سرکاری دفتر کے لیے وزیراعلیٰ شکایت سینٹر 0800-02345 پر بھی کال کر سکتے ہیں۔",
+        "source": "https://punjab.gov.pk/helplines"
+      },
+      {
         "en": "For a federal office, such as NADRA or passports, complain to the Federal Ombudsman within 3 months. You don't need a lawyer.",
         "ur": "وفاقی دفتر، جیسے نادرا یا پاسپورٹ، کے لیے 3 ماہ کے اندر وفاقی محتسب کو شکایت کریں۔ وکیل کی ضرورت نہیں۔",
         "source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2"
@@ -540,8 +577,9 @@
     "offices": [
       "mohtasib",
       "citizen-portal",
-      "cda"
+      "cda",
+      "punjab-cm"
     ],
-    "checked": "2026-12-27"
+    "checked": "2027-01-01"
   }
 ]

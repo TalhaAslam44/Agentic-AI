@@ -320,5 +320,159 @@
     "emergency_source": "https://alshifaeye.org",
     "checked": "2026-12-27",
     "called_on": null
+  },
+  {
+    "id": "lahore-general",
+    "name_en": "Lahore General Hospital",
+    "name_ur": "لاہور جنرل ہسپتال",
+    "kind": "general",
+    "city_en": "Lahore",
+    "city_ur": "لاہور",
+    "regions": [
+      "punjab"
+    ],
+    "address": "",
+    "lat": 31.45544,
+    "lon": 74.3501,
+    "map_source": "https://www.openstreetmap.org/way/151735321",
+    "phone": "042-99268825",
+    "phone_status": "official",
+    "phone_source": "https://lgh.punjab.gov.pk/contact_us",
+    "emergency_status": "official",
+    "emergency_source": "https://lgh.punjab.gov.pk/emergency_services",
+    "checked": "2027-01-01",
+    "called_on": null
+  },
+  {
+    "id": "mayo",
+    "name_en": "Mayo Hospital",
+    "name_ur": "میو ہسپتال",
+    "kind": "general",
+    "city_en": "Lahore",
+    "city_ur": "لاہور",
+    "regions": [
+      "punjab"
+    ],
+    "address": "",
+    "lat": 31.57114,
+    "lon": 74.31539,
+    "map_source": "https://www.openstreetmap.org/way/151736920",
+    "phone": "042-99211127",
+    "phone_status": "official",
+    "phone_source": "https://mayohospital.gop.pk/?page=contact",
+    "emergency_status": "unconfirmed",
+    "emergency_source": "https://www.openstreetmap.org/way/151736920",
+    "checked": "2027-01-01",
+    "called_on": null
+  },
+  {
+    "id": "nishtar",
+    "name_en": "Nishtar Hospital",
+    "name_ur": "نشتر ہسپتال",
+    "kind": "general",
+    "city_en": "Multan",
+    "city_ur": "ملتان",
+    "regions": [
+      "punjab"
+    ],
+    "address": "",
+    "lat": 30.20264,
+    "lon": 71.44349,
+    "map_source": "https://www.openstreetmap.org/node/1921954058",
+    "phone": null,
+    "phone_status": null,
+    "phone_source": null,
+    "emergency_status": "unconfirmed",
+    "emergency_source": "https://www.openstreetmap.org/node/1921954058",
+    "checked": "2027-01-01",
+    "called_on": null
+  },
+  {
+    "id": "allied-faisalabad",
+    "name_en": "Allied Hospital",
+    "name_ur": "الائیڈ ہسپتال",
+    "kind": "general",
+    "city_en": "Faisalabad",
+    "city_ur": "فیصل آباد",
+    "regions": [
+      "punjab"
+    ],
+    "address": "",
+    "lat": 31.44922,
+    "lon": 73.08148,
+    "map_source": "https://www.openstreetmap.org/node/5169625525",
+    "phone": null,
+    "phone_status": null,
+    "phone_source": null,
+    "emergency_status": "unconfirmed",
+    "emergency_source": "https://www.openstreetmap.org/node/5169625525",
+    "checked": "2027-01-01",
+    "called_on": null
+  },
+  {
+    "id": "bahawal-victoria",
+    "name_en": "Bahawal Victoria Hospital",
+    "name_ur": "بہاول وکٹوریہ ہسپتال",
+    "kind": "general",
+    "city_en": "Bahawalpur",
+    "city_ur": "بہاولپور",
+    "regions": [
+      "punjab"
+    ],
+    "address": "",
+    "lat": 29.39011,
+    "lon": 71.682,
+    "map_source": "https://www.openstreetmap.org/way/501641347",
+    "phone": null,
+    "phone_status": null,
+    "phone_source": null,
+    "emergency_status": "unconfirmed",
+    "emergency_source": "https://www.openstreetmap.org/way/501641347",
+    "checked": "2027-01-01",
+    "called_on": null
+  },
+  {
+    "id": "sheikh-zayed-ryk",
+    "name_en": "Sheikh Zayed Hospital",
+    "name_ur": "شیخ زید ہسپتال",
+    "kind": "general",
+    "city_en": "Rahim Yar Khan",
+    "city_ur": "رحیم یار خان",
+    "regions": [
+      "punjab"
+    ],
+    "address": "",
+    "lat": 28.41776,
+    "lon": 70.31487,
+    "map_source": "https://www.openstreetmap.org/way/327896360",
+    "phone": "068-9230164",
+    "phone_status": "official",
+    "phone_source": "https://szmc.edu.pk/contact-us/",
+    "emergency_status": "official",
+    "emergency_source": "https://szmc.edu.pk/",
+    "checked": "2027-01-01",
+    "called_on": null
+  },
+  {
+    "id": "pic-lahore",
+    "name_en": "Punjab Institute of Cardiology",
+    "name_ur": "پنجاب انسٹی ٹیوٹ آف کارڈیالوجی",
+    "kind": "heart",
+    "city_en": "Lahore",
+    "city_ur": "لاہور",
+    "regions": [
+      "punjab"
+    ],
+    "address": "",
+    "lat": 31.53784,
+    "lon": 74.33548,
+    "map_source": "https://www.openstreetmap.org/way/316873735",
+    "phone": "042-99203051",
+    "phone_status": "official",
+    "phone_source": "https://pic.punjab.gov.pk/contactus",
+    "emergency_status": "official",
+    "emergency_source": "https://pic.punjab.gov.pk/Emergency",
+    "checked": "2027-01-01",
+    "called_on": null
   }
 ]

@@ -51,15 +51,16 @@
     "id": "fire-16",
     "main": false,
     "phone": "16",
-    "area": "Punjab",
     "name_en": "Fire brigade",
     "name_ur": "فائر بریگیڈ",
     "for_en": "Fire. In Islamabad, call 1122",
     "for_ur": "آگ۔ اسلام آباد میں 1122 پر کال کریں",
     "status": "official",
-    "source": "https://punjabpolice.gov.pk",
     "checked": "2026-12-27",
-    "words": "fire brigade aag آگ"
+    "words": "fire brigade aag آگ",
+    "sources": {
+      "punjab": "https://punjabpolice.gov.pk"
+    }
   },
   {
     "id": "women-ict",
@@ -90,18 +91,19 @@
     "words": "harassment harasani tang aurat khawateen larki shohar tashadud ہراساں تنگ عورت لڑکی شوہر تشدد"
   },
   {
-    "id": "child-punjab",
+    "id": "child",
     "main": false,
     "phone": "1121",
-    "area": "Punjab",
-    "name_en": "Child Protection Bureau",
-    "name_ur": "چائلڈ پروٹیکشن بیورو",
+    "name_en": "Child protection",
+    "name_ur": "بچوں کا تحفظ",
     "for_en": "A lost, abused or neglected child",
     "for_ur": "گمشدہ بچہ، یا بچے سے زیادتی یا غفلت",
     "status": "official",
-    "source": "https://pcsw.punjab.gov.pk/node/44",
-    "checked": "2026-12-27",
-    "words": "bacha bachi gum lost child abuse zyadti بچہ بچی گم زیادتی"
+    "checked": "2027-01-01",
+    "words": "bacha bachi gum lost child abuse zyadti بچہ بچی گم زیادتی",
+    "sources": {
+      "punjab": "https://cpwb.punjab.gov.pk/contact_us"
+    }
   },
   {
     "id": "motorway",
@@ -158,5 +160,19 @@
     "source": "https://www.mohr.gov.pk",
     "checked": "2026-12-27",
     "words": "human rights insani huqooq legal advice qanooni madad حقوق قانونی مدد"
+  },
+  {
+    "id": "flood-punjab",
+    "main": false,
+    "phone": "1129",
+    "area": "Punjab",
+    "name_en": "Flood and disaster help, Punjab",
+    "name_ur": "سیلاب اور آفات میں مدد، پنجاب",
+    "for_en": "Floods, storms and other disasters",
+    "for_ur": "سیلاب، طوفان اور دیگر آفات",
+    "status": "official",
+    "source": "https://pdma.punjab.gov.pk/helpline",
+    "checked": "2027-01-01",
+    "words": "flood sailab toofan zalzala earthquake pdma disaster barish سیلاب زلزلہ طوفان"
   }
 ]

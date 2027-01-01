@@ -436,7 +436,8 @@
     "words": "duplicate bill bijli gum nahi mila nakal ڈپلیکیٹ بل بجلی نہیں ملا",
     "source": "https://iesco.com.pk/storage/CSM.pdf",
     "offices": [
-      "iesco"
+      "iesco",
+      "electricity"
     ],
     "checked": "2026-12-27",
     "regions": [
@@ -454,7 +455,8 @@
     "words": "bill late der se due date extend surcharge بل دیر سے تاریخ جرمانہ",
     "source": "https://iesco.com.pk/storage/CSM.pdf",
     "offices": [
-      "iesco"
+      "iesco",
+      "electricity"
     ],
     "checked": "2026-12-27",
     "regions": [
@@ -472,7 +474,8 @@
     "words": "fake call scam wapda iesco easypaisa jazzcash jaali جعلی کال فراڈ میٹر",
     "source": "https://ccms.pitc.com.pk/",
     "offices": [
-      "iesco"
+      "iesco",
+      "electricity"
     ],
     "checked": "2026-12-27",
     "regions": [

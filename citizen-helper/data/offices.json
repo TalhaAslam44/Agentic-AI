@@ -168,17 +168,19 @@
     "does_en": "Gas bills, connections and leaks",
     "does_ur": "گیس کے بل، کنکشن اور لیکیج",
     "words": "gas bill sui leak",
-    "area": "Islamabad and Rawalpindi",
     "phones": [
-      "1199",
-      "051-9257710"
+      "1199"
     ],
     "website": "https://www.sngpl.com.pk",
     "complain_en": "Complain online, or email billing@sngpl.com.pk about a bill",
     "complain_ur": "آن لائن شکایت کریں، یا بل کے لیے billing@sngpl.com.pk پر ای میل کریں",
     "source": "https://www.sngpl.com.pk/page.jsp?pgids=0&pgname=contact%20us&secs=ss7xa852op845&cats=ct456712337&artcl=artuyh709123465",
-    "checked": "2026-12-27",
-    "complain_link": "https://www.sngpl.com.pk/complaints.jsp?mdids=89"
+    "checked": "2027-01-01",
+    "complain_link": "https://www.sngpl.com.pk/complaints.jsp?mdids=89",
+    "regions": [
+      "ict",
+      "punjab"
+    ]
   },
   {
     "id": "nepra",
@@ -285,5 +287,59 @@
     "complain_ur": "فوسپا کو complaints@fospah.gov.pk پر ای میل کریں، یا کال کریں",
     "source": "https://www.fospah.gov.pk",
     "checked": "2026-12-27"
+  },
+  {
+    "id": "electricity",
+    "name_en": "Your electricity company",
+    "name_ur": "آپ کی بجلی کمپنی",
+    "does_en": "Electricity bills, meters and power cuts, such as LESCO, FESCO and GEPCO",
+    "does_ur": "بجلی کے بل، میٹر اور بجلی کی بندش، جیسے لیسکو، فیسکو اور گیپکو",
+    "words": "bijli bill meter load shedding lesco fesco gepco mepco wapda electricity power cut",
+    "regions": [
+      "punjab"
+    ],
+    "phones": [
+      "118"
+    ],
+    "website": "https://ccms.pitc.com.pk/",
+    "complain_en": "Call 118, send an SMS to 8118, or use the online complaint page",
+    "complain_ur": "118 پر کال کریں، 8118 پر ایس ایم ایس کریں، یا آن لائن شکایت کریں",
+    "source": "https://ccms.pitc.com.pk/",
+    "checked": "2027-01-01",
+    "complain_link": "https://ccms.pitc.com.pk/complaint"
+  },
+  {
+    "id": "punjab-cm",
+    "name_en": "Punjab Chief Minister's complaint centre",
+    "name_ur": "وزیراعلیٰ پنجاب شکایت سینٹر",
+    "does_en": "Complaints about Punjab government offices",
+    "does_ur": "پنجاب کے سرکاری دفاتر کی شکایات",
+    "words": "shikayat cm maryam complaint punjab government office وزیراعلی شکایت",
+    "area": "Punjab",
+    "phones": [
+      "0800-02345"
+    ],
+    "website": "https://punjab.gov.pk",
+    "complain_en": "Call 0800-02345. It is free",
+    "complain_ur": "0800-02345 پر کال کریں۔ یہ مفت ہے",
+    "source": "https://punjab.gov.pk/helplines",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "punjab-dastak",
+    "name_en": "Dastak (Punjab services at your door)",
+    "name_ur": "دستک (پنجاب کی خدمات گھر پر)",
+    "does_en": "Punjab government documents and licences delivered to your home",
+    "does_ur": "پنجاب حکومت کے کاغذات اور لائسنس گھر پر",
+    "words": "dastak learner domicile birth certificate ghar doorstep دستک ڈومیسائل",
+    "area": "Punjab",
+    "phones": [
+      "1202"
+    ],
+    "website": "https://punjab.gov.pk",
+    "complain_en": "Call 1202",
+    "complain_ur": "1202 پر کال کریں",
+    "source": "https://punjab.gov.pk/helplines",
+    "checked": "2027-01-01"
   }
 ]
