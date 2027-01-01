@@ -13,7 +13,8 @@
     "sources": {
       "ict": "https://www.islamabadpolice.gov.pk",
       "punjab": "https://punjabpolice.gov.pk",
-      "sindh": "https://www.sindhpolice.gov.pk/contact-us"
+      "sindh": "https://www.sindhpolice.gov.pk/contact-us",
+      "kp": "https://www.kppolice.gov.pk"
     }
   },
   {
@@ -32,7 +33,8 @@
     "sources": {
       "ict": "https://www.app.com.pk/national/ces-handles-1475-calls-in-september-21-new-rescue-firefighting-vehicles-on-way/",
       "punjab": "https://www.rescue.gov.pk",
-      "sindh": "https://www.siehs.org/contact-us/"
+      "sindh": "https://www.siehs.org/contact-us/",
+      "kp": "https://www.kppolice.gov.pk"
     }
   },
   {
@@ -58,10 +60,11 @@
     "for_en": "Fire. In Islamabad, call 1122",
     "for_ur": "آگ۔ اسلام آباد میں 1122 پر کال کریں",
     "status": "official",
-    "checked": "2026-12-27",
+    "checked": "2027-01-01",
     "words": "fire brigade aag آگ",
     "sources": {
-      "punjab": "https://punjabpolice.gov.pk"
+      "punjab": "https://punjabpolice.gov.pk",
+      "kp": "https://www.kppolice.gov.pk"
     }
   },
   {
@@ -105,7 +108,8 @@
     "words": "bacha bachi gum lost child abuse zyadti بچہ بچی گم زیادتی",
     "sources": {
       "punjab": "https://cpwb.punjab.gov.pk/contact_us",
-      "sindh": "https://humanrights.sindh.gov.pk/introduction"
+      "sindh": "https://humanrights.sindh.gov.pk/introduction",
+      "kp": "https://kpcpwc.gov.pk/contact.html"
     }
   },
   {
@@ -233,5 +237,47 @@
     "source": "https://pdma.gos.pk",
     "checked": "2027-01-01",
     "words": "flood sailab toofan zalzala earthquake pdma disaster barish سیلاب زلزلہ طوفان"
+  },
+  {
+    "id": "women-kp",
+    "main": false,
+    "phone": "0800-22227",
+    "area": "Khyber Pakhtunkhwa",
+    "name_en": "Bolo Helpline, KP",
+    "name_ur": "بولو ہیلپ لائن، خیبر پختونخوا",
+    "for_en": "Violence or abuse against women",
+    "for_ur": "خواتین کے خلاف تشدد یا زیادتی",
+    "status": "official",
+    "source": "https://swkpk.gov.pk/bolohelpline.php",
+    "checked": "2027-01-01",
+    "words": "harassment harasani tang aurat khawateen larki shohar tashadud women bolo ہراساں عورت تشدد"
+  },
+  {
+    "id": "traffic-peshawar",
+    "main": false,
+    "phone": "1915",
+    "area": "Peshawar",
+    "name_en": "Peshawar Traffic Police",
+    "name_ur": "پشاور ٹریفک پولیس",
+    "for_en": "Traffic problems and driving licences",
+    "for_ur": "ٹریفک کے مسائل اور ڈرائیونگ لائسنس",
+    "status": "official",
+    "source": "https://ptpkp.gov.pk/contact-us/",
+    "checked": "2027-01-01",
+    "words": "traffic jam challan signal gari licence ٹریفک چالان لائسنس"
+  },
+  {
+    "id": "flood-kp",
+    "main": false,
+    "phone": "1700",
+    "area": "Khyber Pakhtunkhwa",
+    "name_en": "Flood and disaster help, KP",
+    "name_ur": "سیلاب اور آفات میں مدد، خیبر پختونخوا",
+    "for_en": "Floods, landslides, earthquakes and other disasters",
+    "for_ur": "سیلاب، لینڈ سلائیڈنگ، زلزلہ اور دیگر آفات",
+    "status": "official",
+    "source": "https://pdma.gov.pk",
+    "checked": "2027-01-01",
+    "words": "flood sailab toofan zalzala earthquake pdma disaster barish landslide سیلاب زلزلہ طوفان"
   }
 ]

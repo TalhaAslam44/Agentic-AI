@@ -179,7 +179,8 @@
     "complain_link": "https://www.sngpl.com.pk/complaints.jsp?mdids=89",
     "regions": [
       "ict",
-      "punjab"
+      "punjab",
+      "kp"
     ]
   },
   {
@@ -292,12 +293,13 @@
     "id": "electricity",
     "name_en": "Your electricity company",
     "name_ur": "آپ کی بجلی کمپنی",
-    "does_en": "Electricity bills, meters and power cuts everywhere except Karachi, such as LESCO, FESCO, GEPCO and HESCO",
-    "does_ur": "کراچی کے سوا بجلی کے بل، میٹر اور بجلی کی بندش، جیسے لیسکو، فیسکو، گیپکو اور حیسکو",
-    "words": "bijli bill meter load shedding lesco fesco gepco mepco wapda electricity power cut hesco sepco",
+    "does_en": "Electricity bills, meters and power cuts everywhere except Karachi, such as LESCO, FESCO, GEPCO, HESCO and PESCO",
+    "does_ur": "کراچی کے سوا بجلی کے بل، میٹر اور بجلی کی بندش، جیسے لیسکو، فیسکو، گیپکو، حیسکو اور پیسکو",
+    "words": "bijli bill meter load shedding lesco fesco gepco mepco wapda electricity power cut hesco sepco pesco tesco",
     "regions": [
       "punjab",
-      "sindh"
+      "sindh",
+      "kp"
     ],
     "phones": [
       "118"
@@ -414,6 +416,42 @@
     "complain_en": "Call 0800-91915. It is free",
     "complain_ur": "0800-91915 پر کال کریں۔ یہ مفت ہے",
     "source": "https://humanrights.sindh.gov.pk/introduction",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "kp-police",
+    "name_en": "Khyber Pakhtunkhwa Police",
+    "name_ur": "خیبر پختونخوا پولیس",
+    "does_en": "Crime and police services in Khyber Pakhtunkhwa",
+    "does_ur": "خیبر پختونخوا میں جرائم اور پولیس کی خدمات",
+    "words": "police fir thana crime kpk peshawar pas تھانہ پولیس",
+    "area": "Khyber Pakhtunkhwa",
+    "phones": [
+      "15"
+    ],
+    "website": "https://www.kppolice.gov.pk",
+    "complain_en": "Complain online through the Police Access Service",
+    "complain_ur": "پولیس ایکسس سروس پر آن لائن شکایت کریں",
+    "source": "https://www.kppolice.gov.pk",
+    "checked": "2027-01-01",
+    "complain_link": "https://complaints.kppolice.gov.pk/register-complaint"
+  },
+  {
+    "id": "peshawar-licence",
+    "name_en": "Peshawar driving licence office",
+    "name_ur": "پشاور ڈرائیونگ لائسنس دفتر",
+    "does_en": "Learner permits and driving licences",
+    "does_ur": "لرنر پرمٹ اور ڈرائیونگ لائسنس",
+    "words": "license licence learner traffic peshawar",
+    "area": "Peshawar",
+    "phones": [
+      "091-9225365",
+      "1915"
+    ],
+    "website": "https://ptpkp.gov.pk",
+    "complain_en": "Call 1915",
+    "complain_ur": "1915 پر کال کریں",
+    "source": "https://ptpkp.gov.pk/contact-us/",
     "checked": "2027-01-01"
   }
 ]

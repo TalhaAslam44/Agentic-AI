@@ -299,13 +299,15 @@
     "offices": [
       "islamabad-police",
       "punjab-police",
-      "sindh-police"
+      "sindh-police",
+      "kp-police"
     ],
     "checked": "2027-01-01",
     "regions": [
       "ict",
       "punjab",
-      "sindh"
+      "sindh",
+      "kp"
     ]
   },
   {
@@ -347,6 +349,12 @@
         "source": "https://humanrights.sindh.gov.pk/introduction"
       },
       {
+        "area": "Khyber Pakhtunkhwa",
+        "en": "In Khyber Pakhtunkhwa, complain online through the Police Access Service.",
+        "ur": "خیبر پختونخوا میں پولیس ایکسس سروس پر آن لائن شکایت کریں۔",
+        "source": "https://complaints.kppolice.gov.pk/register-complaint"
+      },
+      {
         "en": "Still refused? Apply to the Sessions Judge under section 22-A of the Criminal Procedure Code. If your report describes a crime the police must register, the judge can direct them to record the FIR.",
         "ur": "پھر بھی انکار ہو تو ضابطہ فوجداری کی دفعہ 22-اے کے تحت سیشن جج کو درخواست دیں۔ اگر معاملہ ایسا جرم ہے جسے درج کرنا پولیس پر لازم ہے تو جج ایف آئی آر درج کرنے کی ہدایت دے سکتا ہے۔",
         "source": "https://advocategeneral.punjab.gov.pk/22A_22B"
@@ -357,13 +365,15 @@
     "offices": [
       "islamabad-police",
       "punjab-police",
-      "sindh-police"
+      "sindh-police",
+      "kp-police"
     ],
     "checked": "2027-01-01",
     "regions": [
       "ict",
       "punjab",
-      "sindh"
+      "sindh",
+      "kp"
     ]
   },
   {
@@ -452,6 +462,12 @@
         "area": "Punjab"
       },
       {
+        "area": "Peshawar",
+        "en": "In Peshawar, get a learner permit first from the traffic police. Call 1915 for the current rules.",
+        "ur": "پشاور میں پہلے ٹریفک پولیس سے لرنر پرمٹ لیں۔ موجودہ قواعد کے لیے 1915 پر کال کریں۔",
+        "source": "https://ptpkp.gov.pk/contact-us/"
+      },
+      {
         "en": "Practise with your learner permit. Punjab requires 6 weeks before the driving test.",
         "ur": "لرنر پرمٹ کے ساتھ مشق کریں۔ پنجاب میں ڈرائیونگ ٹیسٹ سے پہلے 6 ہفتے لازمی ہیں۔",
         "source": "https://punjabpolice.gov.pk/faqs"
@@ -466,6 +482,12 @@
         "en": "In Islamabad, call 051-9001541 for the current rules and fees.",
         "ur": "اسلام آباد میں موجودہ قواعد اور فیس کے لیے 051-9001541 پر کال کریں۔",
         "source": "https://dlims.islamabadpolice.gov.pk/"
+      },
+      {
+        "area": "Peshawar",
+        "en": "Peshawar fees: learner permit Rs 1,000, medical Rs 150, driving test Rs 500 and licence Rs 2,000.",
+        "ur": "پشاور کی فیس: لرنر پرمٹ 1,000 روپے، میڈیکل 150 روپے، ڈرائیونگ ٹیسٹ 500 روپے اور لائسنس 2,000 روپے۔",
+        "source": "https://ptpkp.gov.pk/driving-license-fee-structure/"
       }
     ],
     "cost": [
@@ -478,12 +500,14 @@
     "offices": [
       "islamabad-licence",
       "punjab-licence",
-      "punjab-dastak"
+      "punjab-dastak",
+      "peshawar-licence"
     ],
     "checked": "2027-01-01",
     "regions": [
       "ict",
-      "punjab"
+      "punjab",
+      "kp"
     ]
   },
   {
@@ -529,7 +553,8 @@
     "regions": [
       "ict",
       "punjab",
-      "sindh"
+      "sindh",
+      "kp"
     ]
   },
   {

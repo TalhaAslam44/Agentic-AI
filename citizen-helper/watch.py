@@ -334,8 +334,8 @@ def main():
     if all(p.problem for p in pages.values()):
         raise SystemExit("No page could be opened. Check your internet and try again.")
     drop_empty(pages, state)
-    again = [url for key, need in wanted.items() if key in state["seen"] and key not in flags
-             and look(need, pages) == "missing" for url in need.urls]
+    again = [url for key, need in wanted.items() if key not in flags and look(need, pages) == "missing"
+             for url in need.urls]
     if again:
         time.sleep(SECOND_LOOK)
         pages |= read_all(again)
