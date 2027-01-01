@@ -286,6 +286,10 @@ class ServerTests(unittest.TestCase):
         self.assertIn("This is about Sindh.", self.fake.prompts[0])
         self.assertEqual(client.post("/api/ask", json=body | {"area": "mars"}, headers=headers).status_code, 422)
 
+    def test_the_page_can_tell_that_the_program_is_running(self):
+        self.assertEqual(self.client().get("/api/status").json(), {"program": "citizen-helper"})
+        self.assertEqual(self.client().get("/api/status", headers={"Host": "evil.example"}).status_code, 403)
+
     def test_other_websites_are_refused(self):
         client = self.client(reply())
         body = {"question": "smart card fee"}

@@ -75,6 +75,10 @@ Open http://127.0.0.1:8780. Only the Ask page needs a key: get a free one at
 [Google AI Studio](https://aistudio.google.com/apikey), keep billing **off**, and paste it into
 `.env`. If `.env` has no key, the one in `../bill-agent/.env` is used.
 
+Keep that window open while you use the site. Your browser saves a copy, so the pages open even
+when the program is off. They then show a message saying so, which goes away when you start it. If
+you see "The numbers have been updated", press Refresh to get the newest version.
+
 To build only the website, with no extra packages, run `python build.py`.
 
 ## How Ask works
@@ -184,7 +188,7 @@ python -m unittest
 python evaluate_ask.py
 ```
 
-The first runs 88 tests and needs no key or internet. The second sends the 100 questions to the
+The first runs 90 tests and needs no key or internet. The second sends the 100 questions to the
 real AI, slowly enough for the free limit, so it takes about 7 minutes. Add
 `--file tests/areas.json` or `--file tests/unseen.json` for the other questions. The free limit is 500
 requests a day, shared with any other project that uses the same key and model.

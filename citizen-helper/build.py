@@ -217,6 +217,12 @@ def layout(name, heading, about, content, public, extra_style="", extra_script="
     parts["danger"] = "" if emergency else (
         f'<div class="danger"><div>{both("In danger? Call", "خطرے میں ہیں؟ کال کریں")}'
         '<a href="tel:15">15</a><a href="tel:1122">1122</a></div></div>')
+    # Without the program, the browser shows its saved copy, which looks normal but may be old.
+    parts["program"] = "" if public else '<p id="program" class="banner off" role="status" hidden>' + both(
+        "The program isn't running on this computer. This is a saved copy, so it may be old, and Ask won't work. "
+        "Phone numbers still work. Start server.py and this message will go away.",
+        "اس کمپیوٹر پر پروگرام نہیں چل رہا۔ یہ محفوظ کی ہوئی کاپی ہے، اس لیے پرانی ہو سکتی ہے، اور سوال پوچھنا کام نہیں کرے گا۔ "
+        "فون نمبر پھر بھی کام کرتے ہیں۔ server.py چلائیں تو یہ پیغام ختم ہو جائے گا۔") + "</p>"
     parts["banner"] = "" if public else '<p class="banner">' + both(
         "Test version. Some details are not confirmed yet, so don't share this page.",
         "آزمائشی ورژن۔ کچھ معلومات کی تصدیق باقی ہے، اس لیے یہ صفحہ آگے نہ بھیجیں۔") + "</p>"

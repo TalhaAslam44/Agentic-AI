@@ -255,6 +255,15 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Test version", text)
         self.assertIn("Number not confirmed", text)
 
+    def test_only_the_version_for_this_computer_talks_about_the_program(self):
+        site, _, _ = self.make()
+        for file in site.glob("*.html"):
+            # Hidden in the page itself: the script shows it only after the check fails.
+            self.assertRegex(file.read_text(encoding="utf-8"), r'<p id="program"[^>]* hidden>', file.name)
+        site, _, _ = self.make(self.ready(), public=True)
+        for file in site.glob("*.html"):
+            self.assertNotIn('id="program"', file.read_text(encoding="utf-8"), file.name)
+
     def test_public_version_is_refused_until_ready(self):
         few = [h for h in HOSPITALS if h["id"] in ("pims", "kulsum")]
         with self.assertRaisesRegex(SystemExit, "Not ready"):

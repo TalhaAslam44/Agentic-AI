@@ -46,6 +46,11 @@ def make_app(ask, site=build.SITE, port=PORT):
         response.headers["X-Content-Type-Options"] = "nosniff"
         return response
 
+    # The pages ask this to find out if the program is running. It is never in the saved copy.
+    @app.get("/api/status")
+    def status():
+        return {"program": "citizen-helper"}
+
     # A plain function, not async: FastAPI runs it in a thread, so a slow answer
     # doesn't hold up the emergency page.
     @app.post("/api/ask")

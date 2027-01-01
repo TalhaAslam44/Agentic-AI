@@ -55,3 +55,22 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 $("refresh").onclick = () => location.reload();
+
+// Only in the version for this computer: say so when the program behind the page is not running.
+async function checkProgram() {
+  let running = false;
+  try {
+    const reply = await fetch("/api/status", { cache: "no-store", signal: AbortSignal.timeout(4000) });
+    running = reply.ok && (await reply.json()).program === "citizen-helper";
+  } catch { /* not running */ }
+  const wasOff = !$("program").hidden;
+  $("program").hidden = running;
+  // It has just been started, so look for a newer version of the page too.
+  if (wasOff && running && "serviceWorker" in navigator)
+    navigator.serviceWorker.getRegistration().then(saved => saved && saved.update()).catch(() => {});
+}
+if ($("program")) {
+  checkProgram();
+  addEventListener("focus", checkProgram);
+  setInterval(() => { if (!$("program").hidden && !document.hidden) checkProgram(); }, 5000);
+}
