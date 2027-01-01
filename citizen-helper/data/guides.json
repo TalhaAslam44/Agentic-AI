@@ -314,14 +314,14 @@
     "title_ur": "پولیس میری ایف آئی آر درج نہیں کر رہی",
     "words": "fir refuse nahi darj police inkar thana",
     "area": "All Pakistan",
-    "note_en": "This is general information, not legal advice. The steps about senior officers and the judge come from Punjab. A lawyer can tell you how it works in your area.",
-    "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔ سینئر افسر اور جج والے مراحل پنجاب سے لیے گئے ہیں۔ آپ کے علاقے کا طریقہ وکیل بتا سکتا ہے۔",
+    "note_en": "This is general information, not legal advice. The steps about your right, senior officers and the judge come from Punjab. A lawyer can tell you how it works in your area.",
+    "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔ آپ کے حق، سینئر افسر اور جج والے مراحل پنجاب سے لیے گئے ہیں۔ آپ کے علاقے کا طریقہ وکیل بتا سکتا ہے۔",
     "bring": [],
     "bring_source": null,
     "steps": [
       {
-        "en": "Know your right: Punjab Police say no officer may refuse to register a case.",
-        "ur": "اپنا حق جانیں: پنجاب پولیس کے مطابق کوئی افسر مقدمہ درج کرنے سے انکار نہیں کر سکتا۔",
+        "en": "Know your right: no officer may refuse to register a case.",
+        "ur": "اپنا حق جانیں: کوئی افسر مقدمہ درج کرنے سے انکار نہیں کر سکتا۔",
         "source": "https://punjabpolice.gov.pk/faqs"
       },
       {
@@ -333,7 +333,8 @@
         "area": "Islamabad",
         "en": "In Islamabad, call the police complaint line: 1715.",
         "ur": "اسلام آباد میں پولیس کی شکایت لائن 1715 پر کال کریں۔",
-        "source": "https://www.islamabadpolice.gov.pk/contact"
+        "source": "https://www.islamabadpolice.gov.pk/contact",
+        "general": "Use the police complaint line or complaint page of your area."
       },
       {
         "area": "Punjab",
@@ -467,7 +468,8 @@
         "en": "In Islamabad, get a learner permit first. Use the online portal or a Police Khidmat Markaz, such as F-6, which is open 24 hours.",
         "ur": "اسلام آباد میں پہلے لرنر پرمٹ لیں۔ آن لائن پورٹل یا پولیس خدمت مرکز استعمال کریں، جیسے ایف-6 جو 24 گھنٹے کھلا ہے۔",
         "source": "https://www.islamabadpolice.gov.pk/contact",
-        "area": "Islamabad"
+        "area": "Islamabad",
+        "general": "Get a learner permit first."
       },
       {
         "en": "In Punjab, get a learner permit first. Apply online through the Dastak service.",
@@ -495,7 +497,8 @@
         "area": "Islamabad",
         "en": "In Islamabad, call 051-9001541 for the current rules and fees.",
         "ur": "اسلام آباد میں موجودہ قواعد اور فیس کے لیے 051-9001541 پر کال کریں۔",
-        "source": "https://dlims.islamabadpolice.gov.pk/"
+        "source": "https://dlims.islamabadpolice.gov.pk/",
+        "general": "Ask the licence office of your area for the current rules and fees."
       },
       {
         "area": "Peshawar",
@@ -535,8 +538,32 @@
     "bring_source": null,
     "steps": [
       {
-        "en": "Complain to your electricity company, such as IESCO in Islamabad and Rawalpindi: call 118, or use the online complaint page. Outside Karachi you can also send an SMS to 8118.",
-        "ur": "اپنی بجلی کمپنی کو شکایت کریں، جیسے اسلام آباد اور راولپنڈی میں آئیسکو: 118 پر کال کریں یا آن لائن شکایت کریں۔ کراچی سے باہر 8118 پر ایس ایم ایس بھی کر سکتے ہیں۔",
+        "area": "Islamabad",
+        "en": "In Islamabad, complain to IESCO: call 118, send an SMS to 8118, or use the online complaint page.",
+        "ur": "اسلام آباد میں آئیسکو کو شکایت کریں: 118 پر کال، 8118 پر ایس ایم ایس، یا آن لائن شکایت۔",
+        "source": "https://ccms.pitc.com.pk/",
+        "general": "Complain to your electricity company: IESCO in Islamabad and Rawalpindi, K-Electric in Karachi, and other companies elsewhere."
+      },
+      {
+        "area": "Punjab",
+        "en": "In Punjab, complain to your electricity company, such as LESCO in Lahore or IESCO in Rawalpindi: call 118, send an SMS to 8118, or use the online complaint page.",
+        "ur": "پنجاب میں اپنی بجلی کمپنی کو شکایت کریں، جیسے لاہور میں لیسکو یا راولپنڈی میں آئیسکو: 118 پر کال، 8118 پر ایس ایم ایس، یا آن لائن شکایت۔",
+        "source": "https://ccms.pitc.com.pk/"
+      },
+      {
+        "area": "Karachi",
+        "en": "In Karachi, complain to K-Electric: call 118.",
+        "ur": "کراچی میں کے الیکٹرک کو شکایت کریں: 118 پر کال کریں۔",
+        "source": "https://ke.com.pk/contact-us/"
+      },
+      {
+        "regions": [
+          "sindh",
+          "kp",
+          "balochistan"
+        ],
+        "en": "In the rest of Sindh, Khyber Pakhtunkhwa and Balochistan, complain to your electricity company: call 118, send an SMS to 8118, or use the online complaint page.",
+        "ur": "باقی سندھ، خیبر پختونخوا اور بلوچستان میں اپنی بجلی کمپنی کو شکایت کریں: 118 پر کال، 8118 پر ایس ایم ایس، یا آن لائن شکایت۔",
         "source": "https://ccms.pitc.com.pk/"
       },
       {
@@ -606,7 +633,8 @@
         "area": "Punjab",
         "en": "For a Punjab government office, you can also call the Chief Minister's complaint centre: 0800-02345.",
         "ur": "پنجاب کے سرکاری دفتر کے لیے وزیراعلیٰ شکایت سینٹر 0800-02345 پر بھی کال کر سکتے ہیں۔",
-        "source": "https://punjab.gov.pk/helplines"
+        "source": "https://punjab.gov.pk/helplines",
+        "general": "For a provincial government office, Punjab, Sindh and Balochistan also have their own complaint centre."
       },
       {
         "area": "Sindh",

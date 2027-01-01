@@ -54,6 +54,8 @@ MESSAGES = {
                "قریب ترین پہلے۔ فاصلہ سیدھی لکیر میں ہے، سڑک کا راستہ زیادہ ہو گا۔"),
     "far": ("No hospital on our list is within 60 km of you, but there may be others nearby. Call 1122 or 15.",
             "ہماری فہرست کا کوئی ہسپتال آپ سے 60 کلومیٹر کے اندر نہیں، لیکن قریب اور ہسپتال ہو سکتے ہیں۔ 1122 یا 15 پر کال کریں۔"),
+    "unplaced": ("The hospitals at the end have no distance, because we don't know their exact place. One may be nearer.",
+                 "آخر میں دیے گئے ہسپتالوں کا فاصلہ نہیں لکھا، کیونکہ ہمیں ان کی صحیح جگہ معلوم نہیں۔ ان میں سے کوئی زیادہ قریب ہو سکتا ہے۔"),
     "finding": ("Finding you…", "آپ کا مقام تلاش کیا جا رہا ہے…"),
     "no-location": ("Your location isn't available. The list below still works.",
                     "آپ کا مقام معلوم نہیں ہو سکا۔ نیچے دی گئی فہرست پھر بھی کام کرتی ہے۔"),
@@ -357,6 +359,8 @@ def ask_page(contacts, offices):
         "thinking": ("Looking through the checked pages…", "جانچے ہوئے صفحات دیکھے جا رہے ہیں…"),
         "offline": ("Ask needs internet and the program running on this computer. Calling still works.",
                     "سوال پوچھنے کے لیے انٹرنیٹ اور اس کمپیوٹر پر پروگرام چلنا ضروری ہے۔ کال پھر بھی ہو سکتی ہے۔"),
+        "area": ("Some offices depend on where you are. Choose your area at the top of this page to see yours.",
+                 "کچھ دفاتر آپ کے علاقے پر منحصر ہیں۔ اپنا دفتر دیکھنے کے لیے صفحے کے اوپر اپنا علاقہ چنیں۔"),
         "sources": ("From these pages", "ان صفحات سے"), "contact": ("Who to contact", "کس سے رابطہ کریں"),
         "open": ("Read the steps", "تفصیل دیکھیں"),
     }

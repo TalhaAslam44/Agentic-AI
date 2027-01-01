@@ -127,6 +127,10 @@ class GuideTests(unittest.TestCase):
         no_urdu = self.guide()
         no_urdu["steps"][1]["ur"] = ""
         self.assertTrue(check_guide(no_urdu, ids))
+        local = [dict(s, area=area) for s, area in zip(self.guide()["steps"], ("Punjab", "Sindh"))]
+        self.assertTrue(check_guide(self.guide() | {"steps": local}, ids))  # no general sentence for Ask
+        local[0]["general"] = "Do this."
+        self.assertEqual(check_guide(self.guide() | {"steps": local}, ids), [])
         for change in ({"steps": []}, {"offices": ["nobody"]}, {"cost_source": None}, {"checked": "2999-01-01"}):
             with self.subTest(change):
                 self.assertTrue(check_guide(self.guide() | change, ids))

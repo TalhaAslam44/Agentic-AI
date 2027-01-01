@@ -11,21 +11,23 @@ const SHOWN = 10;
 let map, here;
 function sortFrom(position) {
   here = position;
-  let nearest = Infinity;
+  let nearest = Infinity, unplaced = false;
   for (const list of [$("general"), $("special")]) {
     const items = [...list.children].map(item => [mapped(item) ? distance(position, place(item)) : Infinity, item])
       .sort((a, b) => a[0] - b[0]);
+    const region = $("area").value || (items.length ? items[0][1].dataset.areas.split(" ")[0] : "");
     // The nearest hospital may be across a provincial border, so the area picker does not count here.
     items.forEach(([km, item], rank) => {
-      // Without a position, a hospital is still listed for the area the person picked.
-      const here = $("area").value && item.dataset.areas.split(" ").includes($("area").value);
-      item.classList.toggle("elsewhere", km === Infinity ? !here : rank >= SHOWN);
+      // One without a position may be closer than all the others, so it is listed if it is in this region.
+      const possible = km === Infinity && item.dataset.areas.split(" ").includes(region);
+      item.classList.toggle("elsewhere", !possible && (km === Infinity || rank >= SHOWN));
+      unplaced ||= possible;
       item.querySelector(".km").textContent = km === Infinity ? "" : km.toFixed(1) + " km";
     });
     list.append(...items.map(pair => pair[1]));
     if (list.id === "general" && items.length) nearest = items[0][0];
   }
-  $("where").replaceChildren(...message(nearest > 60 ? "far" : "sorted"));
+  $("where").replaceChildren(...message(nearest > 60 ? "far" : "sorted"), ...(unplaced ? [" ", ...message("unplaced")] : []));
   if (map) drawHere();
 }
 $("locate").onclick = () => {

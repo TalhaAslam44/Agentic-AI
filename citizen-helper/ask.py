@@ -18,9 +18,9 @@ from google import genai
 from google.genai import errors, types
 from pydantic import BaseModel, Field, ValidationError
 
-from records import REGIONS, load, load_help
+from records import EVERYWHERE, REGIONS, load, load_help, regions
 from safety import language, problems, remove_private, steps_on_lines, urgent_kind
-from search import Search
+from search import Search, region_named
 
 HERE = Path(__file__).resolve().parent
 load_dotenv(HERE / ".env")
@@ -33,7 +33,7 @@ PASSAGES = 12
 LANGUAGES = {
     "en": "simple English",
     "ur": 'simple, correct, everyday Urdu, in Urdu script. Write numbers as digits: 13500 روپے, '
-          'never تیرہ ہزار پانچ سو. Use شکایت for complaint and شادی کا سرٹیفکیٹ for marriage certificate. For "the NADRA number shown below" write "نیچے دیا گیا نادرا کا نمبر". '
+          'never تیرہ ہزار پانچ سو. Use the Urdu name given in a title. Use شکایت for complaint and شادی کا سرٹیفکیٹ for marriage certificate. For "the NADRA number shown below" write "نیچے دیا گیا نادرا کا نمبر". '
           'Write "working days" as "کام کے دن", Federal Ombudsman as "وفاقی محتسب", FOSPAH as "فوسپا" and Dastak as "دستک"',
     "roman": 'Roman Urdu: Urdu written in English letters. Every step must be in Roman Urdu too, not in English. '
              'For "the NADRA number shown below" write "neeche diya gaya NADRA ka number". '
@@ -58,6 +58,7 @@ Answer the question using ONLY the numbered passages.
 - [removed] in the question is a private number that was taken out. Answer the rest of the question.
 - Give the direct answer in the first sentence. Then add only what the person needs, in at most 70
   words. Put steps on separate lines starting with 1. 2. 3.
+- If a passage lists steps for the person's problem, give its main steps in order, not only one of them.
 - If a rule, price or office is for one area only, say which area. "Only for Islamabad" means it does
   not apply in Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Azad Kashmir or Gilgit-Baltistan.
 - If the person names a place, use only what applies there. Cities belong to their province: Lahore,
@@ -135,6 +136,7 @@ class Ask:
         if kind:
             return {"kind": "urgent", "urgent": kind, "language": lang}
 
+        region = region_named(question) or region  # a place in the question counts more than the picker
         clean, removed = remove_private(question)
         found = self.search(region).find(clean, PASSAGES)
         base = {"language": lang, "removed": removed}
@@ -143,9 +145,11 @@ class Ask:
         if self._client is None:
             self._client = self._factory()
 
-        numbered = "\n\n".join(f"[{n}] {p.title}\n{p.text}" for n, p in enumerate(found, 1))
+        urdu = lang == "ur"
+        numbered = "\n\n".join(f"[{n}] {p.title}{f' = {p.title_ur}' if urdu and p.title_ur else ''}\n{p.text}"
+                                for n, p in enumerate(found, 1))
         prompt = (f"PASSAGES\n\n{numbered}\n\nQUESTION\n{clean}\n\n"
-                  + (f"The person is in {REGIONS[region][0]}.\n" if region else "") +
+                  + (f"This is about {REGIONS[region][0]}.\n" if region else "") +
                   f"Write the answer in {LANGUAGES[lang]}.")
         wrong = []
         for attempt in range(3):
@@ -159,14 +163,20 @@ class Ask:
             answer = steps_on_lines(reply.answer)
             wrong = problems(answer, used, lang) if used else ["Give the numbers of the passages you used."]
             if not wrong:
-                return base | {"kind": "answer", "answer": answer} | self._details(used)
+                return base | {"kind": "answer", "answer": answer} | self._details(used, region)
         # Better to show checked pages than an answer that failed its check.
-        return base | {"kind": "links", "rejected": wrong} | self._details(found[:3])
+        return base | {"kind": "links", "rejected": wrong} | self._details(found[:3], region)
 
-    def _details(self, used):
-        offices = list(dict.fromkeys(i for p in used for i in p.offices))[:7]
+    def _details(self, used, region=""):
+        offices = list(dict.fromkeys(i for p in used for i in p.offices))
+        local = [i for i in offices if set(regions(self.offices[i])) != set(EVERYWHERE)]
+        # With no area, a row of police offices from every province helps nobody. Ask for the area instead.
+        pick_area = not region and len(local) > 2
+        if pick_area:
+            offices = [i for i in offices if i not in local]
+        offices = offices[:5]
         phones = {n for i in offices for n in self.offices[i]["phones"]}
         helplines = [i for i in dict.fromkeys(i for p in used for i in p.helplines)
                      if self.contacts[i]["phone"] not in phones][:3]
         return {"sources": [{"id": p.id, "title": p.title, "link": p.link, "official": p.sources} for p in used],
-                "offices": offices, "helplines": helplines}
+                "offices": offices, "helplines": helplines, "pick_area": pick_area}

@@ -154,6 +154,18 @@ def check_office(o):
     return _collect(o, tests)
 
 
+def step_runs(steps):
+    """Group steps one after another that are each for some areas only: [[1], [2, 3, 4], [5]]."""
+    runs = []
+    for step in steps:
+        local = set(regions(step)) != set(EVERYWHERE)
+        if local and runs and runs[-1][1]:
+            runs[-1][0].append(step)
+        else:
+            runs.append(([step], local))
+    return [run for run, _ in runs]
+
+
 def check_guide(g, office_ids):
     tests = [lambda: _need(g, "id", "title_en", "title_ur", "words"), lambda: _area(g),
              lambda: _date(g["checked"])]
@@ -164,6 +176,8 @@ def check_guide(g, office_ids):
         # A step from any other website must be marked, so the page can say so.
         if step.get("confirmed", True) and not step.get("read_on"):
             tests.append(lambda s=step: _official(s["source"]))
+    # Ask gives this sentence when it does not know the person's area.
+    tests += [lambda run=run: _need(run[0], "general") for run in step_runs(g.get("steps", [])) if len(run) > 1]
     for part in ("bring", "cost"):
         if g.get(part):
             tests.append(lambda p=part: _official(g[f"{p}_source"]))

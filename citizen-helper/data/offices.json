@@ -159,14 +159,17 @@
     "complain_ur": "118 پر کال کریں، یا 8118 پر ایس ایم ایس کریں۔ حل نہ ہو تو نیپرا جائیں",
     "source": "https://iesco.com.pk",
     "checked": "2026-12-27",
-    "complain_link": "https://ccms.pitc.com.pk/"
+    "complain_link": "https://ccms.pitc.com.pk/",
+    "next": [
+      "nepra"
+    ]
   },
   {
     "id": "sngpl",
     "name_en": "SNGPL (gas)",
     "name_ur": "سوئی ناردرن گیس",
-    "does_en": "Gas bills, connections and leaks",
-    "does_ur": "گیس کے بل، کنکشن اور لیکیج",
+    "does_en": "Gas bills that are wrong or too high, connections and leaks",
+    "does_ur": "گیس کا غلط یا زیادہ بل، کنکشن اور لیکیج",
     "words": "gas bill sui leak",
     "phones": [
       "1199"
@@ -310,7 +313,10 @@
     "complain_ur": "118 پر کال کریں، 8118 پر ایس ایم ایس کریں، یا آن لائن شکایت کریں",
     "source": "https://ccms.pitc.com.pk/",
     "checked": "2027-01-01",
-    "complain_link": "https://ccms.pitc.com.pk/complaint"
+    "complain_link": "https://ccms.pitc.com.pk/complaint",
+    "next": [
+      "nepra"
+    ]
   },
   {
     "id": "punjab-cm",
@@ -361,14 +367,17 @@
     "complain_en": "Call 118, or use the KE Live app. Not solved? Go to NEPRA",
     "complain_ur": "118 پر کال کریں، یا کے ای لائیو ایپ استعمال کریں۔ حل نہ ہو تو نیپرا جائیں",
     "source": "https://ke.com.pk/contact-us/",
-    "checked": "2027-01-01"
+    "checked": "2027-01-01",
+    "next": [
+      "nepra"
+    ]
   },
   {
     "id": "ssgc",
     "name_en": "SSGC (gas)",
     "name_ur": "سوئی سدرن گیس",
-    "does_en": "Gas bills, connections and leaks",
-    "does_ur": "گیس کے بل، کنکشن اور لیکیج",
+    "does_en": "Gas bills that are wrong or too high, connections and leaks",
+    "does_ur": "گیس کا غلط یا زیادہ بل، کنکشن اور لیکیج",
     "words": "gas bill leak sui southern meter connection گیس",
     "regions": [
       "sindh",

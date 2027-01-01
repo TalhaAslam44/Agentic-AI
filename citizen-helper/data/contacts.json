@@ -307,8 +307,8 @@
     "phone": "1422",
     "name_en": "Tourist Police",
     "name_ur": "ٹورسٹ پولیس",
-    "for_en": "Help for visitors",
-    "for_ur": "سیاحوں کی مدد",
+    "for_en": "Tourists and visitors who need help or have a problem",
+    "for_ur": "سیاح اور مہمان جنہیں مدد چاہیے یا کوئی مسئلہ ہو",
     "status": "official",
     "sources": {
       "ajk": "https://ajkpolice.gok.pk",

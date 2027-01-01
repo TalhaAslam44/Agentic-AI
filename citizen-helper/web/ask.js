@@ -45,6 +45,9 @@ function showSources(sources) {
   return [heading("sources"), list];
 }
 
+let waiting = "";  // a question whose answer depends on the area, asked again once the person picks one
+document.addEventListener("area", () => { if (waiting && $("area").value) send(waiting); });
+
 function show(result, question) {
   if (result.kind === "urgent") return showUrgent(result.urgent, question);
   const out = [];
@@ -58,6 +61,9 @@ function show(result, question) {
     out.push(note(result.kind, "box"));
   }
   if (result.removed) out.push(note("removed"));
+  if (result.pick_area) out.push(note("area", "note"));
+  // Kept after the area is picked, so that changing it again also changes the answer.
+  waiting = result.pick_area || waiting === question ? question : "";
   const cards = [...(result.helplines || []).map(id => parts.querySelector(`[data-helpline="${id}"]`)),
     ...(result.offices || (result.kind === "none" ? ["citizen-portal"] : [])).map(id => parts.querySelector(`li[id="${id}"]`))].filter(Boolean);
   if (cards.length) out.push(heading("contact"), block("ul", "list", ...cards.map(card => {
