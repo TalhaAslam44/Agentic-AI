@@ -58,7 +58,8 @@ class FindingTests(unittest.TestCase):
             for phone in o["phones"]:
                 self.assertIn(f"office:{o['id']}:phone:{phone}", wanted)
         for c in CONTACTS:
-            self.assertIn(f"helpline:{c['id']}:phone:{c['phone']}", wanted)
+            for region in c.get("sources", ["phone"]):
+                self.assertIn(f"helpline:{c['id']}:{region}:{c['phone']}", wanted)
         for g in GUIDES:
             for n in range(1, len(g["steps"]) + 1):
                 self.assertIn(f"guide:{g['id']}:step-{n}:page", wanted)
@@ -126,7 +127,7 @@ class MarkTests(unittest.TestCase):
         self.assertFalse([n for n, text in clean.items()
                           if "no longer on the official page" in text or "changed after we checked" in text])
         flags = dict.fromkeys(("office:nadra:phone:1777", "guide:lost-cnic:step-1:page",
-                               "helpline:police:phone:15"), "2027-01-08")
+                               "helpline:police:punjab:15"), "2027-01-08")
         marked = self.site(flags)
         self.assertIn("1777 is no longer on the official page", marked["offices.html"])
         self.assertIn("1777 is no longer on the official page", marked["ask.html"])

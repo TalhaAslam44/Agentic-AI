@@ -22,9 +22,20 @@ function message(name, x = "") {
 }
 
 setLanguage(["en", "ur"].includes(read("lang")) ? read("lang") : navigator.language.startsWith("ur") ? "ur" : "en");
-for (const node of document.querySelectorAll(".lang, .tools")) node.hidden = false;
+for (const node of document.querySelectorAll(".lang, .tools, .area")) node.hidden = false;
 for (const button of document.querySelectorAll("[data-set]"))
   button.onclick = () => setLanguage(button.dataset.set);
+
+// Show only what applies where the person is. Without a choice, or without this script, everything is shown.
+function setArea(area) {
+  $("area").value = area;
+  for (const node of document.querySelectorAll("[data-areas]"))
+    node.classList.toggle("elsewhere", area !== "" && !node.dataset.areas.split(" ").includes(area));
+  try { localStorage.setItem("area", area); } catch { /* private mode */ }
+  document.dispatchEvent(new Event("area"));
+}
+$("area").onchange = () => setArea($("area").value);
+setArea([...$("area").options].some(option => option.value === read("area")) ? read("area") : "");
 
 // Warn when an entry has not been checked for a long time.
 for (const node of document.querySelectorAll("[data-checked]")) {

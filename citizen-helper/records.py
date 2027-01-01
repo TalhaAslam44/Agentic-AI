@@ -17,16 +17,34 @@ GUIDES = HERE / "data" / "guides.json"
 FACTS = HERE / "data" / "facts.json"
 FLAGS = HERE / "data" / "flags.json"  # written by watch.py
 
-# Websites run by the government or by a state utility company.
-OFFICIAL_SITES = (".gov.pk", ".gop.pk", "iesco.com.pk", "sngpl.com.pk", "nepra.org.pk", "pitc.com.pk")
+# Websites run by a government or by an electricity or gas company. gop, gos, gob, gok and gog are
+# the governments of Punjab, Sindh, Balochistan, Azad Kashmir and Gilgit-Baltistan.
+OFFICIAL_SITES = (".gov.pk", ".gop.pk", ".gos.pk", ".gob.pk", ".gok.pk", ".gog.pk", "iesco.com.pk", "sngpl.com.pk",
+                  "ssgc.com.pk", "ke.com.pk", "nepra.org.pk", "pitc.com.pk")
+
+REGIONS = {"ict": ("Islamabad", "اسلام آباد"), "punjab": ("Punjab", "پنجاب"), "sindh": ("Sindh", "سندھ"),
+           "kp": ("Khyber Pakhtunkhwa", "خیبر پختونخوا"), "balochistan": ("Balochistan", "بلوچستان"),
+           "ajk": ("Azad Kashmir", "آزاد کشمیر"), "gb": ("Gilgit-Baltistan", "گلگت بلتستان")}
+EVERYWHERE = tuple(REGIONS)
+# What an entry's "area" may say: the Urdu words, and the regions it covers.
+AREAS = {en: (ur, (key,)) for key, (en, ur) in REGIONS.items()} | {
+    "All Pakistan": ("پورا پاکستان", EVERYWHERE),
+    "Motorways and national highways": ("موٹرویز اور قومی شاہراہیں", EVERYWHERE),
+    "Islamabad and Rawalpindi": ("اسلام آباد اور راولپنڈی", ("ict", "punjab")),
+    "Karachi": ("کراچی", ("sindh",)),
+    "Peshawar": ("پشاور", ("kp",)),
+}
 
 STALE_DAYS = 90
-# A box around Islamabad and Rawalpindi: a location outside it is a typing mistake.
-BOX = (33.40, 33.85, 72.75, 73.45)
+# South, north, west and east edges: a hospital outside its region's box is a typing mistake.
+BOXES = {"ict": (33.40, 33.85, 72.75, 73.45), "punjab": (27.7, 34.1, 69.3, 75.4), "sindh": (23.6, 28.6, 66.6, 71.2),
+         "kp": (31.0, 36.9, 69.2, 74.2), "balochistan": (24.8, 32.1, 60.8, 70.4), "ajk": (32.7, 35.2, 73.3, 75.0),
+         "gb": (34.5, 37.1, 72.5, 77.9)}
 # official: on the organization's own or a government website
 # called: someone phoned and confirmed it     no: they said there is no emergency department
 CONFIRMED = ("official", "called")
 PHONE_STATUSES = CONFIRMED + ("unconfirmed",)
+KINDS = ("general", "heart", "eye", "children")
 EMERGENCY_STATUSES = CONFIRMED + ("unconfirmed", "no")
 
 
@@ -83,6 +101,40 @@ def _collect(entry, tests):
     return problems
 
 
+def sources(entry):
+    """{region: link}. A number several regions share has one link for each, so it is confirmed in each."""
+    return entry.get("sources") or {"": entry["source"]}
+
+
+def regions(entry):
+    """Where an entry applies. One with a link for each region applies exactly where it has a link."""
+    chosen = entry.get("regions") or entry.get("sources")
+    return tuple(chosen) if chosen else AREAS[entry.get("area", "All Pakistan")][1]
+
+
+def applies(entry, region):
+    return not region or region in regions(entry)
+
+
+def area_label(entry):
+    """The area in English and Urdu, such as "Punjab, Sindh and Balochistan"."""
+    if "area" in entry:
+        return entry["area"], AREAS[entry["area"]][0]
+    where = [REGIONS[r] for r in REGIONS if r in regions(entry)]
+    if len(where) == len(REGIONS):
+        return "All Pakistan", AREAS["All Pakistan"][0]
+    names = list(zip(*where))
+    return tuple(comma.join(n[:-1]) + (word if n[1:] else "") + n[-1]
+                 for n, comma, word in zip(names, (", ", "، "), (" and ", " اور ")))
+
+
+def _area(entry):
+    if "area" in entry and entry["area"] not in AREAS:
+        raise ValueError(f"{entry['area']!r} is not in AREAS")
+    if not set(regions(entry)) <= set(REGIONS):
+        raise ValueError(f"regions must be from {', '.join(REGIONS)}")
+
+
 def _need(entry, *names):
     for name in names:
         if not str(entry.get(name) or "").strip():
@@ -90,9 +142,10 @@ def _need(entry, *names):
 
 
 def check_office(o):
-    tests = [lambda: _need(o, "id", "name_en", "name_ur", "does_en", "does_ur", "area",
+    tests = [lambda: _need(o, "id", "name_en", "name_ur", "does_en", "does_ur",
                            "complain_en", "complain_ur"),
-             lambda: _date(o["checked"]), lambda: _official(o["source"]), lambda: _official(o["website"])]
+             lambda: _area(o), lambda: _date(o["checked"]), lambda: _official(o["source"]),
+             lambda: _official(o["website"])]
     tests += [lambda p=p: dial(p) for p in o.get("phones", [])]
     if o.get("complain_link"):
         tests.append(lambda: _official(o["complain_link"]))
@@ -100,11 +153,12 @@ def check_office(o):
 
 
 def check_guide(g, office_ids):
-    tests = [lambda: _need(g, "id", "title_en", "title_ur", "words", "area"), lambda: _date(g["checked"])]
+    tests = [lambda: _need(g, "id", "title_en", "title_ur", "words"), lambda: _area(g),
+             lambda: _date(g["checked"])]
     if not g.get("steps"):
         tests.append(lambda: _need(g, "steps"))
     for step in g.get("steps", []):
-        tests.append(lambda s=step: _need(s, "en", "ur", "source"))
+        tests += [lambda s=step: _need(s, "en", "ur", "source"), lambda s=step: _area(s)]
         # A step from any other website must be marked, so the page can say so.
         if step.get("confirmed", True) and not step.get("read_on"):
             tests.append(lambda s=step: _official(s["source"]))
@@ -120,7 +174,7 @@ def check_guide(g, office_ids):
 
 
 def check_fact(f, office_ids):
-    tests = [lambda: _need(f, "id", "title", "text", "words"), lambda: _date(f["checked"]),
+    tests = [lambda: _need(f, "id", "title", "text", "words"), lambda: _area(f), lambda: _date(f["checked"]),
              lambda: _official(f["source"])]
     if f.get("until"):
         tests.append(lambda: date.fromisoformat(f["until"]))
@@ -190,25 +244,32 @@ def check(entry, hospital):
             if not str(entry.get(name) or "").strip():
                 raise ValueError(f"{name} is missing")
 
-    test(need, "id", "name_en", "name_ur", "area", "checked")
+    test(need, "id", "name_en", "name_ur", "checked")
     if entry.get("checked"):
         test(_date, entry["checked"])
     if not hospital:
         test(need, "phone", "for_en", "for_ur")
         test(lambda: dial(entry["phone"]))
-        test(lambda: _link(entry["source"]))
+        test(lambda: _area(entry))
+        test(lambda: [_link(url) for url in sources(entry).values()])
         if entry.get("status") != "official":
             problems.append(f"{entry.get('id')}: a helpline needs an official source")
         return problems
 
-    test(need, "kind", "address")
-    if entry.get("kind") not in ("general", "heart", "eye"):
-        problems.append(f"{entry['id']}: kind must be general, heart or eye")
-    lat, lon = entry.get("lat"), entry.get("lon")
-    if not (isinstance(lat, float) and isinstance(lon, float)
-            and BOX[0] < lat < BOX[1] and BOX[2] < lon < BOX[3]):
-        problems.append(f"{entry['id']}: the location is outside Islamabad and Rawalpindi")
-    test(lambda: _link(entry["map_source"]))
+    test(need, "kind", "city_en", "city_ur")
+    if entry.get("kind") not in KINDS:
+        problems.append(f"{entry['id']}: kind must be one of {', '.join(KINDS)}")
+    here = entry.get("regions") or ["?"]
+    if not set(here) <= set(REGIONS):
+        problems.append(f"{entry['id']}: regions must be from {', '.join(REGIONS)}")
+    elif entry.get("lat") is not None or entry.get("lon") is not None or entry.get("map_source"):
+        lat, lon, box = entry.get("lat"), entry.get("lon"), BOXES[here[0]]
+        if not (isinstance(lat, float) and isinstance(lon, float)
+                and box[0] < lat < box[1] and box[2] < lon < box[3]):
+            problems.append(f"{entry['id']}: the location is outside {REGIONS[here[0]][0]}")
+        test(lambda: _link(entry["map_source"]))
+    elif entry.get("phone_status") not in CONFIRMED:
+        problems.append(f"{entry['id']}: with no location it needs a confirmed phone number")
     if entry.get("phone"):
         test(lambda: dial_hospital(entry["phone"]))
         test(lambda: _link(entry["phone_source"]))

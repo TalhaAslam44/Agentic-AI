@@ -24,7 +24,7 @@ from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 
 import build
-from records import FLAGS, HERE, STALE_DAYS, is_official, load, load_facts, load_flags, load_help
+from records import FLAGS, HERE, STALE_DAYS, is_official, load, load_facts, load_flags, load_help, sources
 from search import hide_phones, phone_names, plain
 
 STATE = HERE / "results" / "watch.json"         # what earlier checks saw, kept on this computer
@@ -63,8 +63,9 @@ def needs(contacts, hospitals, offices, guides, facts):
             found[f"{key}:{n}"] = Need(n, [url])
 
     for c in contacts:
-        found[f"helpline:{c['id']}:phone:{c['phone']}"] = Need(
-            c["phone"], [u for u in (c["source"], c.get("source_2")) if u], phone=True)
+        # A number that several regions share is checked in each region.
+        for region, url in sources(c).items():
+            found[f"helpline:{c['id']}:{region or 'phone'}:{c['phone']}"] = Need(c["phone"], [url], phone=True)
     for h in hospitals:
         if h["phone"] and h["phone_status"] == "official":
             found[f"hospital:{h['id']}:phone:{h['phone']}"] = Need(h["phone"], [h["phone_source"]], phone=True)

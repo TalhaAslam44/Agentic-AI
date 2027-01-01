@@ -285,7 +285,8 @@
     "offices": [
       "islamabad-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "area": "Islamabad"
   },
   {
     "id": "tenant",
@@ -296,7 +297,8 @@
     "offices": [
       "islamabad-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "area": "Islamabad"
   },
   {
     "id": "servant",
@@ -307,7 +309,8 @@
     "offices": [
       "islamabad-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "area": "Islamabad"
   },
   {
     "id": "police-verification",
@@ -318,7 +321,8 @@
     "offices": [
       "islamabad-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "area": "Islamabad"
   },
   {
     "id": "fir-copy",
@@ -329,7 +333,8 @@
     "offices": [
       "islamabad-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "area": "Islamabad"
   },
   {
     "id": "lost-items",
@@ -340,7 +345,8 @@
     "offices": [
       "islamabad-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "area": "Islamabad"
   },
   {
     "id": "khidmat-markaz",
@@ -351,7 +357,8 @@
     "offices": [
       "islamabad-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "area": "Islamabad"
   },
   {
     "id": "investigation-transfer",
@@ -362,7 +369,8 @@
     "offices": [
       "punjab-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "area": "Punjab"
   },
   {
     "id": "traffic-fine",
@@ -373,7 +381,8 @@
     "offices": [
       "punjab-police"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "area": "Punjab"
   },
   {
     "id": "licence-validity",
@@ -384,7 +393,8 @@
     "offices": [
       "punjab-licence"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "area": "Punjab"
   },
   {
     "id": "mohtasib-time",
@@ -428,7 +438,14 @@
     "offices": [
       "iesco"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "regions": [
+      "ict",
+      "punjab",
+      "sindh",
+      "kp",
+      "balochistan"
+    ]
   },
   {
     "id": "electricity-late-bill",
@@ -439,7 +456,14 @@
     "offices": [
       "iesco"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "regions": [
+      "ict",
+      "punjab",
+      "sindh",
+      "kp",
+      "balochistan"
+    ]
   },
   {
     "id": "electricity-scam",
@@ -450,6 +474,13 @@
     "offices": [
       "iesco"
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-27",
+    "regions": [
+      "ict",
+      "punjab",
+      "sindh",
+      "kp",
+      "balochistan"
+    ]
   }
 ]

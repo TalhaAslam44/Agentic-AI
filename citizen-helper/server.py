@@ -5,6 +5,8 @@
 Ask is not for the public yet: on Gemini's free tier, Google may use the questions.
 """
 
+from typing import Literal
+
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -13,7 +15,7 @@ from pydantic import BaseModel, Field
 
 import build
 from ask import AIError, Ask
-from records import load, load_help
+from records import REGIONS, load, load_help
 from watch import is_due
 
 PORT = 8780
@@ -22,6 +24,7 @@ PORT = 8780
 class Question(BaseModel):
     question: str = Field(min_length=2, max_length=500)
     skip_urgent: bool = False
+    area: Literal["", *REGIONS] = ""
 
 
 def make_app(ask, site=build.SITE, port=PORT):
@@ -48,7 +51,7 @@ def make_app(ask, site=build.SITE, port=PORT):
     @app.post("/api/ask")
     def ask_question(body: Question):
         try:
-            return ask.answer(body.question.strip(), body.skip_urgent)
+            return ask.answer(body.question.strip(), body.skip_urgent, body.area)
         except AIError as error:
             return JSONResponse({"error": str(error)}, 502)
 

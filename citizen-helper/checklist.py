@@ -28,7 +28,7 @@ def show(hospitals):
             ask.append("is this number right?")
         if not emergency_ok(h):
             ask.append("is the emergency department open 24 hours, for everyone?")
-        print(f"{h['id']:<16} {h['name_en']:<32} {h['phone'] or 'no number yet':<16} {' '.join(ask)}")
+        print(f"{h['id']:<16} {h['name_en'] + ', ' + h['city_en']:<44} {h['phone'] or 'no number yet':<16} {' '.join(ask)}")
 
 
 def show_steps(guides):

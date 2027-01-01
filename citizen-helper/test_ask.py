@@ -52,6 +52,15 @@ class SearchTests(unittest.TestCase):
                 with self.subTest(q["question"]):
                     self.assertTrue({p.id for p in SEARCH.find(q["question"], 12)} & set(q["sources"]))
 
+    def test_with_an_area_only_its_own_rules_are_found(self):
+        everything, sindh = passages(), passages(region="sindh")
+        self.assertIn("fact:tenant", {p.id for p in everything})
+        self.assertNotIn("fact:tenant", {p.id for p in sindh})  # a rule of the Islamabad police
+        self.assertIn("guide:lost-cnic", {p.id for p in sindh})
+        for p in sindh:
+            self.assertFalse({"islamabad-police", "punjab-police", "iesco"} & set(p.offices), p.id)
+            self.assertNotIn("Only for Islamabad.", p.text)
+
     def test_roman_urdu_spellings(self):
         for spelling in ("shanakhti card gum", "shanakti kard gum gaya", "shinakhti card ghum ho gya"):
             self.assertIn("guide:lost-cnic", [p.id for p in SEARCH.find(spelling, 8)], spelling)
@@ -233,6 +242,14 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(client.post("/api/ask", json={"question": "smart card fee"}, headers=headers).json()["kind"], "answer")
         for bad in ("", "x" * 501):
             self.assertEqual(client.post("/api/ask", json={"question": bad}, headers=headers).status_code, 422)
+
+    def test_the_chosen_area_reaches_the_ai(self):
+        client = self.client(reply())
+        headers = {"X-Citizen-Helper": "1"}
+        body = {"question": "smart card fee", "area": "sindh"}
+        self.assertEqual(client.post("/api/ask", json=body, headers=headers).status_code, 200)
+        self.assertIn("The person is in Sindh.", self.fake.prompts[0])
+        self.assertEqual(client.post("/api/ask", json=body | {"area": "mars"}, headers=headers).status_code, 422)
 
     def test_other_websites_are_refused(self):
         client = self.client(reply())

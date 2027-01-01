@@ -16,7 +16,8 @@ from datetime import date
 
 import numpy as np
 
-from records import emergency_ok, flagged, load, load_facts, load_flags, load_help, recheck
+from records import (EVERYWHERE, applies, area_label, emergency_ok, flagged, load, load_facts, load_flags, load_help,
+                     recheck, regions, sources)
 
 # Words that appear in almost any question, in each language.
 STOPWORDS = set("""
@@ -114,32 +115,38 @@ def hide_phones(text, names):
     return re.sub(r"[\w.+-]+@[\w-]+(?:\.\w+)+", "the email shown below", text), found
 
 
-def _area(area):
-    # Everyone using this site is in one of the two cities, so only a single city is worth saying.
-    return f"Only for {area}." if area in ("Islamabad", "Rawalpindi") else ""
+def _area(entry):
+    return "" if set(regions(entry)) == set(EVERYWHERE) else f"Only for {area_label(entry)[0]}."
+
+
+# Numbers that several offices share, each in its own region.
+SHARED = {"118": "electricity company", "8118": "electricity company SMS", "1199": "gas company",
+          "1121": "child protection", "1715": "police complaint", "1915": "traffic police"}
 
 
 def phone_names(contacts, offices):
-    names = {c["phone"]: c["name_en"] for c in contacts}
-    return names | {p: o["name_en"] for o in offices for p in o["phones"]} | {"8118": "IESCO SMS"}
+    return {c["phone"]: c["name_en"] for c in contacts} | {p: o["name_en"] for o in offices for p in o["phones"]} | SHARED
 
 
-def passages(today=None, flags=None):
+def passages(today=None, flags=None, region=None):
+    """Everything the search can find. With a region, only what applies there."""
     today = (today or date.today()).isoformat()
     flags = load_flags() if flags is None else flags
     contacts, hospitals = load()
     offices, guides = load_help()
     names = phone_names(contacts, offices)
+    contacts, offices, guides = ([e for e in entries if applies(e, region)] for entries in (contacts, offices, guides))
+    here = {o["id"] for o in offices}
     found = []
 
     for g in guides:
         # Whatever nobody has confirmed, or the weekly check found outdated, is left out.
         steps = [s for n, s in enumerate(g["steps"], 1)
-                 if s.get("confirmed", True) and not flagged(flags, "guide", g["id"], f"step-{n}")]
+                 if s.get("confirmed", True) and applies(s, region) and not flagged(flags, "guide", g["id"], f"step-{n}")]
         if not steps:
             continue
         bring, cost = ([] if flagged(flags, "guide", g["id"], part) else g[part] for part in ("bring", "cost"))
-        text = " ".join([_area(g["area"]), f"{g.get('about', g['title_en'])}."]
+        text = " ".join([_area(g), f"{g.get('about', g['title_en'])}."]
                         + [f"Bring: {b['en']}." for b in bring]
                         + [f"Step {n}: {s['en']}" for n, s in enumerate(steps, 1)]
                         + [f"Cost: {c['en']}." for c in cost])
@@ -148,28 +155,29 @@ def passages(today=None, flags=None):
         found.append(Passage(f"guide:{g['id']}", g["title_en"], text,
                              f"{title * 3} {g['words']} {g['words']} {text} {urdu}",
                              f"guide-{g['id']}.html", list(dict.fromkeys(s["source"] for s in steps)),
-                             g["offices"]))
-    for f in load_facts([o["id"] for o in offices]):
-        if f.get("until", today) < today or flagged(flags, "fact", f["id"]):
+                             [i for i in g["offices"] if i in here]))
+    for f in load_facts([o["id"] for o in load_help()[0]]):
+        if f.get("until", today) < today or flagged(flags, "fact", f["id"]) or not applies(f, region):
             continue
         title = f"{f['title']} "
-        found.append(Passage(f"fact:{f['id']}", f["title"], f["text"],
+        text = f"{_area(f)} {f['text']}".strip()
+        found.append(Passage(f"fact:{f['id']}", f["title"], text,
                              f"{title * 3} {f['words']} {f['words']} {f['text']}",
-                             f["source"], [f["source"]], f["offices"]))
+                             f["source"], [f["source"]], [i for i in f["offices"] if i in here]))
     for o in offices:
-        text = f"{o['name_en']}. It deals with: {o['does_en']}. {_area(o['area'])} To complain: {o['complain_en']}."
+        text = f"{o['name_en']}. It deals with: {o['does_en']}. {_area(o)} To complain: {o['complain_en']}."
         found.append(Passage(f"office:{o['id']}", o["name_en"], text,
                              f"{o['name_en']} {o['name_ur']} {o['words']} {o['words']} {text} "
                              f"{o['does_ur']} {o['complain_ur']}",
                              f"offices.html#{o['id']}", [o["source"]], [o["id"]]))
     for c in contacts:
-        text = f"{c['name_en']}. A helpline for: {c['for_en']}. {_area(c['area'])}"
+        text = f"{c['name_en']}. A helpline for: {c['for_en']}. {_area(c)}"
         found.append(Passage(f"helpline:{c['id']}", c["name_en"], text,
                              f"{c['name_en']} {c['name_ur']} {c.get('words', '')} {text} {c['for_ur']}",
-                             "index.html#more-title", [c["source"]], helplines=[c["id"]]))
-    ready = [h for h in recheck(hospitals, flags) if emergency_ok(h)]
+                             "index.html#more-title", list(dict.fromkeys(sources(c).values())), helplines=[c["id"]]))
+    ready = [h for h in recheck(hospitals, flags) if emergency_ok(h) and applies(h, region)]
     text = ("Hospitals with a confirmed emergency department: "
-            + "; ".join(f"{h['name_en']} ({h['kind']}), {h['address']}, {h['area']}" for h in ready)
+            + "; ".join(f"{h['name_en']} ({h['kind']}), {h['city_en']}" for h in ready)
             + ". The Emergency page shows the nearest one on a map.")
     found.append(Passage("info:hospitals", "Hospitals", text,
                          "hospital hospitals nearest emergency doctor aspatal haspatal qareeb ہسپتال قریب ڈاکٹر "
@@ -185,8 +193,8 @@ def passages(today=None, flags=None):
 
 
 class Search:
-    def __init__(self, found=None):
-        self.passages = found or passages()
+    def __init__(self, found=None, region=None):
+        self.passages = found or passages(region=region)
         texts = [p.index for p in self.passages]
         self.rankers = [BM25(texts, words), BM25(texts, letters)]
 

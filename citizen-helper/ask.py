@@ -18,7 +18,7 @@ from google import genai
 from google.genai import errors, types
 from pydantic import BaseModel, Field, ValidationError
 
-from records import load, load_help
+from records import REGIONS, load, load_help
 from safety import language, problems, remove_private, steps_on_lines, urgent_kind
 from search import Search
 
@@ -39,7 +39,7 @@ LANGUAGES = {
              'For "the NADRA number shown below" write "neeche diya gaya NADRA ka number". '
              'Keep "working days" as it is, and write Federal Ombudsman as "Wafaqi Mohtasib"'}
 
-RULES = """You help people in Islamabad and Rawalpindi use government services.
+RULES = """You help people in Pakistan use government services.
 Answer the question using ONLY the numbered passages.
 
 - Every fact, amount and time must come from a passage. Never use your own knowledge and never guess.
@@ -58,7 +58,11 @@ Answer the question using ONLY the numbered passages.
 - [removed] in the question is a private number that was taken out. Answer the rest of the question.
 - Give the direct answer in the first sentence. Then add only what the person needs, in at most 70
   words. Put steps on separate lines starting with 1. 2. 3.
-- If a rule or price is for one area only, say which area.
+- If a rule, price or office is for one area only, say which area. "Only for Islamabad" means it does
+  not apply in Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Azad Kashmir or Gilgit-Baltistan.
+- If the person names a place, use only what applies there. Cities belong to their province: Lahore,
+  Multan, Faisalabad and Rawalpindi to Punjab, Karachi and Hyderabad to Sindh, Peshawar to Khyber
+  Pakhtunkhwa, Quetta to Balochistan, Muzaffarabad and Mirpur to Azad Kashmir.
 - Never write a phone number, email or web address. Contacts are shown below your answer. Say whose
   number it is, as the passage does.
 - Plain text only, no Markdown. Never mention "passages".
@@ -114,12 +118,17 @@ def _generate(client, prompt, temperature=0, sleep=time.sleep):
 
 class Ask:
     def __init__(self, client_factory=make_client):
-        self.search = Search()
+        self._search = {}  # one for each region, made when it is first needed
         self._factory, self._client = client_factory, None
         self.offices = {o["id"]: o for o in load_help()[0]}
         self.contacts = {c["id"]: c for c in load()[0]}
 
-    def answer(self, question, skip_urgent=False):
+    def search(self, region):
+        if region not in self._search:
+            self._search[region] = Search(region=region or None)
+        return self._search[region]
+
+    def answer(self, question, skip_urgent=False, region=""):
         """Return a dict the page can show. Nothing about the question is saved."""
         lang = language(question)
         kind = None if skip_urgent else urgent_kind(question)
@@ -127,7 +136,7 @@ class Ask:
             return {"kind": "urgent", "urgent": kind, "language": lang}
 
         clean, removed = remove_private(question)
-        found = self.search.find(clean, PASSAGES)
+        found = self.search(region).find(clean, PASSAGES)
         base = {"language": lang, "removed": removed}
         if not found:
             return base | {"kind": "none"}
@@ -136,6 +145,7 @@ class Ask:
 
         numbered = "\n\n".join(f"[{n}] {p.title}\n{p.text}" for n, p in enumerate(found, 1))
         prompt = (f"PASSAGES\n\n{numbered}\n\nQUESTION\n{clean}\n\n"
+                  + (f"The person is in {REGIONS[region][0]}.\n" if region else "") +
                   f"Write the answer in {LANGUAGES[lang]}.")
         wrong = []
         for attempt in range(3):
@@ -154,7 +164,7 @@ class Ask:
         return base | {"kind": "links", "rejected": wrong} | self._details(found[:3])
 
     def _details(self, used):
-        offices = list(dict.fromkeys(i for p in used for i in p.offices))[:4]
+        offices = list(dict.fromkeys(i for p in used for i in p.offices))[:7]
         phones = {n for i in offices for n in self.offices[i]["phones"]}
         helplines = [i for i in dict.fromkeys(i for p in used for i in p.helplines)
                      if self.contacts[i]["phone"] not in phones][:3]

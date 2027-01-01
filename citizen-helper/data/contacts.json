@@ -3,22 +3,22 @@
     "id": "police",
     "main": true,
     "phone": "15",
-    "area": "Islamabad and Rawalpindi",
     "name_en": "Police",
     "name_ur": "پولیس",
     "for_en": "Crime, violence, theft or danger",
     "for_ur": "جرم، تشدد، چوری یا خطرہ",
     "status": "official",
-    "source": "https://www.islamabadpolice.gov.pk",
-    "source_2": "https://punjabpolice.gov.pk",
     "checked": "2026-12-27",
-    "words": "police emergency khatra danger پولیس"
+    "words": "police emergency khatra danger پولیس",
+    "sources": {
+      "ict": "https://www.islamabadpolice.gov.pk",
+      "punjab": "https://punjabpolice.gov.pk"
+    }
   },
   {
     "id": "rescue",
     "main": true,
     "phone": "1122",
-    "area": "Islamabad and Rawalpindi",
     "name_en": "Ambulance, fire and rescue",
     "name_ur": "ایمبولینس، آگ اور ریسکیو",
     "for_en": "Injury, serious illness, fire, accident or drowning",
@@ -26,10 +26,12 @@
     "note_en": "Islamabad's service is still being upgraded. No answer? Call 15 or 115.",
     "note_ur": "اسلام آباد میں یہ سروس ابھی بہتر کی جا رہی ہے۔ جواب نہ ملے تو 15 یا 115 پر کال کریں۔",
     "status": "official",
-    "source": "https://www.rescue.gov.pk",
-    "source_2": "https://www.app.com.pk/national/ces-handles-1475-calls-in-september-21-new-rescue-firefighting-vehicles-on-way/",
     "checked": "2026-12-27",
-    "words": "ambulance fire aag hadsa accident"
+    "words": "ambulance fire aag hadsa accident",
+    "sources": {
+      "ict": "https://www.app.com.pk/national/ces-handles-1475-calls-in-september-21-new-rescue-firefighting-vehicles-on-way/",
+      "punjab": "https://www.rescue.gov.pk"
+    }
   },
   {
     "id": "edhi",
@@ -49,7 +51,7 @@
     "id": "fire-16",
     "main": false,
     "phone": "16",
-    "area": "Rawalpindi",
+    "area": "Punjab",
     "name_en": "Fire brigade",
     "name_ur": "فائر بریگیڈ",
     "for_en": "Fire. In Islamabad, call 1122",
@@ -77,7 +79,7 @@
     "id": "women-punjab",
     "main": false,
     "phone": "1043",
-    "area": "Rawalpindi",
+    "area": "Punjab",
     "name_en": "Punjab Women Helpline",
     "name_ur": "پنجاب خواتین ہیلپ لائن",
     "for_en": "Harassment, violence or legal rights",
@@ -91,7 +93,7 @@
     "id": "child-punjab",
     "main": false,
     "phone": "1121",
-    "area": "Rawalpindi",
+    "area": "Punjab",
     "name_en": "Child Protection Bureau",
     "name_ur": "چائلڈ پروٹیکشن بیورو",
     "for_en": "A lost, abused or neglected child",

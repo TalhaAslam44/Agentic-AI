@@ -3,7 +3,7 @@
 @media (prefers-color-scheme: dark) { :root { --page: #0e0e0e; --card: #1b1b1b; --ink: #f0f0f0; --soft: #b0b0b0; --line: #3a3a3a;
   --red: #b52626; --blue: #7db4f5; --warn: #ffc56b; --warn-bg: #33260f; --good: #6fd07a; } }
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
+[hidden], .elsewhere { display: none !important; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 /* Before the script picks a language, or without it, both are shown. */
 html[data-lang="en"] .t[lang="ur"], html[data-lang="ur"] .t[lang="en"] { display: none; }
@@ -49,6 +49,9 @@ footer { font-size: 14px; color: var(--soft); padding-bottom: 32px; margin-top: 
 nav { max-width: 860px; margin: 10px auto 0; padding: 0 16px; display: flex; gap: 8px; }
 nav a { flex: 1; text-align: center; padding: 9px 6px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; }
 nav a[aria-current] { border-color: var(--ink); font-weight: 600; }
+.area { max-width: 860px; margin: 10px auto 0; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.area label { font-weight: 600; }
+.area select { font: inherit; flex: 1 1 240px; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
 .danger { max-width: 860px; margin: 12px auto 0; padding: 0 16px; }
 .danger div { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; background: var(--red); color: #fff; border-radius: 10px; padding: 8px 14px; }
 .danger a { color: #fff; font-weight: 700; font-size: 20px; padding: 4px 12px; border: 1px solid #fff; border-radius: 8px; text-decoration: none; direction: ltr; }

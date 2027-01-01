@@ -74,7 +74,7 @@ async function send(question, skipUrgent = false) {
   try {
     const response = await fetch("/api/ask", { method: "POST",
       headers: { "Content-Type": "application/json", "X-Citizen-Helper": "1" },
-      body: JSON.stringify({ question, skip_urgent: skipUrgent }) });
+      body: JSON.stringify({ question, skip_urgent: skipUrgent, area: $("area").value }) });
     const result = await response.json();
     if (response.ok) show(result, question);
     else answer.replaceChildren(block("p", "box", result.error || "Please write a question of 2 to 500 letters."));

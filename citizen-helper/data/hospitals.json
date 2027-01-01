@@ -4,7 +4,12 @@
     "name_en": "PIMS Hospital",
     "name_ur": "پمز ہسپتال",
     "kind": "general",
-    "area": "Islamabad",
+    "city_en": "Islamabad",
+    "city_ur": "اسلام آباد",
+    "regions": [
+      "ict",
+      "punjab"
+    ],
     "address": "G-8/3",
     "lat": 33.70221,
     "lon": 73.05264,
@@ -22,7 +27,12 @@
     "name_en": "Polyclinic Hospital",
     "name_ur": "پولی کلینک ہسپتال",
     "kind": "general",
-    "area": "Islamabad",
+    "city_en": "Islamabad",
+    "city_ur": "اسلام آباد",
+    "regions": [
+      "ict",
+      "punjab"
+    ],
     "address": "Luqman Hakeem Road, G-6",
     "lat": 33.7211,
     "lon": 73.08281,
@@ -40,7 +50,12 @@
     "name_en": "Capital Hospital (CDA)",
     "name_ur": "کیپیٹل ہسپتال (سی ڈی اے)",
     "kind": "general",
-    "area": "Islamabad",
+    "city_en": "Islamabad",
+    "city_ur": "اسلام آباد",
+    "regions": [
+      "ict",
+      "punjab"
+    ],
     "address": "Street 31, G-6/3",
     "lat": 33.71663,
     "lon": 73.08,
@@ -58,7 +73,12 @@
     "name_en": "Shifa International Hospital",
     "name_ur": "شفا انٹرنیشنل ہسپتال",
     "kind": "general",
-    "area": "Islamabad",
+    "city_en": "Islamabad",
+    "city_ur": "اسلام آباد",
+    "regions": [
+      "ict",
+      "punjab"
+    ],
     "address": "Pitras Bukhari Road, H-8/4",
     "lat": 33.67592,
     "lon": 73.0668,
@@ -76,7 +96,12 @@
     "name_en": "Maroof International Hospital",
     "name_ur": "معروف انٹرنیشنل ہسپتال",
     "kind": "general",
-    "area": "Islamabad",
+    "city_en": "Islamabad",
+    "city_ur": "اسلام آباد",
+    "regions": [
+      "ict",
+      "punjab"
+    ],
     "address": "F-10 Markaz",
     "lat": 33.69747,
     "lon": 73.01183,
@@ -94,7 +119,12 @@
     "name_en": "Kulsum International Hospital",
     "name_ur": "کلثوم انٹرنیشنل ہسپتال",
     "kind": "general",
-    "area": "Islamabad",
+    "city_en": "Islamabad",
+    "city_ur": "اسلام آباد",
+    "regions": [
+      "ict",
+      "punjab"
+    ],
     "address": "Kulsum Plaza, Blue Area",
     "lat": 33.71806,
     "lon": 73.07271,
@@ -112,7 +142,12 @@
     "name_en": "Quaid-e-Azam International Hospital",
     "name_ur": "قائداعظم انٹرنیشنل ہسپتال",
     "kind": "general",
-    "area": "Islamabad",
+    "city_en": "Islamabad",
+    "city_ur": "اسلام آباد",
+    "regions": [
+      "ict",
+      "punjab"
+    ],
     "address": "G.T. Road, H-13",
     "lat": 33.62508,
     "lon": 72.97303,
@@ -130,7 +165,12 @@
     "name_en": "Holy Family Hospital",
     "name_ur": "ہولی فیملی ہسپتال",
     "kind": "general",
-    "area": "Rawalpindi",
+    "city_en": "Rawalpindi",
+    "city_ur": "راولپنڈی",
+    "regions": [
+      "punjab",
+      "ict"
+    ],
     "address": "Satellite Town",
     "lat": 33.64072,
     "lon": 73.05698,
@@ -148,7 +188,12 @@
     "name_en": "Benazir Bhutto Hospital",
     "name_ur": "بینظیر بھٹو ہسپتال",
     "kind": "general",
-    "area": "Rawalpindi",
+    "city_en": "Rawalpindi",
+    "city_ur": "راولپنڈی",
+    "regions": [
+      "punjab",
+      "ict"
+    ],
     "address": "Murree Road, near Chandni Chowk",
     "lat": 33.62699,
     "lon": 73.07129,
@@ -166,7 +211,12 @@
     "name_en": "DHQ Hospital Rawalpindi",
     "name_ur": "ڈی ایچ کیو ہسپتال راولپنڈی",
     "kind": "general",
-    "area": "Rawalpindi",
+    "city_en": "Rawalpindi",
+    "city_ur": "راولپنڈی",
+    "regions": [
+      "punjab",
+      "ict"
+    ],
     "address": "Kashmiri Bazaar Road",
     "lat": 33.61265,
     "lon": 73.05298,
@@ -184,7 +234,12 @@
     "name_en": "Fauji Foundation Hospital",
     "name_ur": "فوجی فاؤنڈیشن ہسپتال",
     "kind": "general",
-    "area": "Rawalpindi",
+    "city_en": "Rawalpindi",
+    "city_ur": "راولپنڈی",
+    "regions": [
+      "punjab",
+      "ict"
+    ],
     "address": "Defence Road, DHA Phase 1",
     "lat": 33.55239,
     "lon": 73.09544,
@@ -202,7 +257,12 @@
     "name_en": "Rawalpindi Institute of Cardiology",
     "name_ur": "راولپنڈی انسٹیٹیوٹ آف کارڈیالوجی",
     "kind": "heart",
-    "area": "Rawalpindi",
+    "city_en": "Rawalpindi",
+    "city_ur": "راولپنڈی",
+    "regions": [
+      "punjab",
+      "ict"
+    ],
     "address": "Rawal Road",
     "lat": 33.61559,
     "lon": 73.08064,
@@ -220,7 +280,12 @@
     "name_en": "AFIC / NIHD",
     "name_ur": "اے ایف آئی سی",
     "kind": "heart",
-    "area": "Rawalpindi",
+    "city_en": "Rawalpindi",
+    "city_ur": "راولپنڈی",
+    "regions": [
+      "punjab",
+      "ict"
+    ],
     "address": "Military Hospital Road",
     "lat": 33.59715,
     "lon": 73.04482,
@@ -238,7 +303,12 @@
     "name_en": "Al-Shifa Trust Eye Hospital",
     "name_ur": "الشفاء ٹرسٹ آئی ہسپتال",
     "kind": "eye",
-    "area": "Rawalpindi",
+    "city_en": "Rawalpindi",
+    "city_ur": "راولپنڈی",
+    "regions": [
+      "punjab",
+      "ict"
+    ],
     "address": "Jhelum Road",
     "lat": 33.56001,
     "lon": 73.09193,

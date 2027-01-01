@@ -10,8 +10,8 @@ from pathlib import Path
 
 import build as builder
 from checklist import confirm_step, record
-from records import (check, check_guide, check_office, dial, guide_ok, is_official, load, load_help,
-                     public_view)
+from records import (REGIONS, area_label, check, check_guide, check_office, dial, guide_ok, is_official, load,
+                     load_help, public_view, regions)
 
 CONTACTS, HOSPITALS = load()
 OFFICES, GUIDES = load_help()
@@ -56,10 +56,15 @@ class DataTests(unittest.TestCase):
         for change in ({"phone": "12345678"}, {"lat": 73.05, "lon": 33.70}, {"map_source": "http://x"},
                        {"kind": "dental"}, {"name_ur": ""}, {"checked": "2999-01-01"},
                        {"phone_status": "yes"}, {"emergency_status": "called"},
-                       {"emergency_status": "official", "emergency_source": None}):
+                       {"emergency_status": "official", "emergency_source": None}, {"regions": ["mars"]},
+                       {"regions": ["sindh"]}, {"city_ur": ""}, {"lat": None}):
             with self.subTest(change):
                 self.assertTrue(check(hospital("pims") | change, hospital=True))
         self.assertTrue(check(CONTACTS[0] | {"status": "unconfirmed"}, hospital=False))
+        self.assertTrue(check(CONTACTS[0] | {"sources": {"mars": "https://x.gov.pk"}}, hospital=False))
+        nowhere = {"lat": None, "lon": None, "map_source": None}
+        self.assertEqual(check(hospital("pims") | nowhere, hospital=True), [])
+        self.assertTrue(check(hospital("dhq") | nowhere, hospital=True))  # its number is not confirmed
 
     def test_main_numbers(self):
         self.assertEqual([c["phone"] for c in CONTACTS if c["main"]], ["15", "1122", "115"])
@@ -68,6 +73,27 @@ class DataTests(unittest.TestCase):
         for key in (lambda h: h["phone"], lambda h: (h["lat"], h["lon"])):
             values = [key(h) for h in HOSPITALS if key(h)]
             self.assertEqual(len(values), len(set(values)))
+
+
+class AreaTests(unittest.TestCase):
+    def test_a_shared_number_applies_only_where_it_has_a_source(self):
+        police = {"sources": {"punjab": "https://a.gov.pk", "sindh": "https://b.gos.pk", "gb": "https://c.gog.pk"}}
+        self.assertEqual(regions(police), ("punjab", "sindh", "gb"))
+        self.assertEqual(area_label(police), ("Punjab, Sindh and Gilgit-Baltistan", "پنجاب، سندھ اور گلگت بلتستان"))
+        self.assertEqual(area_label({"sources": dict.fromkeys(REGIONS, "x")})[0], "All Pakistan")
+
+    def test_page_marks_where_things_apply(self):
+        with tempfile.TemporaryDirectory() as folder:
+            builder.build(CONTACTS, HOSPITALS, OFFICES, GUIDES, site=Path(folder) / "site")
+            pages = {p.name: p.read_text(encoding="utf-8") for p in (Path(folder) / "site").glob("*.html")}
+        for name, text in pages.items():
+            self.assertEqual(text.count("<option"), len(REGIONS) + 1, name)
+        self.assertIn('data-helpline="women-ict" data-areas="ict"', pages["index.html"])
+        self.assertIn('id="nadra" data-words="shanakhti card id card bform">', pages["offices.html"])
+        # The big call buttons are never hidden, whatever the person picks.
+        calls = re.findall(r'<a class="call"[^>]*>', pages["index.html"])
+        self.assertEqual(len(calls), 3)
+        self.assertNotIn("data-areas", "".join(calls))
 
 
 class GuideTests(unittest.TestCase):
@@ -160,6 +186,7 @@ class BuildTests(unittest.TestCase):
         hospitals = copy.deepcopy(HOSPITALS)
         for h in hospitals:
             record(h, TODAY, "no" if h["id"] == "dhq" else "yes", h["phone"] or "051-1234567")
+        hospitals[0]["regions"] = list(REGIONS)
         return hospitals
 
     def test_every_number_is_in_the_plain_page(self):
@@ -217,6 +244,10 @@ class BuildTests(unittest.TestCase):
         few = [h for h in HOSPITALS if h["id"] in ("pims", "kulsum")]
         with self.assertRaisesRegex(SystemExit, "Not ready"):
             self.make(few, public=True)
+        # Ten good hospitals in one province say nothing about the others.
+        one_province = [h | {"regions": ["ict", "punjab"]} for h in self.ready()]
+        with self.assertRaisesRegex(SystemExit, "Balochistan: 0 hospitals"):
+            self.make(one_province, public=True)
         old = (date.today() - timedelta(days=91)).isoformat()
         with self.assertRaisesRegex(SystemExit, "police was last checked 91 days ago"):
             self.make(self.ready(), True, [CONTACTS[0] | {"checked": old}, *CONTACTS[1:]])

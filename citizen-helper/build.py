@@ -16,11 +16,11 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from records import (HERE, STALE_DAYS, dial, emergency_ok, flagged, guide_ok, load, load_flags, load_help,
-                     phone_ok, public_view, recheck)
+from records import (EVERYWHERE, HERE, REGIONS, STALE_DAYS, area_label, dial, emergency_ok, flagged, guide_ok,
+                     load, load_flags, load_help, phone_ok, public_view, recheck, regions, sources)
 
 WEB, SITE = HERE / "web", HERE / "site"
-MIN_PUBLIC_HOSPITALS = 10
+MIN_PUBLIC_HOSPITALS = 10  # in Islamabad and Rawalpindi, the first two cities
 
 TEXT = {
     "update": ("The numbers have been updated.", "نمبر اپ ڈیٹ ہو گئے ہیں۔"),
@@ -32,8 +32,8 @@ TEXT = {
                       "اگر مریض کو لے جانا محفوظ نہ ہو تو پہلے 1122 پر کال کریں۔"),
     "locate": ("Find the nearest", "قریب ترین تلاش کریں"),
     "show_map": ("Map", "نقشہ"),
-    "special_title": ("Heart and eye hospitals", "دل اور آنکھوں کے ہسپتال"),
-    "special_note": ("For heart or eye problems only.", "صرف دل یا آنکھوں کے مسائل کے لیے۔"),
+    "special_title": ("Heart, eye and children's hospitals", "دل، آنکھوں اور بچوں کے ہسپتال"),
+    "special_note": ("Each one treats only what its label says.", "ہر ہسپتال صرف وہی علاج کرتا ہے جو اس پر لکھا ہے۔"),
     "more_title": ("Other helplines", "دیگر ہیلپ لائنز"),
     "unofficial": ("This is a student project, not a government website. Rules and fees change, so check the "
                    "linked page before you pay or travel. In danger, call 15 or 1122.",
@@ -52,17 +52,17 @@ MESSAGES = {
     "stale": ("This check is old. Confirm before relying on it.", "یہ جانچ پرانی ہے۔ بھروسہ کرنے سے پہلے تصدیق کریں۔"),
     "sorted": ("Nearest first. Distances are in a straight line, so the road is longer.",
                "قریب ترین پہلے۔ فاصلہ سیدھی لکیر میں ہے، سڑک کا راستہ زیادہ ہو گا۔"),
-    "far": ("You seem to be outside Islamabad and Rawalpindi. This page covers only these two cities. Call 1122 or 15.",
-            "لگتا ہے آپ اسلام آباد اور راولپنڈی سے باہر ہیں۔ یہ صفحہ صرف ان دو شہروں کے لیے ہے۔ 1122 یا 15 پر کال کریں۔"),
+    "far": ("No hospital on our list is within 60 km of you, but there may be others nearby. Call 1122 or 15.",
+            "ہماری فہرست کا کوئی ہسپتال آپ سے 60 کلومیٹر کے اندر نہیں، لیکن قریب اور ہسپتال ہو سکتے ہیں۔ 1122 یا 15 پر کال کریں۔"),
     "finding": ("Finding you…", "آپ کا مقام تلاش کیا جا رہا ہے…"),
     "no-location": ("Your location isn't available. The list below still works.",
                     "آپ کا مقام معلوم نہیں ہو سکا۔ نیچے دی گئی فہرست پھر بھی کام کرتی ہے۔"),
     "no-map": ("The map needs internet. Calling still works.", "نقشے کے لیے انٹرنیٹ چاہیے۔ کال پھر بھی ہو سکتی ہے۔"),
 }
-AREAS = {"Islamabad": "اسلام آباد", "Rawalpindi": "راولپنڈی", "All Pakistan": "پورا پاکستان",
-         "Islamabad and Rawalpindi": "اسلام آباد اور راولپنڈی",
-         "Motorways and national highways": "موٹرویز اور قومی شاہراہیں"}
 MONTHS_UR = ("جنوری فروری مارچ اپریل مئی جون جولائی اگست ستمبر اکتوبر نومبر دسمبر").split()
+
+KINDS = {"heart": ("Heart hospital", "دل کا ہسپتال"), "eye": ("Eye hospital", "آنکھوں کا ہسپتال"),
+         "children": ("Children's hospital", "بچوں کا ہسپتال")}
 
 E = html.escape
 
@@ -80,6 +80,12 @@ def day(iso):
     return f"{d.day} {d:%B %Y}", f"{d.day} {MONTHS_UR[d.month - 1]} {d.year}"
 
 
+def only_in(entry):
+    """Lets the area picker hide what does not apply. Nothing is written for entries that apply everywhere."""
+    where = entry if isinstance(entry, tuple) else regions(entry)
+    return "" if set(where) == set(EVERYWHERE) else f' data-areas="{" ".join(where)}"'
+
+
 def source(url):
     return f'<a href="{E(url)}" target="_blank" rel="noopener">{E(urlsplit(url).netloc.removeprefix("www."))}</a>'
 
@@ -91,7 +97,9 @@ def checked(entry, english, urdu, bad=False):
 
 def helpline_mark(c):
     en, ur = day(c["checked"])
-    return checked(c, f"Checked on {source(c['source'])}, {en}", f"{source(c['source'])} پر جانچا گیا، {ur}")
+    links = " ".join(f'<span{only_in((region,))}>{source(url)}</span>' if region else source(url)
+                     for region, url in sources(c).items())
+    return checked(c, f"Checked on {links}, {en}", f"{links} پر جانچا گیا، {ur}")
 
 
 def outdated(entry):
@@ -113,17 +121,19 @@ def main_call(c):
 
 
 def more_call(c):
-    return (f'<li data-helpline="{E(c["id"])}"><b>{both(c["name_en"], c["name_ur"])}</b>'
+    return (f'<li data-helpline="{E(c["id"])}"{only_in(c)}><b>{both(c["name_en"], c["name_ur"])}</b>'
             f'<div class="soft">{both(c["for_en"], c["for_ur"])}</div>'
-            f'<div class="soft">{both(c["area"], AREAS[c["area"]])}</div>'
+            f'<div class="soft">{both(*area_label(c))}</div>'
             f'<div class="actions"><a class="tel" href="tel:{dial(c["phone"])}">{E(c["phone"])}</a></div>'
             f'{outdated(c)}{helpline_mark(c)}</li>')
 
 
 def hospital(h):
-    # Only the hospital's position goes to Google Maps, never the visitor's.
-    way = f'https://www.google.com/maps/dir/?api=1&amp;destination={h["lat"]},{h["lon"]}'
-    actions = f'<a href="{way}" target="_blank" rel="noopener">{both("Directions", "راستہ")}</a>'
+    actions = ""
+    if h["lat"]:
+        # Only the hospital's position goes to Google Maps, never the visitor's.
+        way = f'https://www.google.com/maps/dir/?api=1&amp;destination={h["lat"]},{h["lon"]}'
+        actions = f'<a href="{way}" target="_blank" rel="noopener">{both("Directions", "راستہ")}</a>'
     if h["phone"]:
         actions = f'<a class="tel" href="tel:{dial(h["phone"])}">{E(h["phone"])}</a>' + actions
     en, ur = day(h["checked"])
@@ -140,9 +150,13 @@ def hospital(h):
         marks.append(checked(h, "No confirmed number", "کوئی تصدیق شدہ نمبر نہیں", bad=True))
     if not emergency_ok(h):
         marks.append(checked(h, "Emergency department not confirmed", "ایمرجنسی کی تصدیق نہیں ہوئی", bad=True))
-    return (f'<li data-id="{E(h["id"])}" data-lat="{h["lat"]}" data-lon="{h["lon"]}"><div class="row">'
+    place = ((h["address"] + ", " if h["address"] else "") + h["city_en"],
+             (h["address"] + "، " if h["address"] else "") + h["city_ur"])
+    if h["kind"] in KINDS:
+        place = tuple(f"{kind}. {where}" for kind, where in zip(KINDS[h["kind"]], place))
+    return (f'<li data-id="{E(h["id"])}" data-lat="{h["lat"] or ""}" data-lon="{h["lon"] or ""}"{only_in(h)}><div class="row">'
             f'<b>{both(h["name_en"], h["name_ur"])}</b><span class="km"></span></div>'
-            f'<div class="soft">{both(h["address"] + ", " + h["area"], h["address"] + "، " + AREAS[h["area"]])}</div>'
+            f'<div class="soft">{both(*place)}</div>'
             f'<div class="actions">{actions}</div>{"".join(marks)}</li>')
 
 
@@ -195,6 +209,9 @@ def layout(name, heading, about, content, public, extra_style="", extra_script="
     parts["nav"] = "".join(
         f'<a href="{file}"{" aria-current=page" if file == current else ""}>{both(en, ur)}</a>'
         for file, en, ur in menu)
+    parts["areas"] = ('<option value="">All of Pakistan / پورا پاکستان</option>' + "".join(
+        f'<option value="{key}">{E(en)} / {E(ur)}</option>' for key, (en, ur) in REGIONS.items()))
+    parts["where_label"] = both("Where are you?", "آپ کہاں ہیں؟")
     parts["danger"] = "" if emergency else (
         f'<div class="danger"><div>{both("In danger? Call", "خطرے میں ہیں؟ کال کریں")}'
         '<a href="tel:15">15</a><a href="tel:1122">1122</a></div></div>')
@@ -218,7 +235,7 @@ def emergency_page(contacts, hospitals, public):
     parts["general"] = "".join(hospital(h) for h in hospitals if h["kind"] == "general")
     parts["special"] = "".join(hospital(h) for h in hospitals if h["kind"] != "general")
     return layout("index.html", ("Emergency help", "ہنگامی مدد"),
-                  "Emergency numbers and nearby hospitals for Islamabad and Rawalpindi. Works offline.",
+                  "Emergency numbers and nearby hospitals across Pakistan. Works offline.",
                   fill("emergency.template.html", parts), public,
                   '<link rel="stylesheet" href="vendor/leaflet/leaflet.css">\n',
                   '<script src="vendor/leaflet/leaflet.js" defer></script>\n<script src="emergency.js" defer></script>\n')
@@ -232,9 +249,9 @@ def search_box(english, urdu):
 
 def guides_page(guides, public):
     items = "".join(
-        f'<li data-words="{E(g["words"])}"><a class="guide" href="guide-{E(g["id"])}.html">'
+        f'<li data-words="{E(g["words"])}"{only_in(g)}><a class="guide" href="guide-{E(g["id"])}.html">'
         f'<b>{both(g["title_en"], g["title_ur"])}</b>'
-        f'<span class="soft">{both(g["area"], AREAS[g["area"]])}</span></a></li>' for g in guides)
+        f'<span class="soft">{both(*area_label(g))}</span></a></li>' for g in guides)
     content = (search_box("What do you need help with?", "آپ کو کس چیز میں مدد چاہیے؟")
                + f'<ul class="list">{items}</ul>'
                + f'<p class="soft">{both("Not here? Look for the office that handles it.", "یہاں نہیں ہے؟ متعلقہ دفتر تلاش کریں۔")} '
@@ -261,12 +278,12 @@ def office_card(o, full):
     text = (f'<b>{both(o["name_en"], o["name_ur"])}</b>'
             f'<div class="soft">{both(o["does_en"], o["does_ur"])}</div>')
     if full:
-        text += f'<div class="soft">{both(o["area"], AREAS[o["area"]])}</div>'
+        text += f'<div class="soft">{both(*area_label(o))}</div>'
     text += f'<p class="mark">{both("Complaints: " + o["complain_en"], "شکایت: " + o["complain_ur"])}</p>'
     text += f'<div class="actions">{links}</div>{outdated(o)}'
     if full:
         text += helpline_mark(o)
-    return f'<li class="office" id="{E(o["id"])}" data-words="{E(o["words"])}">{text}</li>'
+    return f'<li class="office" id="{E(o["id"])}" data-words="{E(o["words"])}"{only_in(o)}>{text}</li>'
 
 
 def offices_page(offices, public):
@@ -288,7 +305,7 @@ def from_page(url, changed=False):
 
 
 def guide_page(g, offices, public):
-    content = f'<p class="soft">{both(g["area"], AREAS[g["area"]])}</p>'
+    content = f'<p class="soft">{both(*area_label(g))}</p>'
     if g["bring"]:
         content += (f'<h2>{both("What you need", "کیا چاہیے")}</h2>'
                     f'<div class="box">{lines(g["bring"])}{from_page(g["bring_source"], g.get("bring_changed"))}</div>')
@@ -297,7 +314,7 @@ def guide_page(g, offices, public):
         mark = from_page(step["source"], step.get("changed"))
         if not step.get("confirmed", True):
             mark = (f'<p class="mark bad">{both(f"Not confirmed. From {source(step["source"])}", f"تصدیق نہیں ہوئی۔ {source(step["source"])} سے", raw=True)}</p>')
-        steps += f'<li><div>{both(step["en"], step["ur"])}</div>{mark}</li>'
+        steps += f'<li{only_in(step)}><div>{both(step["en"], step["ur"])}</div>{mark}</li>'
     content += f'<h2>{both("Steps", "مراحل")}</h2><ol class="steps">{steps}</ol>'
     if g["cost"]:
         content += (f'<h2>{both("Cost", "خرچ")}</h2>'
@@ -358,7 +375,9 @@ def ask_page(contacts, offices):
 
 def add_flags(flags, contacts, hospitals, offices, guides):
     """Copies of the entries that know what the weekly check (watch.py) found outdated."""
-    contacts = [c | {"outdated": flagged(flags, "helpline", c["id"], "phone")} for c in contacts]
+    contacts = [c | {"outdated": flagged(flags, "helpline", c["id"], "phone")
+                     + [f"{c['phone']} ({REGIONS[r][0]})" for r in sources(c) if flagged(flags, "helpline", c["id"], r)]}
+                for c in contacts]
     offices = [o | {"outdated": flagged(flags, "office", o["id"], "phone")}
                # A link to a page that no longer exists helps nobody.
                | ({"website": None} if flagged(flags, "office", o["id"], "website") else {})
@@ -373,9 +392,10 @@ def add_flags(flags, contacts, hospitals, offices, guides):
 def problems_for_public(contacts, hospitals, offices, guides, flags):
     shown = public_view(hospitals)
     problems = []
-    if len(shown) < MIN_PUBLIC_HOSPITALS:
-        problems.append(f"only {len(shown)} hospitals have a confirmed emergency department "
-                        f"(needs {MIN_PUBLIC_HOSPITALS})")
+    for region, (name, _) in REGIONS.items():
+        count, need = sum(region in regions(h) for h in shown), MIN_PUBLIC_HOSPITALS if region == "ict" else 1
+        if count < need:
+            problems.append(f"{name}: {count} hospitals have a confirmed emergency department (needs {need})")
     for entry in contacts + shown + offices + guides:
         age = (date.today() - date.fromisoformat(entry["checked"])).days
         if age > STALE_DAYS:
