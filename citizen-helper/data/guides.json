@@ -300,14 +300,16 @@
       "islamabad-police",
       "punjab-police",
       "sindh-police",
-      "kp-police"
+      "kp-police",
+      "balochistan-home"
     ],
     "checked": "2027-01-01",
     "regions": [
       "ict",
       "punjab",
       "sindh",
-      "kp"
+      "kp",
+      "balochistan"
     ]
   },
   {
@@ -355,6 +357,12 @@
         "source": "https://complaints.kppolice.gov.pk/register-complaint"
       },
       {
+        "area": "Balochistan",
+        "en": "In Balochistan, complain online through the Home Department's complaint page.",
+        "ur": "بلوچستان میں محکمہ داخلہ کے شکایات کے صفحے سے آن لائن شکایت کریں۔",
+        "source": "https://home.balochistan.gov.pk/services/complaint"
+      },
+      {
         "en": "Still refused? Apply to the Sessions Judge under section 22-A of the Criminal Procedure Code. If your report describes a crime the police must register, the judge can direct them to record the FIR.",
         "ur": "پھر بھی انکار ہو تو ضابطہ فوجداری کی دفعہ 22-اے کے تحت سیشن جج کو درخواست دیں۔ اگر معاملہ ایسا جرم ہے جسے درج کرنا پولیس پر لازم ہے تو جج ایف آئی آر درج کرنے کی ہدایت دے سکتا ہے۔",
         "source": "https://advocategeneral.punjab.gov.pk/22A_22B"
@@ -366,14 +374,16 @@
       "islamabad-police",
       "punjab-police",
       "sindh-police",
-      "kp-police"
+      "kp-police",
+      "balochistan-home"
     ],
     "checked": "2027-01-01",
     "regions": [
       "ict",
       "punjab",
       "sindh",
-      "kp"
+      "kp",
+      "balochistan"
     ]
   },
   {
@@ -554,7 +564,8 @@
       "ict",
       "punjab",
       "sindh",
-      "kp"
+      "kp",
+      "balochistan"
     ]
   },
   {
@@ -600,6 +611,12 @@
         "source": "https://humanrights.sindh.gov.pk/introduction"
       },
       {
+        "area": "Balochistan",
+        "en": "For a Balochistan government office, you can also use the Chief Minister's Citizen Portal.",
+        "ur": "بلوچستان کے سرکاری دفتر کے لیے وزیراعلیٰ سٹیزن پورٹل بھی استعمال کر سکتے ہیں۔",
+        "source": "https://cmcp.sit.gob.pk/"
+      },
+      {
         "en": "For a federal office, such as NADRA or passports, complain to the Federal Ombudsman within 3 months. You don't need a lawyer.",
         "ur": "وفاقی دفتر، جیسے نادرا یا پاسپورٹ، کے لیے 3 ماہ کے اندر وفاقی محتسب کو شکایت کریں۔ وکیل کی ضرورت نہیں۔",
         "source": "https://www.mohtasib.gov.pk/Detail/YmZhYzY4ODktNjNkMC00ZWNlLWI4YjAtYjViYzJmZjlkYjc2"
@@ -622,7 +639,8 @@
       "citizen-portal",
       "cda",
       "punjab-cm",
-      "sindh-cm"
+      "sindh-cm",
+      "balochistan-home"
     ],
     "checked": "2027-01-01"
   }

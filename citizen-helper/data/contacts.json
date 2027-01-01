@@ -14,7 +14,8 @@
       "ict": "https://www.islamabadpolice.gov.pk",
       "punjab": "https://punjabpolice.gov.pk",
       "sindh": "https://www.sindhpolice.gov.pk/contact-us",
-      "kp": "https://www.kppolice.gov.pk"
+      "kp": "https://www.kppolice.gov.pk",
+      "balochistan": "https://home.balochistan.gov.pk"
     }
   },
   {
@@ -34,7 +35,8 @@
       "ict": "https://www.app.com.pk/national/ces-handles-1475-calls-in-september-21-new-rescue-firefighting-vehicles-on-way/",
       "punjab": "https://www.rescue.gov.pk",
       "sindh": "https://www.siehs.org/contact-us/",
-      "kp": "https://www.kppolice.gov.pk"
+      "kp": "https://www.kppolice.gov.pk",
+      "balochistan": "https://home.balochistan.gov.pk/services/rescue"
     }
   },
   {
@@ -109,7 +111,8 @@
     "sources": {
       "punjab": "https://cpwb.punjab.gov.pk/contact_us",
       "sindh": "https://humanrights.sindh.gov.pk/introduction",
-      "kp": "https://kpcpwc.gov.pk/contact.html"
+      "kp": "https://kpcpwc.gov.pk/contact.html",
+      "balochistan": "https://home.balochistan.gov.pk"
     }
   },
   {
@@ -279,5 +282,19 @@
     "source": "https://pdma.gov.pk",
     "checked": "2027-01-01",
     "words": "flood sailab toofan zalzala earthquake pdma disaster barish landslide سیلاب زلزلہ طوفان"
+  },
+  {
+    "id": "flood-balochistan",
+    "main": false,
+    "phone": "081-9241133",
+    "area": "Balochistan",
+    "name_en": "Flood and disaster control room, Balochistan",
+    "name_ur": "سیلاب اور آفات کنٹرول روم، بلوچستان",
+    "for_en": "Floods, earthquakes and other disasters",
+    "for_ur": "سیلاب، زلزلہ اور دیگر آفات",
+    "status": "official",
+    "source": "https://www.pdma.gob.pk/",
+    "checked": "2027-01-01",
+    "words": "flood sailab toofan zalzala earthquake pdma disaster barish سیلاب زلزلہ طوفان"
   }
 ]

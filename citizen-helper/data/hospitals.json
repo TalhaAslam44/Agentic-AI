@@ -914,5 +914,71 @@
     "emergency_source": "https://www.pic.edu.pk",
     "checked": "2027-01-01",
     "called_on": null
+  },
+  {
+    "id": "civil-quetta",
+    "name_en": "Civil Hospital (Sandeman)",
+    "name_ur": "سول ہسپتال (سنڈیمن)",
+    "kind": "general",
+    "city_en": "Quetta",
+    "city_ur": "کوئٹہ",
+    "regions": [
+      "balochistan"
+    ],
+    "address": "",
+    "lat": 30.19273,
+    "lon": 67.0078,
+    "map_source": "https://www.openstreetmap.org/node/6208128885",
+    "phone": null,
+    "phone_status": null,
+    "phone_source": null,
+    "emergency_status": "unconfirmed",
+    "emergency_source": "https://www.openstreetmap.org/node/6208128885",
+    "checked": "2027-01-01",
+    "called_on": null
+  },
+  {
+    "id": "bolan",
+    "name_en": "Bolan Medical Complex",
+    "name_ur": "بولان میڈیکل کمپلیکس",
+    "kind": "general",
+    "city_en": "Quetta",
+    "city_ur": "کوئٹہ",
+    "regions": [
+      "balochistan"
+    ],
+    "address": "",
+    "lat": 30.19126,
+    "lon": 66.97405,
+    "map_source": "https://www.openstreetmap.org/way/1376776527",
+    "phone": null,
+    "phone_status": null,
+    "phone_source": null,
+    "emergency_status": "unconfirmed",
+    "emergency_source": "https://www.openstreetmap.org/way/1376776527",
+    "checked": "2027-01-01",
+    "called_on": null
+  },
+  {
+    "id": "civil-gwadar",
+    "name_en": "Civil Hospital",
+    "name_ur": "سول ہسپتال",
+    "kind": "general",
+    "city_en": "Gwadar",
+    "city_ur": "گوادر",
+    "regions": [
+      "balochistan"
+    ],
+    "address": "",
+    "lat": 25.1347,
+    "lon": 62.322,
+    "map_source": "https://www.openstreetmap.org/node/5693025023",
+    "phone": null,
+    "phone_status": null,
+    "phone_source": null,
+    "emergency_status": "unconfirmed",
+    "emergency_source": "https://www.openstreetmap.org/node/5693025023",
+    "checked": "2027-01-01",
+    "called_on": null
   }
 ]
