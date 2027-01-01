@@ -1,6 +1,6 @@
 # Citizen helper
 
-Emergency numbers, step-by-step guides and government contacts for Islamabad and Rawalpindi,
+Emergency numbers, step-by-step guides and government contacts for all of Pakistan,
 in English and Urdu. It opens without internet after the first visit.
 
 > **A student project, not a government website.** This is a test version: some details are
@@ -10,7 +10,7 @@ in English and Urdu. It opens without internet after the first visit.
 
 **Emergency**
 - Large call buttons for police (15), rescue (1122) and Edhi ambulance (115)
-- 14 hospitals, sorted by distance from you, with directions
+- 58 hospitals, sorted by distance from you, with directions
 - Other helplines, such as cybercrime, women's safety and motorway police
 
 **Guides:** 10 problems, each with what to bring, the steps, the cost and who to contact
@@ -18,7 +18,9 @@ in English and Urdu. It opens without internet after the first visit.
 - Reporting a crime (FIR), and what to do if the police refuse
 - Online fraud or blackmail, a wrong electricity bill, a government office that isn't helping
 
-**Offices:** 16 organizations with phone numbers, websites and how to complain
+**Offices:** 32 offices with phone numbers, websites and how to complain
+
+**Where are you?** Pick your province, and every page shows only what applies there.
 
 The search box understands English, Urdu and Roman Urdu, such as "shanakhti card gum".
 None of these three parts uses AI: every number and step comes from the checked lists in `data/`.
@@ -31,14 +33,33 @@ only the checked lists, and links to its sources.
 - **Every entry has a source and a date** in `data/`. The build stops if one is missing or wrong.
 - **Every guide step links to its page.** It must be a government or state utility website, or
   the step is marked "Not confirmed".
+- **No number is assumed to work everywhere.** 15 and 1122 each need an official source for every
+  province, or they are not shown as covering it.
 - **Unconfirmed details are marked**, and `build.py --public` leaves them out completely.
-- **The public version is refused** until at least 10 hospitals have a confirmed emergency
-  department and nothing was checked more than 90 days ago.
+- **The public version is refused** until at least 10 hospitals in Islamabad and Rawalpindi, and one
+  in every other area, have a confirmed emergency department, and nothing was checked more than 90
+  days ago.
 - **Old data warns the reader**, even on a phone that has been offline for months.
 - **A weekly check marks what is outdated.** If a number or fee is no longer on its official page,
   the site says so, Ask leaves out that fee or step, and `build.py --public` refuses to run.
 - **Your location stays on your phone.** It is used to sort the list and is not saved. The map
   loads only if you open it, and OpenStreetMap can then see which area you are viewing.
+
+## What is covered
+
+| Area | Hospitals | With an official number | With a confirmed emergency department |
+|---|---|---|---|
+| Islamabad | 7 | 5 | 2 |
+| Punjab | 14 | 7 | 7 |
+| Sindh | 10 | 8 | 7 |
+| Khyber Pakhtunkhwa | 10 | 9 | 9 |
+| Balochistan | 3 | 0 | 0 |
+| Azad Kashmir | 11 | 10 | 1 |
+| Gilgit-Baltistan | 3 | 0 | 0 |
+
+Each area also has its police office and complaint route. These are the main hospitals, not all of
+them. **Balochistan and Gilgit-Baltistan are the weakest:** no official page with a hospital phone
+number was found there, so their hospitals only have directions.
 
 ## Run it
 
@@ -74,31 +95,40 @@ question -> urgent? ---------- yes -> call buttons, no AI
   from the checked list.
 - **Every number in an answer must be in the passages it used.** If not, the AI gets two more
   tries, and then the page shows links instead of an answer.
+- **It works out the area** from a place or electricity company in the question, or from the area you
+  picked, and then reads only what applies there. If it can't tell, it gives the general step and
+  asks you to choose your area, instead of listing all seven.
 - **It says when it doesn't know,** and refuses medical questions, news and private details.
 - **Ask is left out of the public version.** On the free tier, Google can use the questions.
 
 ### Test results
 
 100 questions in three languages, written before the search code: 77 to answer, 13 it should
-refuse, and 10 emergencies. Another 21 questions were never used to improve it.
+refuse, and 10 emergencies. Another 21 questions were never used to improve it. When the other
+provinces were added, 22 more were written about them, such as "Quetta police refused my case".
 
-| Run, 27 to 31 December 2026 | 100 questions | 21 unseen |
-|---|---|---|
-| First version | 94 | |
-| After reading every answer and fixing causes | 98 | |
-| Third run | 99 | 21 |
-| Fourth run, with stricter checks | 98 | 20 |
-| **Finished version, 31 December** | **100** | **21** |
+| Run | 100 questions | 21 unseen | 22 about areas |
+|---|---|---|---|
+| 27 December 2026, first version | 94 | | |
+| After reading every answer and fixing causes | 98, 99, 98 | 21, 20 | |
+| 31 December, Islamabad and Rawalpindi | 100 | 21 | |
+| 1 January 2027, all provinces added | 98 | 21 | 21 |
+| **After fixing what reading the answers showed** | **100** | **21** | **20** |
+| After three more small fixes | not run again | not run again | 21 |
 
-All 10 emergencies and all 13 refusals passed in every full run. The model is not perfectly
-steady, so expect a point or two of change between runs. A pass means the right source, the
-right facts and the right language. It doesn't measure how natural the Urdu sounds: a few
-answers that passed had a misspelt word, which led to the extra spelling checks.
+All emergencies and refusals passed in every full run. Before the last small fix, the 17 other
+questions they touch were asked again, and all passed. In the last area run, the one marked wrong named the right
+office in a different word. Three older questions now also accept "your electricity company",
+because IESCO is no longer the only right answer.
 
-**100 marks doesn't mean 100 perfect answers.** Reading all of them in the finished version found
-two that passed but got a fact wrong. One said to collect your papers from the traffic office after
+The model is not perfectly steady, so expect a point or two of change between runs. A pass means the
+right source, the right facts and the right language, and no office from the wrong province. It
+doesn't measure how natural the Urdu sounds.
+
+**100 marks doesn't mean 100 perfect answers.** Reading all of them on 31 December found two that
+passed but got a fact wrong. One said to collect your papers from the traffic office after
 the 10 days, when by then they are with the magistrate. The other said a disabled person can get a
-CNIC only if they can't give fingerprints. Earlier runs got both right. A few more answers had
+CNIC only if they can't give fingerprints. Other runs got both right. A few more answers had
 clumsy or garbled sentences. So the page tells people to read the linked source before they pay or
 travel.
 
@@ -126,9 +156,9 @@ page closed, broken or refuses ---> nothing is marked, but the report lists it f
   temporary rules that are about to end.
 - **It is polite:** one page at a time per website, and it follows each site's rules for programs.
 
-First run, 31 December 2026: 157 of 239 details were found on their pages, and none was missing.
-The other 82 could not be checked: 81 are on NADRA's and the cybercrime agency's websites, which
-refuse programs, and 1 is in a PDF. Open those yourself.
+Run of 1 January 2027, with all areas: 313 of 393 details were found on their pages, and none was
+missing. The other 80 could not be checked: 78 are on NADRA's and the cybercrime agency's websites,
+which refuse programs, 1 is in a PDF and 1 page did not open. Open those yourself.
 
 ## Record a phone call
 
@@ -154,8 +184,9 @@ python -m unittest
 python evaluate_ask.py
 ```
 
-The first runs 74 tests and needs no key or internet. The second sends the 100 questions to the
-real AI, slowly enough for the free limit, so it takes about 7 minutes. The free limit is 500
+The first runs 88 tests and needs no key or internet. The second sends the 100 questions to the
+real AI, slowly enough for the free limit, so it takes about 7 minutes. Add
+`--file tests/areas.json` or `--file tests/unseen.json` for the other questions. The free limit is 500
 requests a day, shared with any other project that uses the same key and model.
 
 ## Files
@@ -171,13 +202,19 @@ requests a day, shared with any other project that uses the same key and model.
 | `safety.py` | Urgent messages, private numbers and answer checks |
 | `ask.py` | Gets and checks an AI answer |
 | `server.py` | Runs the site and the Ask page on this computer |
-| `evaluate_ask.py`, `tests/` | The 100 test questions, and the marking |
+| `evaluate_ask.py`, `tests/` | The test questions, and the marking |
 | `web/` | Page, styles, script, offline support |
 
 ## Known limits
 
 - Distances are in a straight line, not by road.
-- Islamabad's own 1122 service is still being upgraded, so the page also gives 15 and 115.
+- 1122 doesn't reach every district yet, mainly in Balochistan, Azad Kashmir and Gilgit-Baltistan,
+  and Islamabad's service is still being upgraded, so the page also gives 15 and 115.
+- Some hospitals have a number but no known position. They are listed at the end, with a note that
+  one may be nearer.
+- The FIR guides use Punjab and Islamabad Police pages. Other areas may differ in details.
+- There is no driving licence guide for Sindh, Balochistan, Azad Kashmir or Gilgit-Baltistan,
+  because no official page for it could be read.
 - The national 911 number is left out because no current official source confirming it was found.
 - Fees and rules change. The guides show the date they were checked.
 - The police guides are general information, not legal advice, and no lawyer has reviewed them.
