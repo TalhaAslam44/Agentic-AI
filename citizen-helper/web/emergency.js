@@ -17,7 +17,9 @@ function sortFrom(position) {
       .sort((a, b) => a[0] - b[0]);
     // The nearest hospital may be across a provincial border, so the area picker does not count here.
     items.forEach(([km, item], rank) => {
-      item.classList.toggle("elsewhere", rank >= SHOWN || km === Infinity);
+      // Without a position, a hospital is still listed for the area the person picked.
+      const here = $("area").value && item.dataset.areas.split(" ").includes($("area").value);
+      item.classList.toggle("elsewhere", km === Infinity ? !here : rank >= SHOWN);
       item.querySelector(".km").textContent = km === Infinity ? "" : km.toFixed(1) + " km";
     });
     list.append(...items.map(pair => pair[1]));

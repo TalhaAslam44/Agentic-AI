@@ -491,5 +491,193 @@
     "complain_ur": "شکایات سیل کو کال کریں",
     "source": "https://health.balochistan.gov.pk",
     "checked": "2027-01-01"
+  },
+  {
+    "id": "ajk-police",
+    "name_en": "Azad Kashmir Police",
+    "name_ur": "آزاد کشمیر پولیس",
+    "does_en": "Crime and police services in Azad Kashmir",
+    "does_ur": "آزاد کشمیر میں جرائم اور پولیس کی خدمات",
+    "words": "police fir thana crime kashmir muzaffarabad mirpur تھانہ پولیس کشمیر",
+    "area": "Azad Kashmir",
+    "phones": [
+      "15",
+      "05822-930812"
+    ],
+    "website": "https://ajkpolice.gok.pk",
+    "complain_en": "Complain online, or send an SMS to 9121",
+    "complain_ur": "آن لائن شکایت کریں، یا 9121 پر ایس ایم ایس کریں",
+    "source": "https://ajk.gov.pk/helplines/",
+    "checked": "2027-01-01",
+    "complain_link": "https://complaints.ajkpolice.gok.pk/Public/OnlineComplaint"
+  },
+  {
+    "id": "ajk-control",
+    "name_en": "Police control rooms, Azad Kashmir",
+    "name_ur": "پولیس کنٹرول روم، آزاد کشمیر",
+    "does_en": "If 15 doesn't connect, call your district",
+    "does_ur": "اگر 15 نہ ملے تو اپنے ضلع کو کال کریں",
+    "words": "police control room emergency kashmir zila کنٹرول روم ضلع",
+    "area": "Azad Kashmir",
+    "phones": [
+      "05822-930418",
+      "05827-931011",
+      "05826-930202",
+      "05824-930500",
+      "05823-930005",
+      "05828-930003",
+      "05825-930008",
+      "05821-930000"
+    ],
+    "website": "https://ajk.gov.pk/helplines/",
+    "complain_en": "Use the Azad Kashmir Police complaint page",
+    "complain_ur": "آزاد کشمیر پولیس کے شکایات کے صفحے پر شکایت کریں",
+    "source": "https://ajk.gov.pk/helplines/",
+    "checked": "2027-01-01",
+    "phone_labels": {
+      "05822-930418": [
+        "Muzaffarabad",
+        "مظفرآباد"
+      ],
+      "05827-931011": [
+        "Mirpur",
+        "میرپور"
+      ],
+      "05826-930202": [
+        "Kotli",
+        "کوٹلی"
+      ],
+      "05824-930500": [
+        "Poonch",
+        "پونچھ"
+      ],
+      "05823-930005": [
+        "Bagh",
+        "باغ"
+      ],
+      "05828-930003": [
+        "Bhimber",
+        "بھمبر"
+      ],
+      "05825-930008": [
+        "Sudhnoti",
+        "سدھنوتی"
+      ],
+      "05821-930000": [
+        "Neelum",
+        "نیلم"
+      ]
+    }
+  },
+  {
+    "id": "gb-police",
+    "name_en": "Gilgit-Baltistan Police",
+    "name_ur": "گلگت بلتستان پولیس",
+    "does_en": "Crime and police services in Gilgit-Baltistan",
+    "does_ur": "گلگت بلتستان میں جرائم اور پولیس کی خدمات",
+    "words": "police fir thana crime gilgit skardu hunza تھانہ پولیس گلگت",
+    "area": "Gilgit-Baltistan",
+    "phones": [
+      "15",
+      "05811-930345"
+    ],
+    "website": "https://gbp.gov.pk",
+    "complain_en": "Use the complaint page",
+    "complain_ur": "شکایات کا صفحہ استعمال کریں",
+    "source": "https://gbp.gov.pk",
+    "checked": "2027-01-01",
+    "complain_link": "https://gbp.gov.pk/complaint-management-system/"
+  },
+  {
+    "id": "gb-control",
+    "name_en": "Police control rooms, Gilgit-Baltistan",
+    "name_ur": "پولیس کنٹرول روم، گلگت بلتستان",
+    "does_en": "If 15 doesn't connect, call your district",
+    "does_ur": "اگر 15 نہ ملے تو اپنے ضلع کو کال کریں",
+    "words": "police control room emergency gilgit zila کنٹرول روم ضلع",
+    "area": "Gilgit-Baltistan",
+    "phones": [
+      "05811-930033",
+      "05815-930132",
+      "05813-930721",
+      "05813-932014",
+      "05812-930037",
+      "05814-931027",
+      "05817-931420",
+      "05816-930171",
+      "05815-936006"
+    ],
+    "website": "https://gbp.gov.pk/important-telephone-nos/",
+    "complain_en": "Use the Gilgit-Baltistan Police complaint page",
+    "complain_ur": "گلگت بلتستان پولیس کے شکایات کے صفحے پر شکایت کریں",
+    "source": "https://gbp.gov.pk/important-telephone-nos/",
+    "checked": "2027-01-01",
+    "phone_labels": {
+      "05811-930033": [
+        "Gilgit",
+        "گلگت"
+      ],
+      "05815-930132": [
+        "Skardu",
+        "سکردو"
+      ],
+      "05813-930721": [
+        "Hunza",
+        "ہنزہ"
+      ],
+      "05813-932014": [
+        "Nagar",
+        "نگر"
+      ],
+      "05812-930037": [
+        "Diamer",
+        "دیامر"
+      ],
+      "05814-931027": [
+        "Ghizer",
+        "غذر"
+      ],
+      "05817-931420": [
+        "Astore",
+        "استور"
+      ],
+      "05816-930171": [
+        "Ghanche",
+        "گانچھے"
+      ],
+      "05815-936006": [
+        "Kharmang",
+        "کھرمنگ"
+      ]
+    }
+  },
+  {
+    "id": "gb-rescue",
+    "name_en": "Rescue 1122 offices, Gilgit-Baltistan",
+    "name_ur": "ریسکیو 1122 دفاتر، گلگت بلتستان",
+    "does_en": "If 1122 doesn't connect",
+    "does_ur": "اگر 1122 نہ ملے",
+    "words": "rescue ambulance fire gilgit skardu ریسکیو ایمبولینس",
+    "area": "Gilgit-Baltistan",
+    "phones": [
+      "05811-922135",
+      "05815-921077"
+    ],
+    "website": "https://rescue1122.gog.pk",
+    "complain_en": "Use the complaint page",
+    "complain_ur": "شکایات کا صفحہ استعمال کریں",
+    "source": "https://rescue1122.gog.pk/contact-us/",
+    "checked": "2027-01-01",
+    "complain_link": "https://rescue1122.gog.pk/complaints/",
+    "phone_labels": {
+      "05811-922135": [
+        "Gilgit",
+        "گلگت"
+      ],
+      "05815-921077": [
+        "Skardu",
+        "سکردو"
+      ]
+    }
   }
 ]

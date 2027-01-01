@@ -147,6 +147,8 @@ def check_office(o):
              lambda: _area(o), lambda: _date(o["checked"]), lambda: _official(o["source"]),
              lambda: _official(o["website"])]
     tests += [lambda p=p: dial(p) for p in o.get("phones", [])]
+    if not set(o.get("phone_labels", {})) <= set(o.get("phones", [])):
+        tests.append(lambda: _need({}, "phones for every label"))
     if o.get("complain_link"):
         tests.append(lambda: _official(o["complain_link"]))
     return _collect(o, tests)

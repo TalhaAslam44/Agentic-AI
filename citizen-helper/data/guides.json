@@ -257,6 +257,7 @@
     "title_en": "Report a crime (FIR)",
     "title_ur": "جرم کی رپورٹ (ایف آئی آر)",
     "words": "fir police case report crime chori thana",
+    "area": "All Pakistan",
     "note_en": "This is general information, not legal advice. Most steps come from Punjab and Islamabad Police. Other areas work in a similar way, so ask your police station.",
     "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔ زیادہ تر مراحل پنجاب اور اسلام آباد پولیس سے لیے گئے ہیں۔ دوسرے علاقوں میں بھی طریقہ ملتا جلتا ہے، اس لیے اپنے تھانے سے پوچھیں۔",
     "bring": [],
@@ -301,24 +302,20 @@
       "punjab-police",
       "sindh-police",
       "kp-police",
-      "balochistan-home"
+      "balochistan-home",
+      "ajk-police",
+      "gb-police"
     ],
-    "checked": "2027-01-01",
-    "regions": [
-      "ict",
-      "punjab",
-      "sindh",
-      "kp",
-      "balochistan"
-    ]
+    "checked": "2027-01-01"
   },
   {
     "id": "fir-refused",
     "title_en": "The police won't register my FIR",
     "title_ur": "پولیس میری ایف آئی آر درج نہیں کر رہی",
     "words": "fir refuse nahi darj police inkar thana",
-    "note_en": "This is general information, not legal advice. A lawyer can help with the court application.",
-    "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔ عدالتی درخواست میں وکیل مدد کر سکتا ہے۔",
+    "area": "All Pakistan",
+    "note_en": "This is general information, not legal advice. The steps about senior officers and the judge come from Punjab. A lawyer can tell you how it works in your area.",
+    "note_ur": "یہ عام معلومات ہیں، قانونی مشورہ نہیں۔ سینئر افسر اور جج والے مراحل پنجاب سے لیے گئے ہیں۔ آپ کے علاقے کا طریقہ وکیل بتا سکتا ہے۔",
     "bring": [],
     "bring_source": null,
     "steps": [
@@ -363,6 +360,18 @@
         "source": "https://home.balochistan.gov.pk/services/complaint"
       },
       {
+        "area": "Azad Kashmir",
+        "en": "In Azad Kashmir, use the police online complaint form.",
+        "ur": "آزاد کشمیر میں پولیس کا آن لائن شکایت فارم استعمال کریں۔",
+        "source": "https://complaints.ajkpolice.gok.pk/Public/OnlineComplaint"
+      },
+      {
+        "area": "Gilgit-Baltistan",
+        "en": "In Gilgit-Baltistan, use the police complaint page.",
+        "ur": "گلگت بلتستان میں پولیس کا شکایات کا صفحہ استعمال کریں۔",
+        "source": "https://gbp.gov.pk/complaint-management-system/"
+      },
+      {
         "en": "Still refused? Apply to the Sessions Judge under section 22-A of the Criminal Procedure Code. If your report describes a crime the police must register, the judge can direct them to record the FIR.",
         "ur": "پھر بھی انکار ہو تو ضابطہ فوجداری کی دفعہ 22-اے کے تحت سیشن جج کو درخواست دیں۔ اگر معاملہ ایسا جرم ہے جسے درج کرنا پولیس پر لازم ہے تو جج ایف آئی آر درج کرنے کی ہدایت دے سکتا ہے۔",
         "source": "https://advocategeneral.punjab.gov.pk/22A_22B"
@@ -375,16 +384,11 @@
       "punjab-police",
       "sindh-police",
       "kp-police",
-      "balochistan-home"
+      "balochistan-home",
+      "ajk-police",
+      "gb-police"
     ],
-    "checked": "2027-01-01",
-    "regions": [
-      "ict",
-      "punjab",
-      "sindh",
-      "kp",
-      "balochistan"
-    ]
+    "checked": "2027-01-01"
   },
   {
     "id": "online-fraud",

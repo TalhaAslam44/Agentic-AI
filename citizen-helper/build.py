@@ -261,8 +261,11 @@ def guides_page(guides, public):
                   content, public, extra_script='<script src="search.js" defer></script>\n')
 
 
-def phone_buttons(phones):
-    return "".join(f'<a class="tel" href="tel:{dial(p)}">{E(p)}</a>' for p in phones)
+def phone_buttons(phones, labels):
+    """Labels say whose number it is, such as the district, when an office lists several."""
+    return "".join(f'<a class="tel" href="tel:{dial(p)}">'
+                   + (f'<span class="whose">{both(*labels[p])}</span> ' if p in labels else "") + f'<bdi>{E(p)}</bdi></a>'
+                   for p in phones)
 
 
 def outside(url, english, urdu):
@@ -270,7 +273,7 @@ def outside(url, english, urdu):
 
 
 def office_card(o, full):
-    links = phone_buttons(o["phones"])
+    links = phone_buttons(o["phones"], o.get("phone_labels", {}))
     if o.get("website"):
         links += outside(o["website"], "Website", "ویب سائٹ")
     if o.get("complain_link"):

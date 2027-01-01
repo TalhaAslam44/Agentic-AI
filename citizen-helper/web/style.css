@@ -40,6 +40,7 @@ ul.hospitals, ul.helplines { list-style: none; margin: 0; padding: 0; display: g
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .actions a.tel { border-color: var(--red); color: #fff; background: var(--red); font-weight: 600; }
+.whose { margin-inline-end: 8px; font-weight: 400; }
 .number, .tel, .km { direction: ltr; unicode-bidi: isolate; }
 .mark { font-size: 14px; margin: 6px 0 0; color: var(--soft); }
 .mark.bad, .stale { color: var(--warn); }

@@ -70,12 +70,23 @@ class DataTests(unittest.TestCase):
         self.assertEqual([c["phone"] for c in CONTACTS if c["main"]], ["15", "1122", "115"])
 
     def test_no_two_hospitals_share_a_number_or_place(self):
-        for key in (lambda h: h["phone"], lambda h: (h["lat"], h["lon"])):
+        for key in (lambda h: h["phone"], lambda h: h["lat"] and (h["lat"], h["lon"])):
             values = [key(h) for h in HOSPITALS if key(h)]
             self.assertEqual(len(values), len(set(values)))
 
 
 class AreaTests(unittest.TestCase):
+    def test_every_region_has_its_own_proof_for_15_and_1122(self):
+        for id in ("police", "rescue"):
+            contact = next(c for c in CONTACTS if c["id"] == id)
+            self.assertEqual(set(contact["sources"]), set(REGIONS), id)
+            self.assertGreaterEqual(len(set(contact["sources"].values())), 6, id)
+
+    def test_every_region_has_hospitals_and_a_police_office(self):
+        for region in REGIONS:
+            self.assertTrue([h for h in HOSPITALS if region in h["regions"]], region)
+            self.assertTrue([o for o in OFFICES if region in regions(o) and "15" in o["phones"]], region)
+
     def test_a_shared_number_applies_only_where_it_has_a_source(self):
         police = {"sources": {"punjab": "https://a.gov.pk", "sindh": "https://b.gos.pk", "gb": "https://c.gog.pk"}}
         self.assertEqual(regions(police), ("punjab", "sindh", "gb"))
@@ -123,6 +134,7 @@ class GuideTests(unittest.TestCase):
     def test_bad_offices_are_caught(self):
         self.assertTrue(check_office(OFFICES[0] | {"phones": ["12345678"]}))
         self.assertTrue(check_office(OFFICES[0] | {"complain_link": "https://example.com"}))
+        self.assertTrue(check_office(OFFICES[0] | {"phone_labels": {"051-1234567": ["Gilgit", "گلگت"]}}))
 
     def test_confirming_a_step(self):
         guides = copy.deepcopy(GUIDES)
@@ -186,7 +198,6 @@ class BuildTests(unittest.TestCase):
         hospitals = copy.deepcopy(HOSPITALS)
         for h in hospitals:
             record(h, TODAY, "no" if h["id"] == "dhq" else "yes", h["phone"] or "051-1234567")
-        hospitals[0]["regions"] = list(REGIONS)
         return hospitals
 
     def test_every_number_is_in_the_plain_page(self):

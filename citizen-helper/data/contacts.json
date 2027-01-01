@@ -15,7 +15,9 @@
       "punjab": "https://punjabpolice.gov.pk",
       "sindh": "https://www.sindhpolice.gov.pk/contact-us",
       "kp": "https://www.kppolice.gov.pk",
-      "balochistan": "https://home.balochistan.gov.pk"
+      "balochistan": "https://home.balochistan.gov.pk",
+      "ajk": "https://ajk.gov.pk/helplines/",
+      "gb": "https://gbp.gov.pk"
     }
   },
   {
@@ -26,8 +28,8 @@
     "name_ur": "ایمبولینس، آگ اور ریسکیو",
     "for_en": "Injury, serious illness, fire, accident or drowning",
     "for_ur": "چوٹ، شدید بیماری، آگ، حادثہ یا ڈوبنا",
-    "note_en": "Islamabad's service is still being upgraded. No answer? Call 15 or 115.",
-    "note_ur": "اسلام آباد میں یہ سروس ابھی بہتر کی جا رہی ہے۔ جواب نہ ملے تو 15 یا 115 پر کال کریں۔",
+    "note_en": "1122 doesn't reach every district yet, mainly in Balochistan, Azad Kashmir and Gilgit-Baltistan, and Islamabad's service is being upgraded. No answer? Call 15 or 115.",
+    "note_ur": "1122 ابھی ہر ضلع میں نہیں، خاص طور پر بلوچستان، آزاد کشمیر اور گلگت بلتستان میں، اور اسلام آباد کی سروس بہتر کی جا رہی ہے۔ جواب نہ ملے تو 15 یا 115 پر کال کریں۔",
     "status": "official",
     "checked": "2027-01-01",
     "words": "ambulance fire aag hadsa accident",
@@ -36,7 +38,9 @@
       "punjab": "https://www.rescue.gov.pk",
       "sindh": "https://www.siehs.org/contact-us/",
       "kp": "https://www.kppolice.gov.pk",
-      "balochistan": "https://home.balochistan.gov.pk/services/rescue"
+      "balochistan": "https://home.balochistan.gov.pk/services/rescue",
+      "ajk": "https://sdma.pk/rescue-1122",
+      "gb": "https://rescue1122.gog.pk"
     }
   },
   {
@@ -59,8 +63,8 @@
     "phone": "16",
     "name_en": "Fire brigade",
     "name_ur": "فائر بریگیڈ",
-    "for_en": "Fire. In Islamabad, call 1122",
-    "for_ur": "آگ۔ اسلام آباد میں 1122 پر کال کریں",
+    "for_en": "Fire. Everywhere else, call 1122",
+    "for_ur": "آگ۔ باقی تمام علاقوں میں 1122 پر کال کریں",
     "status": "official",
     "checked": "2027-01-01",
     "words": "fire brigade aag آگ",
@@ -296,5 +300,21 @@
     "source": "https://www.pdma.gob.pk/",
     "checked": "2027-01-01",
     "words": "flood sailab toofan zalzala earthquake pdma disaster barish سیلاب زلزلہ طوفان"
+  },
+  {
+    "id": "tourist",
+    "main": false,
+    "phone": "1422",
+    "name_en": "Tourist Police",
+    "name_ur": "ٹورسٹ پولیس",
+    "for_en": "Help for visitors",
+    "for_ur": "سیاحوں کی مدد",
+    "status": "official",
+    "sources": {
+      "ajk": "https://ajkpolice.gok.pk",
+      "gb": "https://gbp.gov.pk"
+    },
+    "checked": "2027-01-01",
+    "words": "tourist sayyah trip hotel kashmir gilgit hunza skardu سیاح"
   }
 ]
